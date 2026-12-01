@@ -16,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { fmtNum } from "@/lib/format";
+import { fmtNum, parseNum } from "@/lib/format";
 import { ResultActions } from "@/components/calculator/ResultActions";
 import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";

@@ -5,6 +5,8 @@ import {
   CalcCard,
   Field,
   ResultCard,
+  TextInput,
+  SelectInput,
 } from "@/components/calculator/CalculatorShell";
 import {
   Table,

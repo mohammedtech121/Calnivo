@@ -277,26 +277,6 @@ export default function AgeCalculator() {
           </CalcCard>
         </div>
       )}
-    </div>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  hint,
-}: {
-  label: string;
-  value: string;
-  hint?: string;
-}) {
-  return (
-    <div className="rounded-lg border border-brand bg-white p-3">
-      <div className="text-xs font-medium text-brand-muted">{label}</div>
-      <div className="mt-1 text-lg font-semibold text-brand-ink tabular-nums">
-        {value}
-      </div>
-      {hint && <div className="mt-0.5 text-xs text-brand-muted">{hint}</div>}
 
       <ResultActions summaryText="Calnivo calculation result" disabled={false} />
 
@@ -381,6 +361,26 @@ function Stat({
       )}
 
       <LocalHistory calculatorId="age" />
+    </div>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+}) {
+  return (
+    <div className="rounded-lg border border-brand bg-white p-3">
+      <div className="text-xs font-medium text-brand-muted">{label}</div>
+      <div className="mt-1 text-lg font-semibold text-brand-ink tabular-nums">
+        {value}
+      </div>
+      {hint && <div className="mt-0.5 text-xs text-brand-muted">{hint}</div>}
     </div>
   );
 }

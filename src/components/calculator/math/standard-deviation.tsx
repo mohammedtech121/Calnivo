@@ -113,15 +113,130 @@ function computeStats(nums: number[]): Stats | null {
 }
 
 export default function StandardDeviationCalculator() {
+  const [tab, setTab] = useState<"raw" | "groups">("raw");
   const [raw, setRaw] = useState("4, 8, 15, 16, 23, 42");
+
+  // Combined groups mode state
+  const [groups, setGroups] = useState([
+    { n: "10", mean: "50", sd: "5", type: "sample" as "sample" | "population" },
+    { n: "15", mean: "55", sd: "6", type: "sample" as "sample" | "population" },
+  ]);
 
   const parsed = useMemo(() => parseList(raw), [raw]);
   const stats = useMemo(() => computeStats(parsed.nums), [parsed]);
   const invalidCount = parsed.invalidCount;
   const cappedCount = parsed.cappedCount;
 
+  // Combined groups computation
+  const groupResult = useMemo(() => {
+    const validGroups = groups
+      .map((g) => ({
+        n: Math.max(0, Math.round(parseNum(g.n))),
+        mean: parseNum(g.mean),
+        sd: Math.max(0, parseNum(g.sd)),
+        type: g.type,
+      }))
+      .filter((g) => g.n > 0 && isFinite(g.mean) && isFinite(g.sd));
+
+    if (validGroups.length === 0) return null;
+
+    const totalN = validGroups.reduce((s, g) => s + g.n, 0);
+    if (totalN === 0) return null;
+
+    // Combined mean: Σ(nᵢ × meanᵢ) / N
+    const combinedMean =
+      validGroups.reduce((s, g) => s + g.n * g.mean, 0) / totalN;
+
+    // Determine if all groups are sample or population
+    const allSample = validGroups.every((g) => g.type === "sample");
+    const allPop = validGroups.every((g) => g.type === "population");
+
+    // Combined variance:
+    // Sample: Σ[(nᵢ−1)sᵢ² + nᵢ(meanᵢ−combinedMean)²] / (N−1)
+    // Population: Σ[nᵢσᵢ² + nᵢ(meanᵢ−combinedMean)²] / N
+    let combinedVar: number;
+    let combinedSd: number;
+
+    if (allSample) {
+      const numerator = validGroups.reduce((s, g) => {
+        return s + (g.n - 1) * g.sd * g.sd + g.n * (g.mean - combinedMean) ** 2;
+      }, 0);
+      combinedVar = totalN > 1 ? numerator / (totalN - 1) : 0;
+      combinedSd = Math.sqrt(combinedVar);
+    } else if (allPop) {
+      const numerator = validGroups.reduce((s, g) => {
+        return s + g.n * g.sd * g.sd + g.n * (g.mean - combinedMean) ** 2;
+      }, 0);
+      combinedVar = numerator / totalN;
+      combinedSd = Math.sqrt(combinedVar);
+    } else {
+      // Mixed types — use sample formula with a warning
+      const numerator = validGroups.reduce((s, g) => {
+        const divisor = g.type === "sample" ? g.n - 1 : g.n;
+        const varContrib = divisor > 0 ? divisor * g.sd * g.sd : 0;
+        return s + varContrib + g.n * (g.mean - combinedMean) ** 2;
+      }, 0);
+      combinedVar = totalN > 1 ? numerator / (totalN - 1) : 0;
+      combinedSd = Math.sqrt(combinedVar);
+    }
+
+    // Pooled within-group SD (equal-variance assumption):
+    // sqrt[Σ((nᵢ−1)sᵢ²)/(N−k)] for sample, sqrt[Σ(nᵢσᵢ²)/(N)] for population
+    const k = validGroups.length;
+    let pooledSd: number;
+    if (allSample) {
+      const pooledNum = validGroups.reduce((s, g) => s + (g.n - 1) * g.sd * g.sd, 0);
+      pooledSd = totalN - k > 0 ? Math.sqrt(pooledNum / (totalN - k)) : 0;
+    } else {
+      const pooledNum = validGroups.reduce((s, g) => s + g.n * g.sd * g.sd, 0);
+      pooledSd = totalN > 0 ? Math.sqrt(pooledNum / totalN) : 0;
+    }
+
+    return {
+      totalN,
+      combinedMean,
+      combinedSd,
+      combinedVar,
+      pooledSd,
+      groupCount: validGroups.length,
+      allSample,
+      allPop,
+      mixedTypes: !allSample && !allPop,
+    };
+  }, [groups]);
+
   return (
     <div className="space-y-6">
+      {/* Tab toggle */}
+      <div className="flex gap-1 rounded-lg border border-brand bg-brand-canvas p-1">
+        <button
+          type="button"
+          onClick={() => setTab("raw")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "raw"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Raw Data Calculator
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("groups")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "groups"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Combined Groups Calculator
+        </button>
+      </div>
+
+      {tab === "raw" && (
+        <>
       <CalcCard title="Inputs">
         <Field label="Data set" hint="Separate numbers with commas, spaces or newlines">
           <textarea
@@ -274,17 +389,134 @@ export default function StandardDeviationCalculator() {
           </div>
         </CalcCard>
       )}
-    </div>
-  );
-}
+        </>
+      )}
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border border-brand bg-brand-canvas p-3">
-      <div className="text-xs font-medium text-brand-muted">{label}</div>
-      <div className="mt-1 font-mono text-base font-semibold text-brand-ink tabular-nums">
-        {value}
-      </div>
+      {tab === "groups" && (
+        <>
+          <CalcCard title="Group Inputs">
+            <div className="space-y-2">
+              <div className="grid grid-cols-12 gap-2 px-1 text-xs font-medium uppercase tracking-wide text-brand-muted">
+                <div className="col-span-3">Group size (n)</div>
+                <div className="col-span-3">Mean</div>
+                <div className="col-span-3">Std deviation</div>
+                <div className="col-span-2">SD type</div>
+                <div className="col-span-1"></div>
+              </div>
+              {groups.map((g, i) => (
+                <div key={i} className="grid grid-cols-12 gap-2">
+                  <div className="col-span-3">
+                    <TextInput
+                      type="number"
+                      inputMode="decimal"
+                      value={g.n}
+                      onChange={(e) => {
+                        const next = [...groups];
+                        next[i] = { ...g, n: e.target.value };
+                        setGroups(next);
+                      }}
+                      className="tabular-nums"
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <TextInput
+                      type="number"
+                      inputMode="decimal"
+                      value={g.mean}
+                      onChange={(e) => {
+                        const next = [...groups];
+                        next[i] = { ...g, mean: e.target.value };
+                        setGroups(next);
+                      }}
+                      className="tabular-nums"
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <TextInput
+                      type="number"
+                      inputMode="decimal"
+                      value={g.sd}
+                      onChange={(e) => {
+                        const next = [...groups];
+                        next[i] = { ...g, sd: e.target.value };
+                        setGroups(next);
+                      }}
+                      className="tabular-nums"
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <SelectInput
+                      value={g.type}
+                      onChange={(e) => {
+                        const next = [...groups];
+                        next[i] = { ...g, type: e.target.value as "sample" | "population" };
+                        setGroups(next);
+                      }}
+                    >
+                      <option value="sample">Sample</option>
+                      <option value="population">Population</option>
+                    </SelectInput>
+                  </div>
+                  <div className="col-span-1 flex items-center justify-end">
+                    {groups.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setGroups(groups.filter((_, j) => j !== i))}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand bg-white text-brand-muted hover:bg-accent/50 hover:text-red-600"
+                        aria-label="Remove group"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => setGroups([...groups, { n: "10", mean: "50", sd: "5", type: "sample" as const }])}
+                className="rounded-lg border border-brand bg-white px-3 py-1.5 text-xs font-medium text-brand-ink hover:bg-accent/50"
+              >
+                + Add group
+              </button>
+            </div>
+            <p className="mt-3 text-xs text-brand-muted">
+              Enter each group&apos;s size, mean, and standard deviation. Select whether
+              each SD is a sample or population statistic. The combined SD includes
+              between-group variation; the pooled SD assumes equal variance.
+            </p>
+          </CalcCard>
+
+          {groupResult && (
+            <CalcCard title="Combined Results">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Stat label={`Combined mean (${groupResult.allSample ? "sample" : groupResult.allPop ? "population" : "mixed"})`} value={fmtNum(groupResult.combinedMean, 4)} />
+                <Stat label={`Combined SD (${groupResult.allSample ? "sample" : groupResult.allPop ? "population" : "mixed"})`} value={fmtNum(groupResult.combinedSd, 4)} />
+                <Stat label="Total N" value={fmtNum(groupResult.totalN, 0)} />
+                <Stat label="Groups" value={fmtNum(groupResult.groupCount, 0)} />
+                <Stat label="Combined variance" value={fmtNum(groupResult.combinedVar, 4)} />
+                <Stat label="Pooled within-group SD" value={fmtNum(groupResult.pooledSd, 4)} />
+              </div>
+              {groupResult.mixedTypes && (
+                <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
+                  ⚠ Some groups use sample SD and others use population SD. The
+                  combined SD is computed using a mixed formula. For best results,
+                  use the same SD type for all groups.
+                </p>
+              )}
+              <p className="mt-3 text-xs text-brand-muted">
+                Combined mean = Σ(nᵢ × meanᵢ) / N. Combined SD includes both
+                within-group and between-group variation. Pooled SD assumes equal
+                variance across groups and does not include between-group variation.
+                Do not simply average the group SDs.
+              </p>
+            </CalcCard>
+          )}
+
+          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+        </>
+      )}
 
       <ResultActions summaryText="Calnivo calculation result" disabled={false} />
 
@@ -297,6 +529,17 @@ function Stat({ label, value }: { label: string; value: string }) {
       </ExpandableSection>
 
       <LocalHistory calculatorId="standard-deviation" />
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+      <div className="text-xs font-medium text-brand-muted">{label}</div>
+      <div className="mt-1 font-mono text-base font-semibold text-brand-ink tabular-nums">
+        {value}
+      </div>
     </div>
   );
 }

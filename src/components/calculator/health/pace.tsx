@@ -13,10 +13,18 @@ import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
-type SolveMode = "pace" | "time" | "distance";
+type SolveMode = "pace" | "time" | "distance" | "negsplit";
 type DistanceUnit = "km" | "mi";
 
 const MI_PER_KM = 0.6213711922;
+
+const RACE_DISTANCES: { label: string; km: number }[] = [
+  { label: "5K", km: 5 },
+  { label: "10K", km: 10 },
+  { label: "Half Marathon", km: 21.0975 },
+  { label: "Marathon", km: 42.195 },
+  { label: "Custom", km: 0 },
+];
 
 function parseDurationToSeconds(input: string): number {
   const s = input.trim();
@@ -91,6 +99,7 @@ function ModeToggle({
     { value: "pace", label: "Distance + Time → Pace" },
     { value: "time", label: "Distance + Pace → Time" },
     { value: "distance", label: "Time + Pace → Distance" },
+    { value: "negsplit", label: "Negative Split Planner" },
   ];
   return (
     <div className="flex flex-wrap gap-1 rounded-lg border border-brand bg-brand-canvas p-1">
@@ -120,6 +129,13 @@ export default function PaceCalculator() {
   const [distance, setDistance] = useState("10");
   const [timeStr, setTimeStr] = useState("00:50:00");
   const [paceStr, setPaceStr] = useState("5:00");
+
+  // Negative split mode state
+  const [racePreset, setRacePreset] = useState("10K");
+  const [nsDistance, setNsDistance] = useState("10");
+  const [nsGoalTime, setNsGoalTime] = useState("00:50:00");
+  const [nsSplitPct, setNsSplitPct] = useState("2");
+  const [nsUnit, setNsUnit] = useState<DistanceUnit>("km");
 
   const distKm =
     unit === "km" ? parseNum(distance) : parseNum(distance) / MI_PER_KM;
@@ -178,6 +194,26 @@ export default function PaceCalculator() {
       outDistance: dKm,
       outSeconds: totalSeconds,
     };
+  })();
+
+  // Negative split computation
+  // Definition: p = % by which first-half time exceeds second-half time
+  // T1/T2 = 1 + p, so T2 = T/(2+p), T1 = T(1+p)/(2+p)
+  const negSplit = (() => {
+    if (mode !== "negsplit") return null;
+    const dist = nsUnit === "km" ? parseNum(nsDistance) : parseNum(nsDistance) / MI_PER_KM;
+    const T = parseDurationToSeconds(nsGoalTime);
+    const p = parseNum(nsSplitPct) / 100;
+    if (dist <= 0 || T <= 0) return null;
+
+    const T2 = T / (2 + p);          // second half time
+    const T1 = T * (1 + p) / (2 + p); // first half time
+    const halfDist = dist / 2;
+
+    const pace1 = T1 / halfDist;  // sec per km, first half
+    const pace2 = T2 / halfDist;  // sec per km, second half
+
+    return { T1, T2, T, p, halfDist, pace1, pace2, dist };
   })();
 
   const speedLabel = unit === "km" ? "km/h" : "mph";
@@ -385,10 +421,119 @@ export default function PaceCalculator() {
             </div>
           )}
         </CalcCard>
-      ) : (
+      ) : mode === "negsplit" ? null : (
         <div className="rounded-lg border border-dashed border-brand bg-white px-4 py-6 text-center text-sm text-brand-muted">
           Enter all required fields above to compute your {mode}.
         </div>
+      )}
+
+      {mode === "negsplit" && (
+        <>
+          <CalcCard title="Negative Split Inputs">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Race distance preset">
+                <select
+                  value={racePreset}
+                  onChange={(e) => {
+                    setRacePreset(e.target.value);
+                    const preset = RACE_DISTANCES.find((r) => r.label === e.target.value);
+                    if (preset && preset.km > 0) {
+                      setNsDistance(nsUnit === "km" ? String(preset.km) : String(preset.km * MI_PER_KM));
+                    }
+                  }}
+                  className="w-full rounded-lg border border-brand bg-white px-3 py-2 text-sm text-brand-ink outline-none transition-all focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
+                >
+                  {RACE_DISTANCES.map((r) => (
+                    <option key={r.label} value={r.label}>{r.label}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label={`Distance (${nsUnit})`}>
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={nsDistance}
+                  onChange={(e) => setNsDistance(e.target.value)}
+                  className="tabular-nums"
+                />
+              </Field>
+              <Field label="Goal finish time (hh:mm:ss or mm:ss)">
+                <TextInput
+                  type="text"
+                  value={nsGoalTime}
+                  onChange={(e) => setNsGoalTime(e.target.value)}
+                  placeholder="e.g. 00:50:00"
+                  className="tabular-nums"
+                />
+              </Field>
+              <Field label="Negative split %" hint="2% = first half 2% slower than second half">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={nsSplitPct}
+                  onChange={(e) => setNsSplitPct(e.target.value)}
+                  placeholder="e.g. 2"
+                  className="tabular-nums"
+                />
+              </Field>
+            </div>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="text-xs text-brand-muted">Unit:</span>
+              <UnitToggle
+                value={nsUnit}
+                onChange={(v) => setNsUnit(v)}
+                options={[{ value: "km", label: "km" }, { value: "mi", label: "mi" }]}
+              />
+            </div>
+            <p className="mt-3 text-xs text-brand-muted">
+              Definition: the negative split % is the amount by which the first-half
+              time exceeds the second-half time. At 0%, both halves are equal. At 2%,
+              the first half is 2% slower than the second. 1–3% is a common starting range.
+            </p>
+          </CalcCard>
+
+          {negSplit && (
+            <CalcCard title="Negative Split Results">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <ResultCard
+                  label="First-half time (slower)"
+                  value={formatDuration(negSplit.T1)}
+                  sub={`Pace ${formatPace(negSplit.pace1)}/${nsUnit}`}
+                />
+                <ResultCard
+                  label="Second-half time (faster)"
+                  value={formatDuration(negSplit.T2)}
+                  sub={`Pace ${formatPace(negSplit.pace2)}/${nsUnit}`}
+                  highlight={false}
+                />
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                  <div className="text-xs font-medium text-brand-muted">Total time</div>
+                  <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                    {formatDuration(negSplit.T)}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                  <div className="text-xs font-medium text-brand-muted">Halfway clock time</div>
+                  <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                    {formatDuration(negSplit.T1)}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                  <div className="text-xs font-medium text-brand-muted">Split difference</div>
+                  <div className="mt-1 text-sm font-semibold text-emerald-600 tabular-nums">
+                    −{formatDuration(negSplit.T1 - negSplit.T2)}
+                  </div>
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-brand-muted">
+                T₁ = T × (1 + p) / (2 + p), T₂ = T / (2 + p). The second half
+                pace is faster by definition. Verify T₁ + T₂ = T after rounding.
+              </p>
+            </CalcCard>
+          )}
+        </>
       )}
 
       <ResultActions summaryText="Calnivo calculation result" disabled={false} />

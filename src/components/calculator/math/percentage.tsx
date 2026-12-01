@@ -13,7 +13,7 @@ import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
-type Mode = "of" | "isWhat" | "change" | "incrDecr" | "margin";
+type Mode = "of" | "isWhat" | "change" | "incrDecr" | "margin" | "successive";
 
 interface ModeDef {
   value: Mode;
@@ -27,6 +27,7 @@ const MODES: ModeDef[] = [
   { value: "change", label: "% change from X to Y", short: "% change" },
   { value: "incrDecr", label: "Increase / decrease Y by X%", short: "± %" },
   { value: "margin", label: "Profit margin (price vs cost)", short: "Margin" },
+  { value: "successive", label: "Successive % change (multiple steps)", short: "Successive %" },
 ];
 
 interface ModeResult {
@@ -148,13 +149,46 @@ function computeMargin(a: string, b: string): ModeResult | null {
   };
 }
 
+// Successive percentage change: each step applies to the updated value.
+// cumulative multiplier = Π(1 + rᵢ), final value = start × multiplier,
+// net % change = (multiplier − 1) × 100.
+interface SuccessiveStep {
+  pct: number;
+  valueAfter: number;
+}
+
+function computeSuccessive(
+  startValue: string,
+  changes: string[],
+): { steps: SuccessiveStep[]; finalValue: number; netPct: number; multiplier: number } | null {
+  const start = parseNum(startValue);
+  if (!isFinite(start)) return null;
+  let current = start;
+  let multiplier = 1;
+  const steps: SuccessiveStep[] = [];
+  for (const changeStr of changes) {
+    const pct = parseNum(changeStr);
+    if (!isFinite(pct)) continue;
+    const factor = 1 + pct / 100;
+    current = current * factor;
+    multiplier *= factor;
+    steps.push({ pct, valueAfter: current });
+  }
+  const netPct = (multiplier - 1) * 100;
+  return { steps, finalValue: current, netPct, multiplier };
+}
+
 export default function PercentageCalculator() {
   const [mode, setMode] = useState<Mode>("of");
   const [a, setA] = useState("20");
   const [b, setB] = useState("150");
   const [sign, setSign] = useState<"up" | "down">("up");
+  // Successive mode state
+  const [startVal, setStartVal] = useState("100");
+  const [changes, setChanges] = useState<string[]>(["20", "-20"]);
 
-  const res = mode === "margin" ? computeMargin(a, b) : compute(mode, a, b, sign);
+  const res = mode === "margin" ? computeMargin(a, b) : mode === "successive" ? null : compute(mode, a, b, sign);
+  const succRes = mode === "successive" ? computeSuccessive(startVal, changes) : null;
 
   return (
     <div className="space-y-6">
@@ -291,13 +325,135 @@ export default function PercentageCalculator() {
           </div>
         )}
 
+        {mode === "successive" && (
+          <div className="space-y-4">
+            <Field label="Starting value">
+              <TextInput
+                type="number"
+                value={startVal}
+                onChange={(e) => setStartVal(e.target.value)}
+                placeholder="100"
+              />
+            </Field>
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-sm font-medium text-brand-ink">
+                  Percentage changes (use negative for decrease)
+                </span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setChanges([...changes, ""])}
+                    className="rounded-lg border border-brand bg-white px-3 py-1 text-xs font-medium text-brand-ink hover:bg-accent/50"
+                  >
+                    + Add step
+                  </button>
+                  {changes.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setChanges(changes.slice(0, -1))}
+                      className="rounded-lg border border-brand bg-white px-3 py-1 text-xs font-medium text-brand-muted hover:bg-accent/50"
+                    >
+                      − Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="space-y-2">
+                {changes.map((change, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className="w-8 shrink-0 text-xs font-medium text-brand-muted">
+                      {i + 1}.
+                    </span>
+                    <TextInput
+                      type="number"
+                      value={change}
+                      onChange={(e) => {
+                        const next = [...changes];
+                        next[i] = e.target.value;
+                        setChanges(next);
+                      }}
+                      placeholder="e.g. 20 or -15"
+                    />
+                    <span className="shrink-0 text-xs text-brand-muted">%</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className="text-xs text-brand-muted">
+              Each step applies to the updated value from the previous step.
+              For +20% then −20%: 100 → 120 → 96 (net −4%), not back to 100.
+            </p>
+          </div>
+        )}
+
         <p className="mt-4 text-xs text-brand-muted">
           <span className="font-semibold text-brand-ink">Formula: </span>
-          {res?.formula ?? ""}
+          {mode === "successive"
+            ? "Final = Start × Π(1 + rᵢ), Net % = (Multiplier − 1) × 100"
+            : res?.formula ?? ""}
         </p>
       </CalcCard>
 
       <CalcCard title="Result">
+        {mode === "successive" && succRes && (
+          <>
+            <ResultCard
+              label="Final value"
+              value={fmtNum(succRes.finalValue, 4)}
+              sub={`Net change: ${fmtNum(succRes.netPct, 4)}%`}
+            />
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                <div className="text-xs font-medium text-brand-muted">
+                  Net percentage change
+                </div>
+                <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                  {fmtNum(succRes.netPct, 4)}%
+                </div>
+              </div>
+              <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                <div className="text-xs font-medium text-brand-muted">
+                  Cumulative multiplier
+                </div>
+                <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                  {fmtNum(succRes.multiplier, 6)}
+                </div>
+              </div>
+            </div>
+            {succRes.steps.length > 0 && (
+              <div className="mt-4">
+                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
+                  Step-by-step breakdown
+                </div>
+                <div className="overflow-hidden rounded-lg border border-brand">
+                  <table className="w-full border-collapse text-sm">
+                    <thead>
+                      <tr className="bg-muted/50 text-left text-xs font-semibold uppercase tracking-wide text-brand-muted">
+                        <th className="px-3 py-2">Step</th>
+                        <th className="px-3 py-2 text-right">Change</th>
+                        <th className="px-3 py-2 text-right">Value after</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border text-brand-ink">
+                      {succRes.steps.map((s, i) => (
+                        <tr key={i}>
+                          <td className="px-3 py-2 font-medium">{i + 1}</td>
+                          <td className="px-3 py-2 text-right tabular-nums">
+                            {s.pct > 0 ? "+" : ""}{fmtNum(s.pct, 4)}%
+                          </td>
+                          <td className="px-3 py-2 text-right tabular-nums font-medium">
+                            {fmtNum(s.valueAfter, 4)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </>
+        )}
         {res && (
           <>
             <ResultCard

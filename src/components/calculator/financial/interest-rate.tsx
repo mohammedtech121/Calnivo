@@ -14,9 +14,16 @@ import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
 export default function InterestRateCalculator() {
+  const [tab, setTab] = useState<"solver" | "weighted">("solver");
   const [amount, setAmount] = useState("20000");
   const [payment, setPayment] = useState("400");
   const [term, setTerm] = useState("60");
+
+  // Weighted average mode state
+  const [loans, setLoans] = useState([
+    { balance: "10000", rate: "5" },
+    { balance: "30000", rate: "9" },
+  ]);
 
   const r = useMemo(() => {
     const P = parseNum(amount);
@@ -125,8 +132,50 @@ export default function InterestRateCalculator() {
     };
   }, [amount, payment, term]);
 
+  // Weighted average computation
+  const weightedResult = useMemo(() => {
+    const valid = loans
+      .map((l) => ({ balance: parseNum(l.balance), rate: parseNum(l.rate) }))
+      .filter((l) => l.balance > 0 && isFinite(l.rate));
+    if (valid.length === 0) return null;
+    const totalBalance = valid.reduce((s, l) => s + l.balance, 0);
+    const weightedSum = valid.reduce((s, l) => s + l.balance * l.rate, 0);
+    const blendedRate = totalBalance > 0 ? weightedSum / totalBalance : 0;
+    return { totalBalance, blendedRate, loanCount: valid.length };
+  }, [loans]);
+
   return (
     <div className="space-y-4">
+      {/* Tab toggle */}
+      <div className="flex gap-1 rounded-lg border border-brand bg-brand-canvas p-1">
+        <button
+          type="button"
+          onClick={() => setTab("solver")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "solver"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Interest Rate Solver
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("weighted")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "weighted"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Weighted Average Rate
+        </button>
+      </div>
+
+      {tab === "solver" && (
+        <>
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
         <CalcCard title="Loan Inputs">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -219,6 +268,105 @@ export default function InterestRateCalculator() {
           . A 12% nominal APR compounded monthly gives a 12.68% APY.
         </p>
       </CalcCard>
+        </>
+      )}
+
+      {tab === "weighted" && (
+        <>
+          <CalcCard title="Loan Balances and Rates">
+            <div className="space-y-2">
+              <div className="grid grid-cols-12 gap-2 px-1 text-xs font-medium uppercase tracking-wide text-brand-muted">
+                <div className="col-span-5">Outstanding balance ($)</div>
+                <div className="col-span-5">Annual interest rate (%)</div>
+                <div className="col-span-2"></div>
+              </div>
+              {loans.map((loan, i) => (
+                <div key={i} className="grid grid-cols-12 gap-2">
+                  <div className="col-span-5">
+                    <TextInput
+                      type="text"
+                      inputMode="decimal"
+                      value={loan.balance}
+                      onChange={(e) => {
+                        const next = [...loans];
+                        next[i] = { ...loan, balance: e.target.value };
+                        setLoans(next);
+                      }}
+                      className="tabular-nums"
+                    />
+                  </div>
+                  <div className="col-span-5">
+                    <TextInput
+                      type="text"
+                      inputMode="decimal"
+                      value={loan.rate}
+                      onChange={(e) => {
+                        const next = [...loans];
+                        next[i] = { ...loan, rate: e.target.value };
+                        setLoans(next);
+                      }}
+                      className="tabular-nums"
+                    />
+                  </div>
+                  <div className="col-span-2 flex items-center">
+                    {loans.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setLoans(loans.filter((_, j) => j !== i))}
+                        className="rounded-lg border border-brand bg-white px-2 py-1.5 text-xs text-brand-muted hover:bg-accent/50"
+                      >
+                        ✕ Remove
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => setLoans([...loans, { balance: "", rate: "" }])}
+                className="rounded-lg border border-brand bg-white px-3 py-1.5 text-xs font-medium text-brand-ink hover:bg-accent/50"
+              >
+                + Add loan
+              </button>
+            </div>
+            <p className="mt-3 text-xs text-brand-muted">
+              Weighted average rate = Σ(balance × rate) / Σ(balance). This is a
+              rate-only comparison. A lower rate does not guarantee savings —
+              consider fees, remaining term, and payment timing before refinancing.
+            </p>
+          </CalcCard>
+
+          {weightedResult && (
+            <CalcCard title="Weighted Average Result">
+              <ResultCard
+                label="Blended (weighted average) rate"
+                value={fmtPct(weightedResult.blendedRate, 4)}
+                sub={`${weightedResult.loanCount} loan${weightedResult.loanCount === 1 ? "" : "s"} · total ${fmtMoney(weightedResult.totalBalance)}`}
+              />
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                  <div className="text-xs font-medium text-brand-muted">Total balance</div>
+                  <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                    {fmtMoney(weightedResult.totalBalance)}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                  <div className="text-xs font-medium text-brand-muted">Blended rate</div>
+                  <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                    {fmtPct(weightedResult.blendedRate, 4)}
+                  </div>
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-brand-muted">
+                Formula: Σ(balanceᵢ × rateᵢ) / Σ(balanceᵢ). Verified: $10,000 at
+                5% + $30,000 at 9% = 8.00%.
+              </p>
+            </CalcCard>
+          )}
+        </>
+      )}
 
       <ResultActions summaryText="Calnivo calculation result" disabled={false} />
 

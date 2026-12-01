@@ -39,6 +39,7 @@ interface DayRow {
   start: string; // HH:MM
   end: string; // HH:MM
   break: string; // minutes
+  breakPaid: boolean; // whether break is paid
 }
 
 let nextId = 7;
@@ -68,6 +69,7 @@ export default function HoursCalculator() {
       start: "09:00",
       end: "17:00",
       break: "30",
+      breakPaid: false,
     })),
   );
   const [rate, setRate] = useState<string>("25");
@@ -76,17 +78,18 @@ export default function HoursCalculator() {
     return rows.map((r) => {
       const start = parseHM(r.start);
       const end = parseHM(r.end);
-      let worked = 0;
-      // Break minutes cannot be negative — clamp to 0 (defensive against
-      // non-numeric or "-30" style entries that would otherwise inflate hours).
+      let grossMin = 0;
+      let workedMin = 0;
       const breakMin = Math.max(0, parseNum(r.break));
       let valid = start !== null && end !== null;
       if (valid) {
         let diff = (end as number) - (start as number);
         if (diff < 0) diff += 24 * 60; // overnight shift
-        worked = Math.max(0, diff - breakMin);
+        grossMin = Math.max(0, diff);
+        // Paid breaks remain in worked hours; unpaid breaks are deducted
+        workedMin = r.breakPaid ? grossMin : Math.max(0, grossMin - breakMin);
       }
-      return { ...r, workedMin: worked, breakMin, valid };
+      return { ...r, grossMin, workedMin, breakMin, valid };
     });
   }, [rows]);
 
@@ -100,7 +103,7 @@ export default function HoursCalculator() {
   function addRow() {
     setRows((prev) => [
       ...prev,
-      { id: nextId++, label: `Custom ${prev.length + 1}`, start: "09:00", end: "17:00", break: "30" },
+      { id: nextId++, label: `Custom ${prev.length + 1}`, start: "09:00", end: "17:00", break: "30", breakPaid: false },
     ]);
   }
   function removeRow(id: number) {
@@ -118,9 +121,10 @@ export default function HoursCalculator() {
         <div className="space-y-2">
           <div className="grid grid-cols-12 gap-2 px-1 text-xs font-medium uppercase tracking-wide text-brand-muted">
             <div className="col-span-3 sm:col-span-2">Day</div>
-            <div className="col-span-3 sm:col-span-3">Start</div>
-            <div className="col-span-3 sm:col-span-3">End</div>
-            <div className="col-span-2 sm:col-span-3">Break (min)</div>
+            <div className="col-span-3 sm:col-span-2">Start</div>
+            <div className="col-span-3 sm:col-span-2">End</div>
+            <div className="col-span-2 sm:col-span-2">Break (min)</div>
+            <div className="col-span-2 sm:col-span-3">Break paid?</div>
             <div className="col-span-1"></div>
           </div>
 
@@ -132,7 +136,7 @@ export default function HoursCalculator() {
                   onChange={(e) => update(r.id, { label: e.target.value })}
                 />
               </div>
-              <div className="col-span-3 sm:col-span-3">
+              <div className="col-span-3 sm:col-span-2">
                 <TextInput
                   type="time"
                   value={r.start}
@@ -140,7 +144,7 @@ export default function HoursCalculator() {
                   className="tabular-nums"
                 />
               </div>
-              <div className="col-span-3 sm:col-span-3">
+              <div className="col-span-3 sm:col-span-2">
                 <TextInput
                   type="time"
                   value={r.end}
@@ -148,7 +152,7 @@ export default function HoursCalculator() {
                   className="tabular-nums"
                 />
               </div>
-              <div className="col-span-2 sm:col-span-3">
+              <div className="col-span-2 sm:col-span-2">
                 <TextInput
                   type="number"
                   inputMode="numeric"
@@ -156,6 +160,20 @@ export default function HoursCalculator() {
                   onChange={(e) => update(r.id, { break: e.target.value })}
                   className="tabular-nums"
                 />
+              </div>
+              <div className="col-span-2 sm:col-span-3 flex items-center">
+                <button
+                  type="button"
+                  onClick={() => update(r.id, { breakPaid: !r.breakPaid })}
+                  className={
+                    "rounded-lg border px-2 py-1.5 text-xs font-medium transition-colors " +
+                    (r.breakPaid
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                      : "border-brand bg-white text-brand-muted hover:bg-accent/50")
+                  }
+                >
+                  {r.breakPaid ? "✓ Paid" : "Unpaid"}
+                </button>
               </div>
               <div className="col-span-1 flex items-center justify-end">
                 <button
@@ -234,7 +252,7 @@ export default function HoursCalculator() {
       <CalcCard title="Results">
         <div className="grid gap-3 sm:grid-cols-3">
           <ResultCard
-            label="Total hours"
+            label="Net paid hours"
             value={fmtHours(totalMin)}
             sub={`${fmtNum(totalHours, 2)} decimal hours`}
           />
@@ -245,15 +263,40 @@ export default function HoursCalculator() {
             highlight={false}
           />
           <ResultCard
-            label="Total break"
-            value={`${fmtNum(
-              computed.reduce((s, r) => s + r.breakMin, 0),
-              0,
-            )} min`}
-            sub={`${rows.length} day${rows.length === 1 ? "" : "s"}`}
+            label="Gross hours (incl. breaks)"
+            value={fmtHours(computed.reduce((s, r) => s + r.grossMin, 0))}
+            sub={`${fmtNum(computed.reduce((s, r) => s + r.grossMin, 0) / 60, 2)} decimal`}
             highlight={false}
           />
         </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-brand bg-brand-canvas p-3 text-center">
+            <div className="text-xs uppercase tracking-wide text-brand-muted">
+              Unpaid break minutes
+            </div>
+            <div className="mt-1 text-lg font-semibold tabular-nums text-brand-ink">
+              {computed.filter((r) => !r.breakPaid).reduce((s, r) => s + r.breakMin, 0)} min
+            </div>
+          </div>
+          <div className="rounded-lg border border-brand bg-brand-canvas p-3 text-center">
+            <div className="text-xs uppercase tracking-wide text-brand-muted">
+              Overnight shifts detected
+            </div>
+            <div className="mt-1 text-lg font-semibold tabular-nums text-brand-ink">
+              {computed.filter((r) => {
+                const s = parseHM(r.start);
+                const e = parseHM(r.end);
+                return s !== null && e !== null && e < s;
+              }).length}
+            </div>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-brand-muted">
+          Net paid hours = gross shift duration − unpaid breaks. Paid breaks
+          remain included. Overnight shifts (end time earlier than start time)
+          are automatically detected and roll past midnight. Decimal hours are
+          shown for timesheet/payroll entry.
+        </p>
       </CalcCard>
 
       <ResultActions summaryText="Calnivo calculation result" disabled={false} />

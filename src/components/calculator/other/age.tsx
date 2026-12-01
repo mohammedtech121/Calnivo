@@ -36,10 +36,13 @@ function todayStr(): string {
 }
 
 export default function AgeCalculator() {
+  const [tab, setTab] = useState<"age" | "retirement">("age");
   const [birth, setBirth] = useState<string>("2000-01-01");
   // Start empty to avoid SSR/hydration mismatch; set the visitor's local
   // current date only after mount in the browser.
   const [ageAt, setAgeAt] = useState<string>("");
+  // Retirement mode state
+  const [retirementAge, setRetirementAge] = useState<string>("65");
 
   useEffect(() => {
     // Set the visitor's local current date after mount to avoid SSR/hydration
@@ -119,8 +122,85 @@ export default function AgeCalculator() {
     };
   }, [birth, ageAt]);
 
+  // ── Retirement date computation ──
+  const retireResult = useMemo(() => {
+    if (!birth) return null;
+    const b = parse(birth, "yyyy-MM-dd", new Date());
+    if (!isValid(b)) return null;
+    const targetAge = parseNum(retirementAge);
+    if (targetAge <= 0) return null;
+
+    // Retirement date = DOB + targetAge calendar years.
+    // Feb 29 birthdays in non-leap target years roll to Feb 28 (JS Date behavior).
+    const retireDate = new Date(
+      b.getFullYear() + targetAge,
+      b.getMonth(),
+      b.getDate(),
+    );
+
+    const today = ageAt ? parse(ageAt, "yyyy-MM-dd", new Date()) : new Date();
+    if (!isValid(today)) return null;
+
+    // Time remaining until retirement
+    let rYears = retireDate.getFullYear() - today.getFullYear();
+    let rMonths = retireDate.getMonth() - today.getMonth();
+    let rDays = retireDate.getDate() - today.getDate();
+    if (rDays < 0) {
+      rMonths -= 1;
+      const prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      rDays += prevMonthLastDay;
+    }
+    if (rMonths < 0) {
+      rYears -= 1;
+      rMonths += 12;
+    }
+
+    const totalDaysRemaining = differenceInCalendarDays(retireDate, today);
+    const alreadyReached = totalDaysRemaining <= 0;
+
+    return {
+      retireDate: format(retireDate, "MMM d, yyyy"),
+      retireDow: DOW[retireDate.getDay()],
+      rYears: Math.max(0, rYears),
+      rMonths: Math.max(0, rMonths),
+      rDays: Math.max(0, rDays),
+      totalDaysRemaining,
+      alreadyReached,
+    };
+  }, [birth, retirementAge, ageAt]);
+
   return (
     <div className="space-y-6">
+      {/* Tab toggle */}
+      <div className="flex gap-1 rounded-lg border border-brand bg-brand-canvas p-1">
+        <button
+          type="button"
+          onClick={() => setTab("age")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "age"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Age Calculator
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("retirement")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "retirement"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Retirement Age Calculator
+        </button>
+      </div>
+
+      {tab === "age" && (
+        <>
       <CalcCard title="Inputs">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Birth Date">
@@ -227,6 +307,78 @@ function Stat({
       >
         <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
       </ExpandableSection>
+        </>
+      )}
+
+      {tab === "retirement" && (
+        <>
+          <CalcCard title="Retirement Date Inputs">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Date of Birth">
+                <TextInput
+                  type="date"
+                  value={birth}
+                  onChange={(e) => setBirth(e.target.value)}
+                />
+              </Field>
+              <Field label="Target Retirement Age" hint="e.g. 65 for standard retirement">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={retirementAge}
+                  onChange={(e) => setRetirementAge(e.target.value)}
+                  placeholder="65"
+                  className="tabular-nums"
+                />
+              </Field>
+            </div>
+            <p className="mt-3 text-xs text-brand-muted">
+              This calculator estimates the date you reach a chosen age. It does not
+              determine pension or Social Security eligibility, which depends on your
+              country, birth year, and contribution record. Consult your pension provider
+              for official eligibility dates.
+            </p>
+          </CalcCard>
+
+          {retireResult && (
+            <CalcCard title="Retirement Date">
+              <ResultCard
+                label="Estimated retirement date"
+                value={retireResult.retireDate}
+                sub={retireResult.alreadyReached
+                  ? "This age has already been reached"
+                  : `${retireResult.retireDow}`}
+              />
+              {!retireResult.alreadyReached ? (
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                    <div className="text-xs font-medium text-brand-muted">Time remaining</div>
+                    <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                      {retireResult.rYears}y {retireResult.rMonths}m {retireResult.rDays}d
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                    <div className="text-xs font-medium text-brand-muted">Total days remaining</div>
+                    <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                      {fmtNum(retireResult.totalDaysRemaining, 0)}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-3 text-xs text-emerald-600">
+                  You have already reached this age. Choose a higher target age for a future date.
+                </p>
+              )}
+              <p className="mt-3 text-xs text-brand-muted">
+                Retirement date = Date of Birth + target age in calendar years.
+                Feb 29 birthdays in non-leap target years roll to Feb 28.
+              </p>
+            </CalcCard>
+          )}
+
+          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+        </>
+      )}
 
       <LocalHistory calculatorId="age" />
     </div>

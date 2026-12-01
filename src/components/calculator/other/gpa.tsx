@@ -52,12 +52,20 @@ interface Course {
 let nextId = 4;
 
 export default function GpaCalculator() {
+  const [tab, setTab] = useState<"courses" | "raise">("courses");
   const [courses, setCourses] = useState<Course[]>([
     { id: 1, name: "Calculus I", grade: "A", credits: "4" },
     { id: 2, name: "English 101", grade: "B+", credits: "3" },
     { id: 3, name: "Intro to CS", grade: "A-", credits: "3" },
   ]);
   const [scaleMax, setScaleMax] = useState<string>("4.0");
+
+  // Raise GPA mode state
+  const [currentGpa, setCurrentGpa] = useState("3.30");
+  const [completedCredits, setCompletedCredits] = useState("60");
+  const [targetGpa, setTargetGpa] = useState("3.50");
+  const [plannedCredits, setPlannedCredits] = useState("15");
+  const [raiseScaleMax, setRaiseScaleMax] = useState("4.0");
 
   const computed = useMemo(() => {
     return courses.map((c) => {
@@ -74,6 +82,35 @@ export default function GpaCalculator() {
   const scaleNum = parseNum(scaleMax) || 4.0;
   const scaledGpa = scaleNum === 4.0 ? gpa : (gpa / 4.0) * scaleNum;
   const safeGpa = isFinite(scaledGpa) ? scaledGpa : 0;
+
+  // ── Raise GPA computation ──
+  // Required GPA on planned future credits =
+  //   [target × (completed + new) − current × completed] / new
+  const raiseGmax = parseNum(raiseScaleMax) || 4.0;
+  const raiseGc = parseNum(currentGpa);
+  const raiseCc = parseNum(completedCredits);
+  const raiseGt = parseNum(targetGpa);
+  const raiseCnew = parseNum(plannedCredits);
+
+  const raiseResult = useMemo(() => {
+    if (raiseCnew <= 0 || raiseCc < 0 || raiseGmax <= 0) return null;
+    // Already at or above target
+    if (raiseGc >= raiseGt) {
+      return { requiredGpa: 0, feasible: true, alreadyMet: true, maxAchievable: raiseGc, extraCredits: 0 };
+    }
+    const required = (raiseGt * (raiseCc + raiseCnew) - raiseGc * raiseCc) / raiseCnew;
+    const feasible = required <= raiseGmax;
+    // Maximum achievable GPA after planned credits (all max grades)
+    const maxAchievable = (raiseGc * raiseCc + raiseGmax * raiseCnew) / (raiseCc + raiseCnew);
+    // Extra credits needed at max grade: Cextra = C × (Gt − Gc) / (Gmax − Gt)
+    let extraCredits = 0;
+    if (raiseGt < raiseGmax) {
+      extraCredits = raiseCc * (raiseGt - raiseGc) / (raiseGmax - raiseGt);
+    } else {
+      extraCredits = Infinity; // target equals or exceeds max — can't reach exactly
+    }
+    return { requiredGpa: required, feasible, alreadyMet: false, maxAchievable, extraCredits };
+  }, [raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax]);
 
   function addCourse() {
     setCourses((prev) => [
@@ -92,6 +129,36 @@ export default function GpaCalculator() {
 
   return (
     <div className="space-y-6">
+      {/* Tab toggle */}
+      <div className="flex gap-1 rounded-lg border border-brand bg-brand-canvas p-1">
+        <button
+          type="button"
+          onClick={() => setTab("courses")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "courses"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Course GPA Calculator
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("raise")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "raise"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Raise GPA Planner
+        </button>
+      </div>
+
+      {tab === "courses" && (
+        <>
       <CalcCard title="Courses">
         <div className="space-y-2">
           <div className="grid grid-cols-12 gap-2 px-1 text-xs font-medium uppercase tracking-wide text-brand-muted">
@@ -238,6 +305,121 @@ export default function GpaCalculator() {
       >
         <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
       </ExpandableSection>
+        </>
+      )}
+
+      {tab === "raise" && (
+        <>
+          <CalcCard title="Raise GPA Planner">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Current cumulative GPA">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={currentGpa}
+                  onChange={(e) => setCurrentGpa(e.target.value)}
+                  placeholder="e.g. 3.30"
+                  className="tabular-nums"
+                />
+              </Field>
+              <Field label="Completed credits">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={completedCredits}
+                  onChange={(e) => setCompletedCredits(e.target.value)}
+                  placeholder="e.g. 60"
+                  className="tabular-nums"
+                />
+              </Field>
+              <Field label="Target GPA">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={targetGpa}
+                  onChange={(e) => setTargetGpa(e.target.value)}
+                  placeholder="e.g. 3.50"
+                  className="tabular-nums"
+                />
+              </Field>
+              <Field label="Planned new credits">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={plannedCredits}
+                  onChange={(e) => setPlannedCredits(e.target.value)}
+                  placeholder="e.g. 15"
+                  className="tabular-nums"
+                />
+              </Field>
+              <Field label="GPA scale maximum">
+                <SelectInput
+                  value={raiseScaleMax}
+                  onChange={(e) => setRaiseScaleMax(e.target.value)}
+                >
+                  <option value="4.0">4.0</option>
+                  <option value="5.0">5.0</option>
+                  <option value="10.0">10.0</option>
+                </SelectInput>
+              </Field>
+            </div>
+          </CalcCard>
+
+          {raiseResult && (
+            <CalcCard title="Results">
+              {raiseResult.alreadyMet ? (
+                <ResultCard
+                  label="Target already met"
+                  value="✓ Achieved"
+                  sub={`Your current GPA (${fmtNum(raiseGc, 2)}) already meets or exceeds the target (${fmtNum(raiseGt, 2)}).`}
+                />
+              ) : (
+                <>
+                  <ResultCard
+                    label="Required GPA this term"
+                    value={fmtNum(raiseResult.requiredGpa, 2)}
+                    sub={`over ${fmtNum(raiseCnew, 0)} credits to reach ${fmtNum(raiseGt, 2)}`}
+                  />
+                  <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                    <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                      <div className="text-xs font-medium text-brand-muted">Feasibility</div>
+                      <div className={"mt-1 text-sm font-semibold " + (raiseResult.feasible ? "text-emerald-600" : "text-red-600")}>
+                        {raiseResult.feasible ? "✓ Achievable" : "✗ Not achievable"}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                      <div className="text-xs font-medium text-brand-muted">Max achievable GPA</div>
+                      <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                        {fmtNum(raiseResult.maxAchievable, 2)}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                      <div className="text-xs font-medium text-brand-muted">
+                        Extra credits at max grade
+                      </div>
+                      <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                        {isFinite(raiseResult.extraCredits) ? fmtNum(raiseResult.extraCredits, 0) : "∞"}
+                      </div>
+                    </div>
+                  </div>
+                  {!raiseResult.feasible && (
+                    <p className="mt-3 text-xs text-red-600">
+                      The required GPA ({fmtNum(raiseResult.requiredGpa, 2)}) exceeds the scale
+                      maximum ({fmtNum(raiseGmax, 1)}). You need more credits or a lower target.
+                    </p>
+                  )}
+                  <p className="mt-3 text-xs text-brand-muted">
+                    Formula: Required GPA = [Target × (Completed + New) − Current × Completed] ÷ New.
+                    Extra credits at max grade assumes every future credit receives the scale maximum.
+                  </p>
+                </>
+              )}
+            </CalcCard>
+          )}
+
+          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+        </>
+      )}
 
       <LocalHistory calculatorId="gpa" />
     </div>

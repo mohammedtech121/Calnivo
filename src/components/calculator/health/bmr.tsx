@@ -16,12 +16,13 @@ import { LocalHistory } from "@/components/calculator/LocalHistory";
 
 const LB_PER_KG = 2.2046226218;
 
-type Formula = "mifflin" | "harris" | "katch";
+type Formula = "mifflin" | "harris" | "katch" | "cunningham";
 
 const FORMULAS: { value: Formula; label: string }[] = [
   { value: "mifflin", label: "Mifflin-St Jeor" },
   { value: "harris", label: "Harris-Benedict (revised)" },
   { value: "katch", label: "Katch-McArdle (uses body fat %)" },
+  { value: "cunningham", label: "Cunningham (uses body fat %)" },
 ];
 
 function UnitToggle<T extends string>({
@@ -94,6 +95,10 @@ export default function BMRCalculator() {
     katch:
       weightInKgVal > 0 && bfPctNum > 0 && bfPctNum < 100
         ? 370 + 21.6 * leanMassKg
+        : NaN,
+    cunningham:
+      weightInKgVal > 0 && bfPctNum > 0 && bfPctNum < 100
+        ? 500 + 22 * leanMassKg
         : NaN,
   } as const;
 
@@ -216,8 +221,8 @@ export default function BMRCalculator() {
             </SelectInput>
           </Field>
 
-          {formula === "katch" && (
-            <Field label="Body fat %" hint="Required for Katch-McArdle">
+          {(formula === "katch" || formula === "cunningham") && (
+            <Field label="Body fat %" hint="Required for Katch-McArdle and Cunningham">
               <TextInput
                 type="number"
                 min={0}
@@ -277,6 +282,15 @@ export default function BMRCalculator() {
                     <td className="px-3 py-2 font-medium">Katch-McArdle</td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {isFinite(all.katch) ? fmtNum(all.katch, 0) : "—"}
+                    </td>
+                    <td className="px-3 py-2 text-right text-xs text-brand-muted">
+                      Lean-mass based (BF% required)
+                    </td>
+                  </tr>
+                  <tr className={formula === "cunningham" ? "bg-accent/40" : ""}>
+                    <td className="px-3 py-2 font-medium">Cunningham</td>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      {isFinite(all.cunningham) ? fmtNum(all.cunningham, 0) : "—"}
                     </td>
                     <td className="px-3 py-2 text-right text-xs text-brand-muted">
                       Lean-mass based (BF% required)

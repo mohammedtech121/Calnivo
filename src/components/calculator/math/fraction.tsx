@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   CalcCard,
   Field,
@@ -173,11 +173,24 @@ function compute(
 }
 
 export default function FractionCalculator() {
+  const [tab, setTab] = useState<"arithmetic" | "tape">("arithmetic");
   const [aNum, setANum] = useState("1");
   const [aDen, setADen] = useState("2");
   const [bNum, setBNum] = useState("3");
   const [bDen, setBDen] = useState("4");
   const [op, setOp] = useState<Op>("add");
+
+  // Tape measure mode state
+  const [tapeAft, setTapeAft] = useState("3");
+  const [tapeAin, setTapeAin] = useState("3");
+  const [tapeAnum, setTapeAnum] = useState("3");
+  const [tapeAden, setTapeAden] = useState("4");
+  const [tapeBft, setTapeBft] = useState("2");
+  const [tapeBin, setTapeBin] = useState("5");
+  const [tapeBnum, setTapeBnum] = useState("5");
+  const [tapeBden, setTapeBden] = useState("8");
+  const [tapeOp, setTapeOp] = useState<"add" | "sub" | "half">("add");
+  const [tapePrec, setTapePrec] = useState("16");
 
   const aN = parseNum(aNum);
   const aD = parseNum(aDen);
@@ -187,8 +200,90 @@ export default function FractionCalculator() {
   const result = compute(aN, aD, bN, bD, op);
   const opSym = OPS.find((o) => o.value === op)!.symbol;
 
+  // Tape measure computation
+  const tapeResult = useMemo(() => {
+    const toTotalInches = (ft: string, inch: string, num: string, den: string) => {
+      const f = parseNum(ft);
+      const i = parseNum(inch);
+      const n = parseNum(num);
+      const d = parseNum(den);
+      if (d === 0) return f * 12 + i;
+      return f * 12 + i + n / d;
+    };
+
+    const aIn = toTotalInches(tapeAft, tapeAin, tapeAnum, tapeAden);
+    const bIn = toTotalInches(tapeBft, tapeBin, tapeBnum, tapeBden);
+
+    let resultIn = 0;
+    if (tapeOp === "add") resultIn = aIn + bIn;
+    else if (tapeOp === "sub") resultIn = Math.max(0, aIn - bIn);
+    else if (tapeOp === "half") resultIn = aIn / 2;
+
+    // Round to selected precision (1/q inch)
+    const q = parseNum(tapePrec);
+    const rounded = q > 0 ? Math.round(resultIn * q) / q : resultIn;
+
+    // Convert back to feet, inches, fraction
+    const totalInchesRounded = Math.floor(rounded);
+    const fracPart = rounded - totalInchesRounded;
+    const feet = Math.floor(totalInchesRounded / 12);
+    const inches = totalInchesRounded % 12;
+
+    // Simplify fraction
+    const numFrac = Math.round(fracPart * q);
+    const denFrac = q;
+    const g = numFrac > 0 ? gcd(numFrac, denFrac) : 0;
+    const simpNum = g > 0 ? numFrac / g : 0;
+    const simpDen = g > 0 ? denFrac / g : 1;
+
+    const decimalInches = rounded;
+    const mm = rounded * 25.4;
+
+    return {
+      feet,
+      inches,
+      simpNum,
+      simpDen,
+      rounded,
+      decimalInches,
+      mm,
+      aIn,
+      bIn,
+    };
+  }, [tapeAft, tapeAin, tapeAnum, tapeAden, tapeBft, tapeBin, tapeBnum, tapeBden, tapeOp, tapePrec]);
+
   return (
     <div className="space-y-6">
+      {/* Tab toggle */}
+      <div className="flex gap-1 rounded-lg border border-brand bg-brand-canvas p-1">
+        <button
+          type="button"
+          onClick={() => setTab("arithmetic")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "arithmetic"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Fraction Arithmetic
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("tape")}
+          className={
+            "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+            (tab === "tape"
+              ? "bg-brand-accent-gradient text-white shadow-accent"
+              : "text-brand-muted hover:text-brand-ink")
+          }
+        >
+          Tape Measure Fractions
+        </button>
+      </div>
+
+      {tab === "arithmetic" && (
+        <>
       <CalcCard title="Inputs">
         <div className="grid items-end gap-4 sm:grid-cols-[1fr_auto_1fr]">
           <FractionInput
@@ -303,6 +398,141 @@ export default function FractionCalculator() {
           </>
         )}
       </CalcCard>
+        </>
+      )}
+
+      {tab === "tape" && (
+        <>
+          <CalcCard title="Tape Measure Inputs">
+            <div className="space-y-4">
+              {/* Measurement A */}
+              <div>
+                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
+                  Measurement A
+                </div>
+                <div className="grid grid-cols-4 gap-2">
+                  <Field label="Feet">
+                    <TextInput type="number" inputMode="decimal" value={tapeAft} onChange={(e) => setTapeAft(e.target.value)} className="tabular-nums text-center" />
+                  </Field>
+                  <Field label="Inches">
+                    <TextInput type="number" inputMode="decimal" value={tapeAin} onChange={(e) => setTapeAin(e.target.value)} className="tabular-nums text-center" />
+                  </Field>
+                  <Field label="Frac num">
+                    <TextInput type="number" inputMode="decimal" value={tapeAnum} onChange={(e) => setTapeAnum(e.target.value)} className="tabular-nums text-center" />
+                  </Field>
+                  <Field label="Frac den">
+                    <TextInput type="number" inputMode="decimal" value={tapeAden} onChange={(e) => setTapeAden(e.target.value)} className="tabular-nums text-center" />
+                  </Field>
+                </div>
+              </div>
+
+              {/* Operation */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { value: "add", label: "+ Add" },
+                  { value: "sub", label: "− Subtract" },
+                  { value: "half", label: "÷ Halve A" },
+                ].map((o) => (
+                  <button
+                    key={o.value}
+                    type="button"
+                    onClick={() => setTapeOp(o.value as "add" | "sub" | "half")}
+                    className={
+                      "rounded-lg border border-brand px-3 py-1.5 text-sm font-medium transition-colors " +
+                      (tapeOp === o.value
+                        ? "bg-brand-accent-gradient text-white shadow-accent"
+                        : "bg-white text-brand-ink hover:bg-accent/50")
+                    }
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Measurement B (hidden for halve) */}
+              {tapeOp !== "half" && (
+                <div>
+                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
+                    Measurement B
+                  </div>
+                  <div className="grid grid-cols-4 gap-2">
+                    <Field label="Feet">
+                      <TextInput type="number" inputMode="decimal" value={tapeBft} onChange={(e) => setTapeBft(e.target.value)} className="tabular-nums text-center" />
+                    </Field>
+                    <Field label="Inches">
+                      <TextInput type="number" inputMode="decimal" value={tapeBin} onChange={(e) => setTapeBin(e.target.value)} className="tabular-nums text-center" />
+                    </Field>
+                    <Field label="Frac num">
+                      <TextInput type="number" inputMode="decimal" value={tapeBnum} onChange={(e) => setTapeBnum(e.target.value)} className="tabular-nums text-center" />
+                    </Field>
+                    <Field label="Frac den">
+                      <TextInput type="number" inputMode="decimal" value={tapeBden} onChange={(e) => setTapeBden(e.target.value)} className="tabular-nums text-center" />
+                    </Field>
+                  </div>
+                </div>
+              )}
+
+              {/* Precision selector */}
+              <Field label="Round to nearest">
+                <div className="flex gap-2">
+                  {["8", "16", "32", "64"].map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setTapePrec(p)}
+                      className={
+                        "rounded-lg border border-brand px-3 py-1.5 text-sm font-medium transition-colors " +
+                        (tapePrec === p
+                          ? "bg-brand-accent-gradient text-white shadow-accent"
+                          : "bg-white text-brand-ink hover:bg-accent/50")
+                      }
+                    >
+                      1/{p}"
+                    </button>
+                  ))}
+                </div>
+              </Field>
+            </div>
+          </CalcCard>
+
+          {tapeResult && (
+            <CalcCard title="Tape Measure Result">
+              <ResultCard
+                label="Result"
+                value={
+                  tapeResult.feet > 0
+                    ? `${tapeResult.feet}' ${tapeResult.inches}"${tapeResult.simpNum > 0 ? ` ${tapeResult.simpNum}/${tapeResult.simpDen}` : ""}`
+                    : `${tapeResult.inches}"${tapeResult.simpNum > 0 ? ` ${tapeResult.simpNum}/${tapeResult.simpDen}` : ""}`
+                }
+                sub={`Rounded to nearest 1/${tapePrec} inch`}
+              />
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <Stat label="Total inches" value={fmtNum(tapeResult.rounded, 4)} />
+                <Stat label="Decimal inches" value={`${fmtNum(tapeResult.decimalInches, 4)} in`} />
+                <Stat label="Millimeters" value={`${fmtNum(tapeResult.mm, 2)} mm`} />
+              </div>
+              <p className="mt-3 text-xs text-brand-muted">
+                Each measurement is converted to total inches, the operation is
+                performed, and the result is rounded to the selected precision.
+                12 inches carry into 1 foot. Fractions are simplified by GCD.
+                Conversion: 1 inch = 25.4 mm.
+              </p>
+            </CalcCard>
+          )}
+        </>
+      )}
+
+      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+
+      <ExpandableSection
+        title="Compare scenarios"
+        subtitle="See how different inputs affect your result"
+        badge="A/B"
+      >
+        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
+      </ExpandableSection>
+
+      <LocalHistory calculatorId="fraction" />
     </div>
   );
 }
@@ -350,18 +580,6 @@ function Stat({ label, value }: { label: string; value: string }) {
       <div className="mt-1 font-mono text-sm font-semibold text-brand-ink tabular-nums">
         {value}
       </div>
-
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
-
-      <ExpandableSection
-        title="Compare scenarios"
-        subtitle="See how different inputs affect your result"
-        badge="A/B"
-      >
-        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
-      </ExpandableSection>
-
-      <LocalHistory calculatorId="fraction" />
     </div>
   );
 }

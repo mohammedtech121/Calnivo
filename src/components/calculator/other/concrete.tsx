@@ -14,7 +14,7 @@ import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
-type Shape = "slab" | "footing" | "column" | "hole";
+type Shape = "slab" | "area" | "footing" | "column" | "hole";
 
 // Bag yields (cubic feet per bag)
 const BAG_YIELDS = [
@@ -59,6 +59,11 @@ export default function ConcreteCalculator() {
     let cf = 0;
     if (shape === "slab" || shape === "footing") {
       cf = L * W * D;
+    } else if (shape === "area") {
+      // Direct square-footage mode: L is total area in sq ft (already
+      // converted to ft² via the unit selector for m² → ft²), D is
+      // thickness in ft. Volume = area × thickness.
+      cf = L * D;
     } else if (shape === "column") {
       // square column: L x W x h
       cf = L * W * h;
@@ -87,7 +92,8 @@ export default function ConcreteCalculator() {
               value={shape}
               onChange={(e) => setShape(e.target.value as Shape)}
             >
-              <option value="slab">Slab</option>
+              <option value="slab">Slab (length × width × depth)</option>
+              <option value="area">Area (square footage × thickness)</option>
               <option value="footing">Footing</option>
               <option value="column">Column (square)</option>
               <option value="hole">Hole / Round column</option>
@@ -147,6 +153,30 @@ export default function ConcreteCalculator() {
                   inputMode="decimal"
                   value={depth}
                   onChange={(e) => setDepth(e.target.value)}
+                  className="tabular-nums"
+                />
+              </Field>
+            </div>
+          )}
+          {shape === "area" && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Total area (square feet)">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={length}
+                  onChange={(e) => setLength(e.target.value)}
+                  placeholder="e.g. 400"
+                  className="tabular-nums"
+                />
+              </Field>
+              <Field label="Thickness (inches)">
+                <TextInput
+                  type="number"
+                  inputMode="decimal"
+                  value={depth}
+                  onChange={(e) => setDepth(e.target.value)}
+                  placeholder="e.g. 4"
                   className="tabular-nums"
                 />
               </Field>

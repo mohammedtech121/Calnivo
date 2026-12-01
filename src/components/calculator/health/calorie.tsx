@@ -40,6 +40,7 @@ const GOALS: { value: string; label: string; delta: number }[] = [
   { value: "lose", label: "Lose weight (−500 kcal/day)", delta: -500 },
   { value: "maintain", label: "Maintain weight", delta: 0 },
   { value: "gain", label: "Gain weight (+500 kcal/day)", delta: 500 },
+  { value: "lean-bulk", label: "Lean bulk (custom surplus)", delta: 250 },
 ];
 
 function UnitToggle<T extends string>({
@@ -84,6 +85,8 @@ export default function CalorieCalculator() {
   const [weightLb, setWeightLb] = useState("154");
   const [activity, setActivity] = useState("1.55");
   const [goal, setGoal] = useState("maintain");
+  const [customSurplus, setCustomSurplus] = useState("250");
+  const [proteinPerKg, setProteinPerKg] = useState("2.0");
 
   const heightInCmVal =
     heightUnit === "cm"
@@ -104,13 +107,26 @@ export default function CalorieCalculator() {
     ACTIVITY_FACTORS.find((a) => a.value === activity)?.factor ?? 1.55;
   const tdee = bmr * factor;
 
-  const delta = GOALS.find((g) => g.value === goal)?.delta ?? 0;
+  const baseDelta = GOALS.find((g) => g.value === goal)?.delta ?? 0;
+  const delta = goal === "lean-bulk" ? parseNum(customSurplus) : baseDelta;
   const daily = Math.max(0, tdee + delta);
 
-  // Macro split 30% protein / 40% carbs / 30% fat
-  const proteinG = (daily * 0.3) / 4; // 4 kcal/g
-  const carbsG = (daily * 0.4) / 4; // 4 kcal/g
-  const fatG = (daily * 0.3) / 9; // 9 kcal/g
+  // Lean-bulk mode uses adjustable protein (g/kg), 25% fat, rest carbs.
+  // Other modes use the fixed 30/40/30 split.
+  let proteinG: number, carbsG: number, fatG: number;
+  if (goal === "lean-bulk") {
+    const pPerKg = Math.max(1.6, Math.min(2.2, parseNum(proteinPerKg)));
+    proteinG = weightInKgVal * pPerKg;
+    const proteinKcal = proteinG * 4;
+    const fatKcal = daily * 0.25;
+    fatG = fatKcal / 9;
+    const carbKcal = Math.max(0, daily - proteinKcal - fatKcal);
+    carbsG = carbKcal / 4;
+  } else {
+    proteinG = (daily * 0.3) / 4;
+    carbsG = (daily * 0.4) / 4;
+    fatG = (daily * 0.3) / 9;
+  }
 
   // Weekly weight change projection (approx 7700 kcal ≈ 1 kg fat)
   const weeklyKcal = delta * 7;
@@ -238,6 +254,31 @@ export default function CalorieCalculator() {
             </SelectInput>
           </Field>
         </div>
+
+        {goal === "lean-bulk" && (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Field label="Calorie surplus (kcal/day)" hint="250–500 kcal is a common lean-bulk range">
+              <TextInput
+                type="number"
+                inputMode="decimal"
+                value={customSurplus}
+                onChange={(e) => setCustomSurplus(e.target.value)}
+                placeholder="e.g. 250"
+                className="tabular-nums"
+              />
+            </Field>
+            <Field label="Protein target (g/kg body weight)" hint="1.6–2.2 g/kg is the evidence-based range">
+              <TextInput
+                type="number"
+                inputMode="decimal"
+                value={proteinPerKg}
+                onChange={(e) => setProteinPerKg(e.target.value)}
+                placeholder="e.g. 2.0"
+                className="tabular-nums"
+              />
+            </Field>
+          </div>
+        )}
       </CalcCard>
 
       {hasResult && (

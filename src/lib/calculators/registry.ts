@@ -104,6 +104,8 @@ export interface CalculatorMeta {
   keywords: string[];
   /** SEO content block — rendered on the calculator page for crawlers + users. */
   seo?: CalculatorSeo;
+  /** Optional keyword-targeted SEO title (used in metadata + H1). Falls back to name. */
+  seoTitle?: string;
 }
 
 
@@ -403,6 +405,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Compute simple and compound interest earned on a principal amount.",
     icon: Percent,
+    seoTitle: "Daily Interest Calculator Between Two Dates",
     keywords: ["interest", "simple", "earnings"],
     seo: {
       definition:
@@ -455,6 +458,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "General payment calculator for loans with flexible compounding options.",
     icon: Wallet,
+    seoTitle: "Loan Payment Calculator with Grace Period",
     keywords: ["payment", "installment"],
     seo: {
       definition:
@@ -952,6 +956,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate UK side-hustle and sole-trader tax. Compare the trading allowance with actual expenses and calculate incremental Income Tax and Class 4 NI.",
     icon: Landmark,
+    seoTitle: "UK Trading Allowance Tax Calculator",
     keywords: ["uk trading allowance", "side hustle tax", "sole trader tax", "uk tax"],
     seo: {
       definition:
@@ -1055,6 +1060,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Determine the nominal APR and APY of a loan from the payment and term.",
     icon: Percent,
+    seoTitle: "Weighted Average Interest Rate Calculator",
     keywords: ["rate", "apr", "apy", "interest rate"],
     seo: {
       definition:
@@ -1105,6 +1111,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     short: "Sales Tax",
     description: "Quickly add sales tax to any purchase amount.",
     icon: Receipt,
+    seoTitle: "Sales Tax and Discount Calculator",
     keywords: ["sales tax", "vat", "purchase"],
     seo: {
       definition:
@@ -1253,6 +1260,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate daily calorie needs based on activity level and goals (TDEE).",
     icon: Flame,
+    seoTitle: "Lean Bulk Calorie Calculator",
     keywords: ["calorie", "tdee", "diet", "energy"],
     seo: {
       definition:
@@ -1348,6 +1356,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate body fat percentage using the U.S. Navy circumference method.",
     icon: Activity,
+    seoTitle: "Covert Bailey Body Fat Calculator",
     keywords: ["body fat", "navy", "composition"],
     seo: {
       definition:
@@ -1400,6 +1409,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate your Basal Metabolic Rate — calories burned at complete rest.",
     icon: HeartPulse,
+    seoTitle: "Cunningham BMR Calculator",
     keywords: ["bmr", "metabolism", "resting"],
     seo: {
       definition:
@@ -1503,6 +1513,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     short: "Pace",
     description: "Compute your running pace, time or distance.",
     icon: Timer,
+    seoTitle: "Negative Split Pace Calculator",
     keywords: ["pace", "running", "speed"],
     seo: {
       definition:
@@ -1764,6 +1775,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Add, subtract, multiply and divide fractions with step-by-step results.",
     icon: Divide,
+    seoTitle: "Tape Measure Fraction Calculator",
     keywords: ["fraction", "ratio"],
     seo: {
       definition:
@@ -1821,6 +1833,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Solve common percentage problems: what is X% of Y, percent change, and more.",
     icon: Percent,
+    seoTitle: "Successive Percentage Change Calculator",
     keywords: ["percentage", "percent", "ratio"],
     seo: {
       definition:
@@ -2029,6 +2042,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Compute mean, variance and standard deviation for a set of numbers.",
     icon: Sigma,
+    seoTitle: "Combined Mean and Standard Deviation Calculator",
     keywords: ["standard deviation", "variance", "statistics"],
     seo: {
       definition:
@@ -2088,6 +2102,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate exact age in years, months, days and total days lived.",
     icon: Cake,
+    seoTitle: "Retirement Age Calculator by Date of Birth",
     keywords: ["age", "birthday", "years"],
     seo: {
       definition:
@@ -2296,6 +2311,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate hours worked between two times, including break deductions.",
     icon: Hourglass,
+    seoTitle: "Night Shift Hours Calculator",
     keywords: ["hours", "work", "timesheet"],
     seo: {
       definition:
@@ -2353,6 +2369,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Compute your grade point average across courses with credit weighting.",
     icon: GraduationCap,
+    seoTitle: "Raise Cumulative GPA Calculator",
     keywords: ["gpa", "grade", "school"],
     seo: {
       definition:
@@ -2467,6 +2484,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate concrete volume needed for slabs, footing and columns in cubic yards.",
     icon: HardHat,
+    seoTitle: "Concrete Calculator with Square Footage",
     keywords: ["concrete", "construction", "volume"],
     seo: {
       definition:

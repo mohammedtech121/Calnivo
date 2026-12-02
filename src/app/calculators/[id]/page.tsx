@@ -42,28 +42,30 @@ export async function generateMetadata({
   if (!meta) return { title: "Calculator not found" };
 
   const catMeta = CATEGORY_META[meta.category];
-  // Title under 60 characters including " | Calnivo" (Issue 6).
-  const shortTitle = `${meta.short} Calculator | Calnivo`;
+  // Use keyword-targeted seoTitle when available, otherwise fall back to short title.
+  const titleTag = meta.seoTitle
+    ? `${meta.seoTitle} | Calnivo`
+    : `${meta.short} Calculator | Calnivo`;
   const description = meta.description;
   const url = `https://calnivocalc.com/calculators/${meta.id}`;
   const isNotReady = NOT_READY.has(id);
 
   return {
-    title: shortTitle,
+    title: titleTag,
     description,
     alternates: { canonical: `/calculators/${meta.id}` },
     authors: [{ name: "Mohammed Khan", url: "https://calnivocalc.com/about" }],
     openGraph: {
-      title: shortTitle,
+      title: titleTag,
       description,
       url,
       siteName: "Calnivo",
       type: "article", // Issue 12: article, not website
-      images: [{ url: "/og-image.png", width: 1200, height: 1200, alt: shortTitle }],
+      images: [{ url: "/og-image.png", width: 1200, height: 1200, alt: titleTag }],
     },
     twitter: {
       card: "summary_large_image",
-      title: shortTitle,
+      title: titleTag,
       description,
     },
     robots: isNotReady
@@ -202,7 +204,7 @@ export default async function Page({
               </span>
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
-                  {meta.name}
+                  {meta.seoTitle || meta.name}
                 </h1>
                 <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-brand-muted">
                   {meta.description}

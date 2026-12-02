@@ -198,18 +198,18 @@ export default function UkTradingAllowanceCalculator() {
         <div className="space-y-4">
           <ResultCard
             label="Incremental Income Tax"
-            value={fmtMoney(r.incrementalTax, "GBP")}
+            value={fmtMoney(r.incrementalTax, { currency: "GBP" })}
             sub={`${r.routeLabel} · profit £${fmtNum(r.tradingProfit, 0)}`}
           />
           <div className="grid grid-cols-2 gap-3">
             <ResultCard
               label="Class 4 NI"
-              value={fmtMoney(r.ni, "GBP")}
+              value={fmtMoney(r.ni, { currency: "GBP" })}
               highlight={false}
             />
             <ResultCard
               label="Net side income"
-              value={fmtMoney(r.netSideIncome, "GBP")}
+              value={fmtMoney(r.netSideIncome, { currency: "GBP" })}
               highlight={false}
             />
           </div>
@@ -222,10 +222,10 @@ export default function UkTradingAllowanceCalculator() {
           <Stat label="Deduction route" value={r.useAllowance ? `Allowance £${r.allowance}` : `Expenses`} />
           <Stat label="Taxable trading profit" value={`£${fmtNum(r.tradingProfit, 0)}`} />
           <Stat label="Total taxable income" value={`£${fmtNum(r.totalTaxable, 0)}`} />
-          <Stat label="Tax (employment only)" value={fmtMoney(r.taxWithoutTrading, "GBP")} />
-          <Stat label="Tax (employment + trading)" value={fmtMoney(r.taxWithTrading, "GBP")} />
+          <Stat label="Tax (employment only)" value={fmtMoney(r.taxWithoutTrading, { currency: "GBP" })} />
+          <Stat label="Tax (employment + trading)" value={fmtMoney(r.taxWithTrading, { currency: "GBP" })} />
           <Stat label="Marginal rate on trading" value={`${fmtNum(r.marginalRate, 1)}%`} />
-          <Stat label="Total tax + NI on trading" value={fmtMoney(r.incrementalTax + r.ni, "GBP")} />
+          <Stat label="Total tax + NI on trading" value={fmtMoney(r.incrementalTax + r.ni, { currency: "GBP" })} />
         </div>
         <p className="mt-3 text-xs text-brand-muted">
           Incremental Income Tax = tax(employment + trading profit) − tax(employment).

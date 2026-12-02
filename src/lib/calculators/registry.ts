@@ -945,6 +945,57 @@ export const CALCULATORS: CalculatorMeta[] = [
     },
   },
   {
+    id: "uk-trading-allowance-tax",
+    name: "UK Trading Allowance Tax Calculator",
+    category: "financial",
+    short: "UK Trading Tax",
+    description:
+      "Estimate UK side-hustle and sole-trader tax. Compare the trading allowance with actual expenses and calculate incremental Income Tax and Class 4 NI.",
+    icon: Landmark,
+    keywords: ["uk trading allowance", "side hustle tax", "sole trader tax", "uk tax"],
+    seo: {
+      definition:
+        "A UK Trading Allowance Tax Calculator estimates the additional Income Tax and National Insurance on qualifying side-hustle, freelance or sole-trader income alongside employment income. Compare the £1,000 trading allowance (2026/27) or £3,000 (announced for 2027/28) with actual allowable expenses, and see the incremental tax for your UK region.",
+      formula:
+        "Trading profit (allowance route) = max(0, receipts − allowance). Trading profit (expense route) = max(0, receipts − expenses). Incremental Income Tax = incomeTax(employment + tradingProfit) − incomeTax(employment). Class 4 NI = 6% on profits £12,570–£50,270 + 2% above. Personal Allowance tapers by £1 per £2 above £100,000.",
+      howToUse: [
+        "Select the tax year (2026/27 or 2027/28) and UK region.",
+        "Enter your employment (PAYE) income.",
+        "Enter your gross trading receipts (side-hustle or freelance income).",
+        "Enter eligible actual expenses if you want to compare routes.",
+        "Choose the deduction route (auto picks the lower profit).",
+      ],
+      example:
+        "Employment income £30,000 plus trading receipts £5,000 in 2026/27 (England). Trading allowance £1,000 gives a taxable profit of £4,000. Incremental Income Tax is £800 (20% marginal rate), Class 4 NI is £0 (profit below £12,570), net side income is £3,200.",
+      faqs: [
+        {
+          q: "What is the UK trading allowance?",
+          a: "The trading allowance is £1,000 for 2026/27 (announced to rise to £3,000 for 2027/28 under the Finance Bill 2026-27). It lets you deduct up to £1,000 from qualifying trading or miscellaneous income without keeping expense records. You cannot deduct both the allowance and actual expenses against the same income.",
+        },
+        {
+          q: "How is tax on trading income calculated alongside a PAYE job?",
+          a: "Your trading profit is added to your employment income. The incremental tax is the difference between your total tax with and without the trading income. This uses the same Income Tax bands as your employment income, so the marginal rate depends on which band your total income falls into.",
+        },
+        {
+          q: "How does Scotland differ for income tax?",
+          a: "Scotland has different non-savings/non-dividend income-tax bands (Starter 19%, Basic 20%, Intermediate 21%, Higher 42%, Top 45%) compared to England/Wales/NI (Basic 20%, Higher 40%, Additional 45%). Select Scotland to use the correct bands.",
+        },
+        {
+          q: "What is Class 4 National Insurance?",
+          a: "Class 4 NI applies to self-employed profits: 6% on profits between £12,570 and £50,270, and 2% on profits above £50,270 (2026/27 rates). It is separate from Income Tax and is calculated on trading profits only.",
+        },
+      ],
+      relatedSearches: [
+        "uk trading allowance calculator",
+        "side hustle tax calculator uk",
+        "sole trader tax calculator",
+        "self employed tax calculator uk",
+        "class 4 national insurance calculator",
+        "uk income tax calculator",
+      ],
+    },
+  },
+  {
     id: "salary",
     name: "Salary Calculator",
     category: "financial",

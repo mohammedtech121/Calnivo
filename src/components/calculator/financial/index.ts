@@ -15,6 +15,7 @@ import CompoundInterestCalculator from "./compound-interest";
 import SalaryCalculator from "./salary";
 import InterestRateCalculator from "./interest-rate";
 import SalesTaxCalculator from "./sales-tax";
+import UkTradingAllowanceCalculator from "./uk-trading-allowance";
 
 export const FinancialCalculators: Record<string, FC> = {
   mortgage: MortgageCalculator,
@@ -32,4 +33,5 @@ export const FinancialCalculators: Record<string, FC> = {
   salary: SalaryCalculator,
   "interest-rate": InterestRateCalculator,
   "sales-tax": SalesTaxCalculator,
+  "uk-trading-allowance-tax": UkTradingAllowanceCalculator,
 };

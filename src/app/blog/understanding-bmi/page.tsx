@@ -7,6 +7,18 @@ export const metadata = {
   description:
     "Learn what BMI is, how it's calculated, what the categories mean, and why it's a screening tool — not a diagnosis. Includes a free BMI calculator.",
   alternates: { canonical: "/blog/understanding-bmi" },
+  openGraph: {
+    title: "Understanding BMI: What It Means and How to Use It | Calnivo",
+    description: "Learn what BMI is, how it's calculated, what the categories mean, and why it's a screening tool — not a diagnosis. Includes a free BMI calculator.",
+    url: "https://calnivocalc.com/blog/understanding-bmi",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Understanding BMI: What It Means and How to Use It | Calnivo",
+    description: "Learn what BMI is, how it's calculated, what the categories mean, and why it's a screening tool — not a diagnosis. Includes a free BMI calculator.",
+  },
 };
 
   // Article structured data for blog

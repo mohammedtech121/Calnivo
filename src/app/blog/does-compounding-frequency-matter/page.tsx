@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "Does Compounding Frequency Matter? Daily vs Monthly vs Annual",
   description:
-    "Does compounding frequency actually change your returns? See the real numbers: $10,000 at 5% for 20 years grows to $26,533 compounded annually vs $27,180 compounded daily — a $647 difference from the same rate.",
+    "Does compounding frequency actually change your returns? See the real numbers: $10,000 at 5% for 20 years across annual, monthly, and daily compounding.",
   alternates: { canonical: "/blog/does-compounding-frequency-matter" },
+  openGraph: {
+    title: "Does Compounding Frequency Matter? Daily vs Monthly vs Annual | Calnivo",
+    description: "Does compounding frequency actually change your returns? See the real numbers: $10,000 at 5% for 20 years across annual, monthly, and daily compounding.",
+    url: "https://calnivocalc.com/blog/does-compounding-frequency-matter",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Does Compounding Frequency Matter? Daily vs Monthly vs Annual | Calnivo",
+    description: "Does compounding frequency actually change your returns? See the real numbers: $10,000 at 5% for 20 years across annual, monthly, and daily compounding.",
+  },
 };
 
 const articleSchema = {

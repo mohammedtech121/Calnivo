@@ -7,6 +7,18 @@ export const metadata = {
   description:
     "A practical guide to retirement planning — how to estimate your retirement needs, understand withdrawal rates, and use Calnivo's retirement calculator.",
   alternates: { canonical: "/blog/retirement-planning-guide" },
+  openGraph: {
+    title: "Retirement Planning: How Much Do You Really Need? | Calnivo",
+    description: "A practical guide to retirement planning — how to estimate your retirement needs, understand withdrawal rates, and use Calnivo's retirement calculator.",
+    url: "https://calnivocalc.com/blog/retirement-planning-guide",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Retirement Planning: How Much Do You Really Need? | Calnivo",
+    description: "A practical guide to retirement planning — how to estimate your retirement needs, understand withdrawal rates, and use Calnivo's retirement calculator.",
+  },
 };
 
   // Article structured data for blog

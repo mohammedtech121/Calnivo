@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "15-Year vs 30-Year Mortgage: Which Costs Less?",
   description:
-    "Compare a 15-year vs 30-year mortgage on the same $320,000 loan at 6.5%. See the monthly payment, total interest, and total cost side-by-side, and learn which term fits your situation.",
+    "Compare a 15-year vs 30-year mortgage on the same $320,000 loan at 6.5%. See the monthly payment, total interest, and total cost side-by-side.",
   alternates: { canonical: "/blog/15-year-vs-30-year-mortgage" },
+  openGraph: {
+    title: "15-Year vs 30-Year Mortgage: Which Costs Less? | Calnivo",
+    description: "Compare a 15-year vs 30-year mortgage on the same $320,000 loan at 6.5%. See the monthly payment, total interest, and total cost side-by-side.",
+    url: "https://calnivocalc.com/blog/15-year-vs-30-year-mortgage",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "15-Year vs 30-Year Mortgage: Which Costs Less? | Calnivo",
+    description: "Compare a 15-year vs 30-year mortgage on the same $320,000 loan at 6.5%. See the monthly payment, total interest, and total cost side-by-side.",
+  },
 };
 
 const articleSchema = {

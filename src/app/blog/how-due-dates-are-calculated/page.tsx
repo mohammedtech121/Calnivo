@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "How Due Dates Are Calculated: Naegele's Rule, Conception and IVF",
   description:
-    "Your due date is not 9 months from conception — it is 280 days from your last menstrual period. Learn Naegele's rule, how cycle length shifts the date, and why ultrasound can change it.",
+    "Your due date is not 9 months from conception — it is 280 days from your last menstrual period. Learn Naegele's rule, cycle adjustment, and IVF dates.",
   alternates: { canonical: "/blog/how-due-dates-are-calculated" },
+  openGraph: {
+    title: "How Due Dates Are Calculated: Naegele's Rule, Conception and IVF | Calnivo",
+    description: "Your due date is not 9 months from conception — it is 280 days from your last menstrual period. Learn Naegele's rule, cycle adjustment, and IVF dates.",
+    url: "https://calnivocalc.com/blog/how-due-dates-are-calculated",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How Due Dates Are Calculated: Naegele's Rule, Conception and IVF | Calnivo",
+    description: "Your due date is not 9 months from conception — it is 280 days from your last menstrual period. Learn Naegele's rule, cycle adjustment, and IVF dates.",
+  },
 };
 
 const articleSchema = {

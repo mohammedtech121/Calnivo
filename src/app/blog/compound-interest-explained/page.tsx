@@ -7,6 +7,18 @@ export const metadata = {
   description:
     "Compound interest is the most powerful force in finance. Learn how it works, how to calculate it, and how small contributions can grow into significant wealth.",
   alternates: { canonical: "/blog/compound-interest-explained" },
+  openGraph: {
+    title: "Compound Interest Explained: How Your Money Grows Over Time | Calnivo",
+    description: "Compound interest is the most powerful force in finance. Learn how it works, how to calculate it, and how small contributions can grow into significant wealth.",
+    url: "https://calnivocalc.com/blog/compound-interest-explained",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Compound Interest Explained: How Your Money Grows Over Time | Calnivo",
+    description: "Compound interest is the most powerful force in finance. Learn how it works, how to calculate it, and how small contributions can grow into significant wealth.",
+  },
 };
 
   // Article structured data for blog

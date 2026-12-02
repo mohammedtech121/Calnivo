@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "Longer Loan, Lower Rate: Which Actually Costs Less?",
   description:
-    "A 36-month loan at 9% vs a 72-month loan at 6% — the lower rate looks better, but the longer term costs $485 more in interest. Learn why term length often matters more than the rate.",
+    "A 36-month loan at 9% vs a 72-month loan at 6% — the lower rate looks better, but the longer term costs $485 more in interest. Learn why.",
   alternates: { canonical: "/blog/longer-loan-lower-rate-which-costs-less" },
+  openGraph: {
+    title: "Longer Loan, Lower Rate: Which Actually Costs Less? | Calnivo",
+    description: "A 36-month loan at 9% vs a 72-month loan at 6% — the lower rate looks better, but the longer term costs $485 more in interest. Learn why.",
+    url: "https://calnivocalc.com/blog/longer-loan-lower-rate-which-costs-less",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Longer Loan, Lower Rate: Which Actually Costs Less? | Calnivo",
+    description: "A 36-month loan at 9% vs a 72-month loan at 6% — the lower rate looks better, but the longer term costs $485 more in interest. Learn why.",
+  },
 };
 
 const articleSchema = {

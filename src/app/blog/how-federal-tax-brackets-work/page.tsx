@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "How Federal Tax Brackets Work in 2026 (With a Worked Example)",
   description:
-    "The U.S. uses progressive tax brackets. Learn how marginal vs effective rates work on a $85,000 single filer in 2026, see the 2026 IRS brackets, and understand why a raise does not reduce your take-home.",
+    "The U.S. uses progressive tax brackets. Learn how marginal vs effective rates work on a $85,000 single filer in 2026, see the 2026 IRS brackets.",
   alternates: { canonical: "/blog/how-federal-tax-brackets-work" },
+  openGraph: {
+    title: "How Federal Tax Brackets Work in 2026 (With a Worked Example) | Calnivo",
+    description: "The U.S. uses progressive tax brackets. Learn how marginal vs effective rates work on a $85,000 single filer in 2026, see the 2026 IRS brackets.",
+    url: "https://calnivocalc.com/blog/how-federal-tax-brackets-work",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How Federal Tax Brackets Work in 2026 (With a Worked Example) | Calnivo",
+    description: "The U.S. uses progressive tax brackets. Learn how marginal vs effective rates work on a $85,000 single filer in 2026, see the 2026 IRS brackets.",
+  },
 };
 
 const articleSchema = {

@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "How Concrete Bag Counts Really Work (With a Verified Example)",
   description:
-    "A 10×10 ft slab at 4 inches deep needs 33.3 cubic feet of concrete — about 56 bags of 80 lb (0.6 cu ft each), or 62 bags with 10% waste. Learn the exact formula and how bag yield works.",
+    "A 10×10 ft slab at 4 inches deep needs 33.3 cubic feet of concrete — about 56 bags of 80 lb, or 62 bags with 10% waste. Learn the exact formula.",
   alternates: { canonical: "/blog/how-concrete-bag-counts-work" },
+  openGraph: {
+    title: "How Concrete Bag Counts Really Work (With a Verified Example) | Calnivo",
+    description: "A 10×10 ft slab at 4 inches deep needs 33.3 cubic feet of concrete — about 56 bags of 80 lb, or 62 bags with 10% waste. Learn the exact formula.",
+    url: "https://calnivocalc.com/blog/how-concrete-bag-counts-work",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How Concrete Bag Counts Really Work (With a Verified Example) | Calnivo",
+    description: "A 10×10 ft slab at 4 inches deep needs 33.3 cubic feet of concrete — about 56 bags of 80 lb, or 62 bags with 10% waste. Learn the exact formula.",
+  },
 };
 
 const articleSchema = {

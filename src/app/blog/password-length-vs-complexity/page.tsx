@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "Password Length vs Complexity: Which Matters More?",
   description:
-    "A 16-character password from 94 symbols has 104.9 bits of entropy — strong enough to defeat any offline cracking attempt. Learn how password length and character complexity combine, and why length usually wins.",
+    "A 16-character password from 87 symbols has 103.1 bits of entropy. Learn how length and complexity combine, and why length usually wins.",
   alternates: { canonical: "/blog/password-length-vs-complexity" },
+  openGraph: {
+    title: "Password Length vs Complexity: Which Matters More? | Calnivo",
+    description: "A 16-character password from 87 symbols has 103.1 bits of entropy. Learn how length and complexity combine, and why length usually wins.",
+    url: "https://calnivocalc.com/blog/password-length-vs-complexity",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Password Length vs Complexity: Which Matters More? | Calnivo",
+    description: "A 16-character password from 87 symbols has 103.1 bits of entropy. Learn how length and complexity combine, and why length usually wins.",
+  },
 };
 
 const articleSchema = {

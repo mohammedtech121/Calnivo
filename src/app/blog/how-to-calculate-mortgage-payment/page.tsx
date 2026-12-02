@@ -7,6 +7,18 @@ export const metadata = {
   description:
     "Learn the mortgage payment formula, understand what factors affect your monthly payment, and use Calnivo's free mortgage calculator to plan your home purchase.",
   alternates: { canonical: "/blog/how-to-calculate-mortgage-payment" },
+  openGraph: {
+    title: "How to Calculate Your Mortgage Payment: A Complete Guide | Calnivo",
+    description: "Learn the mortgage payment formula, understand what factors affect your monthly payment, and use Calnivo's free mortgage calculator to plan your home purchase.",
+    url: "https://calnivocalc.com/blog/how-to-calculate-mortgage-payment",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How to Calculate Your Mortgage Payment: A Complete Guide | Calnivo",
+    description: "Learn the mortgage payment formula, understand what factors affect your monthly payment, and use Calnivo's free mortgage calculator to plan your home purchase.",
+  },
 };
 
   // Article structured data for blog

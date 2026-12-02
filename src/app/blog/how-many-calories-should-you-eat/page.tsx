@@ -7,6 +7,18 @@ export const metadata = {
   description:
     "Learn how to calculate your Total Daily Energy Expenditure (TDEE), understand BMR, and use Calnivo's free calorie calculator to reach your fitness goals.",
   alternates: { canonical: "/blog/how-many-calories-should-you-eat" },
+  openGraph: {
+    title: "How Many Calories Should You Eat? A Guide to TDEE | Calnivo",
+    description: "Learn how to calculate your Total Daily Energy Expenditure (TDEE), understand BMR, and use Calnivo's free calorie calculator to reach your fitness goals.",
+    url: "https://calnivocalc.com/blog/how-many-calories-should-you-eat",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How Many Calories Should You Eat? A Guide to TDEE | Calnivo",
+    description: "Learn how to calculate your Total Daily Energy Expenditure (TDEE), understand BMR, and use Calnivo's free calorie calculator to reach your fitness goals.",
+  },
 };
 
   // Article structured data for blog

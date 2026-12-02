@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "What an Extra $200 a Month Really Does to Your Mortgage",
   description:
-    "See exactly what happens when you add $200 a month to your mortgage payment. On a $320,000 loan at 6.5%, extra payments cut 6 years off the term and save over $100,000 in interest.",
+    "See exactly what happens when you add $200 a month to your mortgage payment. On a $320,000 loan at 6.5%, extra payments cut 6 years off the term.",
   alternates: { canonical: "/blog/what-extra-200-a-month-does" },
+  openGraph: {
+    title: "What an Extra $200 a Month Really Does to Your Mortgage | Calnivo",
+    description: "See exactly what happens when you add $200 a month to your mortgage payment. On a $320,000 loan at 6.5%, extra payments cut 6 years off the term.",
+    url: "https://calnivocalc.com/blog/what-extra-200-a-month-does",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "What an Extra $200 a Month Really Does to Your Mortgage | Calnivo",
+    description: "See exactly what happens when you add $200 a month to your mortgage payment. On a $320,000 loan at 6.5%, extra payments cut 6 years off the term.",
+  },
 };
 
 const articleSchema = {

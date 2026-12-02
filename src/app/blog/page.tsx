@@ -6,6 +6,20 @@ export const metadata = {
   description:
     "In-depth guides on mortgage payments, BMI, compound interest, retirement planning, and more. Written by Calnivo's founders and reviewed for accuracy.",
   alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Blog — Financial & Health Calculator Guides | Calnivo",
+    description:
+      "In-depth guides on mortgage payments, BMI, compound interest, retirement planning, and more. Written by Calnivo's founders and reviewed for accuracy.",
+    url: "https://calnivocalc.com/blog",
+    siteName: "Calnivo",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog — Financial & Health Calculator Guides | Calnivo",
+    description:
+      "In-depth guides on mortgage payments, BMI, compound interest, retirement planning, and more.",
+  },
 };
 
 const ARTICLES = [

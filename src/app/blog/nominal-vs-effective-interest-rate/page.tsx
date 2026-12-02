@@ -5,8 +5,20 @@ import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 export const metadata = {
   title: "Nominal vs Effective Interest Rate: APR vs APY Explained",
   description:
-    "A 12% nominal APR is not the same as 12% APY. Learn the difference between nominal APR (what lenders quote) and APY (the true annual cost including compounding), with a worked example.",
+    "A 12% nominal APR is not the same as 12% APY. Learn the difference between nominal APR and APY with a worked example.",
   alternates: { canonical: "/blog/nominal-vs-effective-interest-rate" },
+  openGraph: {
+    title: "Nominal vs Effective Interest Rate: APR vs APY Explained | Calnivo",
+    description: "A 12% nominal APR is not the same as 12% APY. Learn the difference between nominal APR and APY with a worked example.",
+    url: "https://calnivocalc.com/blog/nominal-vs-effective-interest-rate",
+    siteName: "Calnivo",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nominal vs Effective Interest Rate: APR vs APY Explained | Calnivo",
+    description: "A 12% nominal APR is not the same as 12% APY. Learn the difference between nominal APR and APY with a worked example.",
+  },
 };
 
 const articleSchema = {

@@ -95,14 +95,17 @@ export const viewport: Viewport = {
 };
 
 const LOGO_URL = `${SITE_URL}/calnivo-logo.png`;
+const INSTAGRAM_URL = "https://www.instagram.com/calnivocalc/";
 
+// WebApplication schema — describes the Calnivo calculator platform.
+// Publisher references the Organization by @id so all schemas are linked.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "Calnivo",
   url: SITE_URL,
   description:
-    "Free online calculators for finance, fitness, health, math and everyday utilities. 40 tools, all client-side, no sign-up required.",
+    "Free online calculators for finance, fitness, health, math and everyday utilities. 41 tools, all client-side, no sign-up required.",
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any",
   browserRequirements: "Requires a modern web browser with JavaScript enabled.",
@@ -118,11 +121,14 @@ const jsonLd = {
     "Compound Interest Calculator",
     "Retirement Calculator",
     "Income Tax Calculator",
+    "UK Trading Allowance Tax Calculator",
     "BMI Calculator",
     "Calorie Calculator",
     "Body Fat Calculator",
+    "BMR Calculator",
     "Scientific Calculator",
     "Percentage Calculator",
+    "Fraction Calculator",
     "Triangle Calculator",
     "Age Calculator",
     "Date Calculator",
@@ -130,48 +136,47 @@ const jsonLd = {
     "Password Generator",
     "Unit Conversion Calculator",
   ],
-  publisher: {
-    "@type": "Organization",
-    name: "Calnivo",
-    url: SITE_URL,
-    logo: {
-      "@type": "ImageObject",
-      url: LOGO_URL,
-      width: 512,
-      height: 512,
-    },
-  },
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
-// WebSite structured data — enables Google Sitelinks + brand entity recognition
+// WebSite schema — enables Google Sitelinks search box + brand entity.
+// Includes alternateName for brand variations and potentialSearchAction
+// for sitelinks search box eligibility.
 const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
   name: "Calnivo",
+  alternateName: ["Calnivo Calc", "Calnivo Calculator", "Calnivo Free Calculators"],
   url: SITE_URL,
-  publisher: {
-    "@type": "Organization",
-    name: "Calnivo",
-    url: SITE_URL,
-    logo: {
-      "@type": "ImageObject",
-      url: LOGO_URL,
-      width: 512,
-      height: 512,
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/calculators?q={search_term_string}`,
     },
+    "query-input": "required name=search_term_string",
   },
 };
 
-// Organization structured data — connects Calnivo with both founders
+// Organization schema — the canonical brand entity for Calnivo.
+// sameAs links to official social profiles so Google can verify the brand.
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: "Calnivo",
   url: SITE_URL,
-  logo: LOGO_URL,
+  logo: {
+    "@type": "ImageObject",
+    url: LOGO_URL,
+    width: 512,
+    height: 512,
+  },
   description:
-    "Free online calculators for finance, fitness, health, math and everyday utilities. 40 tools, all client-side, no sign-up required.",
+    "Free online calculators for finance, fitness, health, math and everyday utilities. 41 tools, all client-side, no sign-up required.",
+  sameAs: [INSTAGRAM_URL],
   founder: [
     {
       "@type": "Person",

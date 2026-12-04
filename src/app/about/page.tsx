@@ -42,6 +42,7 @@ export default function AboutPage() {
     logo: "https://calnivocalc.com/calnivo-logo.png",
     description:
       "Calnivo is an online calculator platform founded by Mohammed Khan and Hammad Khan.",
+    sameAs: ["https://www.instagram.com/calnivocalc/"],
     founder: [
       {
         "@type": "Person",

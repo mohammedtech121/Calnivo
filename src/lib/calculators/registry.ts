@@ -354,6 +354,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       "Figure out your monthly car payment and total interest over the loan term.",
     icon: Car,
     keywords: ["auto", "car loan", "vehicle"],
+    seoTitle: "Auto Loan Calculator — Monthly Car Payment & Total Interest",
     seo: {
       definition:
         "An auto loan calculator is a free online tool that estimates your monthly car payment and total interest based on vehicle price, down payment, trade-in value, APR, and loan term. Use it to compare financing offers from dealers, banks, and credit unions before you walk onto the lot.",
@@ -395,6 +396,46 @@ export const CALCULATORS: CalculatorMeta[] = [
         "84 month auto loan calculator",
         "auto loan estimator with taxes and fees",
       ],
+
+      // ── Rich content for indexing value ──
+      resultGuide: [
+        "Your monthly payment is driven by three inputs: the amount financed, the APR, and the term. On a $30,000 vehicle at 6.5% APR for 60 months, the monthly payment is $586.98 and total interest is $5,218.78. Doubling the term to 120 months drops the payment to $340.29 but more than doubles total interest to $10,835.28.",
+        "Sales tax is calculated on the vehicle price minus trade-in value, then added to the financed amount. In a state with 7% tax on a $30,000 car with a $10,000 trade-in, the taxable amount is $20,000 and tax is $1,400 — added to the loan principal before the payment is computed.",
+        "The biggest lever is the APR, not the vehicle price. A $30,000 loan at 4% for 60 months costs $3,149.86 in interest; the same loan at 9% costs $7,365.66 — more than double. A 5-point rate difference costs over $4,200 on a typical 5-year loan.",
+      ],
+      method: {
+        formula:
+          "Monthly payment = P × [r(1+r)^n] / [(1+r)^n − 1], where P is the amount financed (vehicle price − down payment − trade-in + sales tax on price-minus-trade-in), r is the monthly rate (APR ÷ 12), and n is the term in months. Total interest = (monthly payment × n) − P. Documentation, registration, and dealer fees are not included; add them to the vehicle price if you want them financed.",
+        assumptions: [
+          "Fixed APR for the entire loan term (variable-rate loans are not modelled).",
+          "Level monthly payments at the end of each month.",
+          "Sales tax is computed on (vehicle price − trade-in value), per the most common U.S. convention.",
+          "Interest is calculated on the declining principal balance (amortizing).",
+        ],
+        excludes: [
+          "Documentation, registration, title, and dealer preparation fees.",
+          "Negative equity on a trade-in (when you owe more than the trade-in is worth).",
+          "Gap insurance, extended warranties, and other dealer add-ons.",
+          "Variable-rate or balloon-payment auto loans.",
+        ],
+      },
+      limits: [
+        "An estimate only — your lender's quote will differ because of fees, exact day-count, and credit-based pricing.",
+        "Sales tax treatment varies by state; some states tax the full price before trade-in, others tax only the difference. Verify your state's rule.",
+        "APR quotes depend on your credit score, loan-to-value ratio, and the vehicle's age and mileage.",
+        "Dealer fees of $300–$1,000 are common and are not included in this calculator.",
+      ],
+      sources: [
+        {
+          title: "FTC — Understanding how auto loans work",
+          url: "https://www.consumer.ftc.gov/articles/understanding-how-auto-loans-work",
+        },
+        {
+          title: "CFPB — Auto loan resources",
+          url: "https://www.consumerfinance.gov/consumer-tools/auto-loans/",
+        },
+      ],
+      lastReviewed: "2026-11-17",
     },
   },
   {
@@ -512,6 +553,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       "Project how much you will have saved by retirement based on contributions and growth.",
     icon: PiggyBank,
     keywords: ["retirement", "401k", "pension", "savings"],
+    seoTitle: "Retirement Calculator — Project Your Savings & Investment Growth",
     seo: {
       definition:
         "A retirement calculator is a free online tool that projects how much you'll have saved by retirement age based on your current savings, monthly contributions, expected rate of return, and years to retirement. It uses a standard future-value-of-an-annuity formula and does not model Social Security benefits, a separate employer 401(k) match, or IRA-specific contribution limits — include any employer match in the monthly contribution field.",
@@ -553,6 +595,46 @@ export const CALCULATORS: CalculatorMeta[] = [
         "retirement income calculator",
         "how much do I need to retire calculator",
       ],
+
+      // ── Rich content for indexing value ──
+      resultGuide: [
+        "Your projected retirement balance is the future value of your current savings plus the future value of your monthly contributions. If you have $50,000 saved, contribute $500/month, and expect a 7% annual return over 30 years, your projected balance is about $822,000 — of which $230,000 is your contributions and $592,000 is investment growth.",
+        "The rate of return is the single most sensitive input. At 5% instead of 7%, the same $50,000 + $500/month over 30 years grows to about $584,000 — $238,000 less. At 9%, it grows to about $1,169,000. A 2-point difference in assumed return changes the projection by hundreds of thousands of dollars.",
+        "Starting early matters more than contributing more. $200/month from age 25 to 65 at 7% grows to about $525,000. $400/month from age 40 to 65 at 7% grows to about $254,000 — less than half, despite contributing 60% as much total ($120,000 vs $96,000).",
+      ],
+      method: {
+        formula:
+          "Future value = P × (1+r)^t + PMT × [((1+r)^t − 1) / r], where P is current savings, PMT is the monthly contribution, r is the monthly return (annual return ÷ 12), and t is the number of months until retirement. This is a standard future-value-of-an-annuity formula with monthly compounding.",
+        assumptions: [
+          "Constant annual rate of return for the entire period (real returns vary year to year).",
+          "Contributions are made at the end of each month (ordinary annuity).",
+          "No taxes or fees are deducted from returns.",
+          "The calculator does not model Social Security, pensions, or drawdown in retirement.",
+        ],
+        excludes: [
+          "Social Security benefits, which can add $15,000–$40,000+/year depending on your earnings history.",
+          "Inflation, which erodes the real purchasing power of the projected balance.",
+          "Taxes on investment gains (in non-retirement accounts) and required minimum distributions.",
+          "Drawdown phase (how much you can safely withdraw each year in retirement).",
+        ],
+      },
+      limits: [
+        "A projection, not a guarantee — actual investment returns vary significantly year to year.",
+        "Does not account for inflation; $1,000,000 in 30 years will have less purchasing power than today.",
+        "Does not model the 4% rule or any withdrawal strategy for retirement income.",
+        "Assumes consistent monthly contributions; real-life contributions change with job changes, bonuses, and life events.",
+      ],
+      sources: [
+        {
+          title: "CFPB — Retirement planning",
+          url: "https://www.consumerfinance.gov/consumer-tools/retirement/",
+        },
+        {
+          title: "SEC — Beginner's guide to saving and investing",
+          url: "https://www.investor.gov/introduction-investing/investing-basics",
+        },
+      ],
+      lastReviewed: "2026-11-17",
     },
   },
   {
@@ -1566,6 +1648,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       "Estimate your pregnancy timeline and key milestones from your last period.",
     icon: Baby,
     keywords: ["pregnancy", "due date", "weeks"],
+    seoTitle: "Pregnancy Due Date Calculator — EDD, Gestational Age & Milestones",
     seo: {
       definition:
         "A pregnancy calculator estimates how far along you are by counting weeks from the first day of your last menstrual period (LMP). It shows your current gestational age, trimester, and key milestones such as the end of the first trimester, viability, and full term.",
@@ -1606,6 +1689,46 @@ export const CALCULATORS: CalculatorMeta[] = [
         "LMP calculator",
         "pregnancy calculator by weeks",
       ],
+
+      // ── Rich content for indexing value ──
+      resultGuide: [
+        "Your estimated due date (EDD) is calculated as LMP + 280 days (40 weeks) using Naegele's rule. For an LMP of January 1, 2026, the EDD is October 8, 2026. If your cycle is longer than 28 days, the calculator adjusts: a 32-day cycle adds 4 days, giving an EDD of October 12, 2026.",
+        "Gestational age is measured from the LMP, not from conception. At 20 weeks gestational age, the fetus has actually been developing for about 18 weeks (since conception occurs around day 14 of the cycle). This 2-week offset is standard in obstetrics.",
+        "Only about 5% of babies arrive on their exact due date. The full-term window is 37–42 weeks. Most babies are born within two weeks of the EDD — your provider may adjust the date after a first-trimester ultrasound.",
+      ],
+      method: {
+        formula:
+          "EDD = LMP + 280 days + (cycle length − 28). For a standard 28-day cycle, the adjustment is zero. For a 35-day cycle, the adjustment is +7 days. Gestational age = (today − LMP) in days ÷ 7, rounded to weeks. Trimester: 1st = weeks 1–13, 2nd = weeks 14–27, 3rd = weeks 28–40+.",
+        assumptions: [
+          "The LMP date is accurate and the cycle is relatively regular.",
+          "Ovulation occurs approximately 14 days before the next expected period (day 14 of a 28-day cycle).",
+          "Pregnancy lasts an average of 280 days (40 weeks) from LMP to delivery.",
+          "The cycle-length adjustment linearly shifts ovulation by (cycle − 28) days.",
+        ],
+        excludes: [
+          "IVF transfer dates, which use a different calculation (transfer + 261 or 263 days per ACOG).",
+          "Ultrasound-based dating, which is more accurate in the first trimester and may override the LMP-based date.",
+          "Irregular cycles, where the LMP alone is unreliable for dating.",
+          "Multiple pregnancies (twins, triplets), which often deliver earlier than 40 weeks.",
+        ],
+      },
+      limits: [
+        "Naegele's rule is an estimate based on averages; individual pregnancies vary significantly.",
+        "Only about 5% of babies are born on their exact due date — the full-term window is 37–42 weeks.",
+        "For irregular cycles, an early first-trimester ultrasound is more accurate than LMP-based dating.",
+        "This calculator is for educational purposes and is not a substitute for prenatal care.",
+      ],
+      sources: [
+        {
+          title: "ACOG — Methods for estimating the due date (Committee Opinion 700)",
+          url: "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date",
+        },
+        {
+          title: "CDC — Pregnancy and reproductive health",
+          url: "https://www.cdc.gov/pregnancy/index.html",
+        },
+      ],
+      lastReviewed: "2026-11-17",
     },
   },
   {
@@ -2428,6 +2551,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       "Find the final grade needed on remaining work to hit a target average.",
     icon: ClipboardCheck,
     keywords: ["grade", "class", "final"],
+    seoTitle: "Final Grade Calculator — What You Need on the Exam",
     seo: {
       definition:
         "A final grade calculator works backwards from your target class average to tell you the score you need on remaining assignments or the final exam — based on weighted categories like homework, quizzes, midterms and finals.",
@@ -2474,6 +2598,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "target grade calculator",
         "semester grade calculator",
       ],
+      // ── Rich content for indexing value ──
+      resultGuide: [
+        "The needed score is the minimum percentage you must achieve on the remaining work (usually the final exam) to reach your target overall grade. If your current grade is 85%, 75% of the class is done, and the final is worth 25%, you need 105% on the final to reach 90% overall — which is impossible. The maximum you can achieve is 85×0.75 + 100×0.25 = 88.75%.",
+        "If the needed score is between 0% and 100%, your target is achievable. A needed score of 92.8% on a final means you need a strong but realistic performance. A needed score of 50% means you can coast — even a mediocre final keeps your target.",
+        "Weight matters more than current grade. A final worth 10% barely moves your overall grade (each point on the final is worth 0.1 points overall), while a final worth 40% can swing your grade by 4 full points for every 10-point difference on the final.",
+      ],
+      method: {
+        formula:
+          "Current standing = Σ(score × weight) for all completed categories. Needed score = (target × total_weight − current_standing) ÷ remaining_weight. If needed > 100, the target is mathematically unreachable; if needed ≤ 0, you have already exceeded the target.",
+        assumptions: [
+          "All category weights sum to 100% (or 1.0 as a decimal).",
+          "The remaining work is a single category (e.g. one final exam) at the stated weight.",
+          "Scores are percentages on a 0–100 scale.",
+          "Extra credit is not included unless explicitly modeled in the current grade.",
+        ],
+        excludes: [
+          "Drop-the-lowest policies, which change the effective weight of remaining work.",
+          "Curves and grade modifications applied after raw scores are computed.",
+          "Plus/minus grading boundaries (a 89.5% might round to an A− at some schools).",
+          "Attendance or participation points not included in the entered current grade.",
+        ],
+      },
+      limits: [
+        "The calculator assumes the current grade already reflects all completed work — if you omitted a category, the result will be wrong.",
+        "If your syllabus uses points rather than percentages, convert first (e.g. 180/200 = 90%).",
+        "Some instructors drop the lowest quiz or assignment; this changes the effective weight of the final.",
+        "The needed score is a mathematical minimum — it does not account for exam difficulty or your preparedness.",
+      ],
+      sources: [
+        {
+          title: "U.S. Department of Education — Grading and Reporting",
+          url: "https://www2.ed.gov/about/bdscomm/list/mathpanel/final-report-analytical-appx.pdf",
+        },
+      ],
+      lastReviewed: "2026-11-17",
     },
   },
   {

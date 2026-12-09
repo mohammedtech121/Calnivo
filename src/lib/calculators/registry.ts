@@ -847,9 +847,9 @@ export const CALCULATORS: CalculatorMeta[] = [
   },
   {
     id: "income-tax",
-    name: "Income Tax Calculator",
+    name: "U.S. Federal Income Tax Calculator",
     category: "financial",
-    short: "Income Tax",
+    short: "U.S. Income Tax",
     description:
       "Estimate federal income tax owed for the 2025 or 2026 tax year based on taxable income and IRS brackets.",
     icon: Receipt,
@@ -1080,6 +1080,27 @@ export const CALCULATORS: CalculatorMeta[] = [
         "class 4 national insurance calculator",
         "uk income tax calculator",
       ],
+
+      // ── HMRC sources + lastReviewed ──
+      sources: [
+        {
+          title: "HMRC — Tax-free allowances on property and trading income",
+          url: "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income",
+        },
+        {
+          title: "HMRC — Increasing the trading allowance (2027/28)",
+          url: "https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance",
+        },
+        {
+          title: "HMRC — Income Tax rates and allowances",
+          url: "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past",
+        },
+        {
+          title: "HMRC — National Insurance contributions rates",
+          url: "https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions",
+        },
+      ],
+      lastReviewed: "2026-12-08",
     },
   },
   {

@@ -47,6 +47,12 @@ interface Correction {
 
 const CORRECTIONS_LOG: Correction[] = [
   {
+    date: "2026-12-08",
+    calculator: "UK Trading Allowance Tax",
+    change:
+      "Fixed a P0 calculation defect: the net side-income result displayed £200 for the standard example (£30k employment + £5k trading receipts, allowance route) when the correct value is £3,200. The formula was double-counting the deduction by subtracting tradingProfit and expenses from receipts. Corrected to: netSideIncome = tradingProfit − NI − incrementalTax. Added eligibility warning for the auto deduction route, loss-relief disclosure, and HMRC primary sources. Regression test added.",
+  },
+  {
     date: "2026-11-17",
     calculator: "Income Tax",
     change:

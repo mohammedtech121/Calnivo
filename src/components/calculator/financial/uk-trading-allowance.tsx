@@ -109,8 +109,9 @@ export default function UkTradingAllowanceCalculator() {
     // Class 4 NI
     const ni = class4NI(tradingProfit);
 
-    // Net side income
-    const netSideIncome = receipts - tradingProfit - (useAllowance ? 0 : exp) - ni - incrementalTax;
+    // Net side income = trading profit minus tax and NI
+    // (tradingProfit already accounts for the allowance or expenses deduction)
+    const netSideIncome = tradingProfit - ni - incrementalTax;
 
     // Marginal rate
     const marginalRate = tradingProfit > 0 ? (incrementalTax / tradingProfit) * 100 : 0;
@@ -180,13 +181,30 @@ export default function UkTradingAllowanceCalculator() {
                 className="tabular-nums"
               />
             </Field>
-            <Field label="Deduction route" hint="Auto picks the lower profit">
+            <Field label="Deduction route" hint="Auto compares both routes assuming you qualify">
               <SelectInput value={route} onChange={(e) => setRoute(e.target.value as typeof route)}>
-                <option value="auto">Auto (lower profit)</option>
+                <option value="auto">Auto (compare both — assuming you qualify)</option>
                 <option value="allowance">Trading allowance only</option>
                 <option value="expenses">Actual expenses only</option>
               </SelectInput>
             </Field>
+          </div>
+          <div className="mt-3 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
+            <p className="text-xs text-amber-700">
+              <strong>Eligibility check:</strong> The trading allowance may not
+              be available if your income comes from a company you or a connected
+              person controls, a partnership, or your employer. The auto route
+              assumes you qualify for both methods. See{" "}
+              <a
+                href="https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="underline hover:text-amber-900"
+              >
+                HMRC guidance
+              </a>{" "}
+              before choosing a route.
+            </p>
           </div>
           <p className="mt-3 text-xs text-brand-muted">
             Trading allowance {taxYear}: <strong>£{ALLOWANCE[taxYear].toLocaleString()}</strong>
@@ -249,8 +267,10 @@ export default function UkTradingAllowanceCalculator() {
         <p className="mt-3 text-xs text-brand-muted">
           This calculator estimates incremental Income Tax and Class 4 NI only.
           It does not model Class 2 NI, student loan repayments, pension contributions,
-          tax-free childcare, or other adjustments. Always verify with HMRC guidance
-          or a qualified tax advisor.
+          tax-free childcare, or other adjustments. If your eligible expenses exceed
+          your gross receipts, the calculator clamps trading profit to zero — it does
+          not calculate trading-loss relief. Always verify with HMRC guidance
+          or a qualified UK tax advisor.
         </p>
       </CalcCard>
 

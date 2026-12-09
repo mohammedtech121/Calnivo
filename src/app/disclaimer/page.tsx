@@ -53,9 +53,14 @@ export default function DisclaimerPage() {
             <p className="mt-2">
               Mortgage, loan, investment, retirement, tax, and other financial calculators produce
               estimates that depend on interest rates, loan terms, tax brackets, and assumptions
-              that vary by lender, jurisdiction, and date. Tax calculators use IRS 2025 and 2026
-              federal brackets (Rev. Proc. 2024-40 and Rev. Proc. 2025-32) with a tax-year selector
-              defaulting to 2026, and do not include state taxes, most deductions, or credits.
+              that vary by lender, jurisdiction, and date. The U.S. Income Tax Calculator uses
+              IRS 2025 and 2026 federal brackets (Rev. Proc. 2024-40 and Rev. Proc. 2025-32) with
+              a tax-year selector defaulting to 2026. The separate UK Trading Allowance Tax
+              Calculator uses HMRC 2026/27 Income Tax and National Insurance rates, with Scottish
+              bands, and the announced 2027/28 allowance change. Each tax tool is
+              jurisdiction-specific; do not use the U.S. tool for UK tax questions or vice versa.
+              Neither tool includes state tax, credits, most deductions, or all Self Assessment
+              adjustments.
             </p>
             <p className="mt-2">
               <strong className="text-brand-ink">

@@ -1,7 +1,7 @@
 # Calnivo — Free Online Calculators
 
 A free online calculator platform with a premium SaaS/fintech
-design system. **40 calculators** across finance, fitness, health, math and
+design system. **41 calculators** across finance, fitness, health, math and
 everyday utilities — all running 100% client-side, no backend required.
 
 **Live:** https://calnivocalc.com
@@ -68,7 +68,7 @@ If you ever want to add user accounts or cloud-synced history later:
 2. Initialize in `src/lib/firebase.ts`
 3. Add a sign-in component and wire it into `src/components/layout/Header.tsx`.
 
-The 40 calculators will keep working without any changes.
+The 41 calculators will keep working without any changes.
 
 ## Project structure
 
@@ -78,19 +78,19 @@ src/
 │   ├── layout.tsx            # root layout (SEO, JSON-LD, skip link)
 │   ├── page.tsx              # SPA router (home ↔ calculator view)
 │   ├── globals.css           # Calnivo design tokens
-│   ├── sitemap.ts            # dynamic sitemap (home + 40 calculators)
+│   ├── sitemap.ts            # dynamic sitemap (home + 41 calculators)
 │   └── robots.ts             # dynamic robots.txt
 ├── store/
 │   └── calculator-nav.ts     # Zustand SPA navigation store
 ├── lib/
 │   ├── calculators/
-│   │   ├── registry.ts       # 40-calculator metadata + search
+│   │   ├── registry.ts       # 41-calculator metadata + search
 │   │   └── math-engine.ts    # expression evaluator
 │   └── format.ts             # money/number/percent helpers
 └── components/
     ├── layout/                # Header, Footer, Logo
     ├── home/                  # HomePage + ScientificCalculator widget
-    └── calculator/            # CalculatorShell + 40 calculator components
+    └── calculator/            # CalculatorShell + 41 calculator components
         ├── financial/         # 15
         ├── health/            # 9
         ├── math/              # 6

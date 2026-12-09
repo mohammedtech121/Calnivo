@@ -65,7 +65,7 @@ export default function BMRCalculator() {
   const [heightIn, setHeightIn] = useState("9");
   const [weightKg, setWeightKg] = useState("70");
   const [weightLb, setWeightLb] = useState("154");
-  const [formula, setFormula] = useState<Formula>("mifflin");
+  const [formula, setFormula] = useState<Formula>("cunningham");
   const [bfPct, setBfPct] = useState("20");
 
   const heightInCmVal =

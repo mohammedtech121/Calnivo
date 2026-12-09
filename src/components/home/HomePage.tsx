@@ -77,7 +77,7 @@ export function HomePage() {
                 ["100% Free", "Every tool, every time. No registration required."],
                 ["Standard formulas", "Each calculator lists the formula and sources it follows."],
                 ["Private by design", "Calculator inputs stay in your browser."],
-                ["40 tools", "Finance, health, math & everyday utilities."],
+                ["41 tools", "Finance, health, math & everyday utilities."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-3">
                   <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-accent-gradient" />

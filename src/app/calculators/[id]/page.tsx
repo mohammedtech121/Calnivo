@@ -43,9 +43,11 @@ export async function generateMetadata({
 
   const catMeta = CATEGORY_META[meta.category];
   // Use keyword-targeted seoTitle when available, otherwise fall back to short title.
+  // Note: do NOT append " | Calnivo" here — the layout's title template handles that.
+  // Appending it here causes a duplicate " | Calnivo | Calnivo" in the rendered title.
   const titleTag = meta.seoTitle
-    ? `${meta.seoTitle} | Calnivo`
-    : `${meta.short} Calculator | Calnivo`;
+    ? meta.seoTitle
+    : `${meta.short} Calculator`;
   const description = meta.description;
   const url = `https://calnivocalc.com/calculators/${meta.id}`;
   const isNotReady = NOT_READY.has(id);

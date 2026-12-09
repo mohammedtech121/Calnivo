@@ -1065,7 +1065,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "How does Scotland differ for income tax?",
-          a: "Scotland has different non-savings/non-dividend income-tax bands (Starter 19%, Basic 20%, Intermediate 21%, Higher 42%, Top 45%) compared to England/Wales/NI (Basic 20%, Higher 40%, Additional 45%). Select Scotland to use the correct bands.",
+          a: "Scotland has six non-savings/non-dividend income-tax bands for 2026/27: Starter 19% (to £12,570), Basic 20% (£12,571–£25,711), Intermediate 21% (£25,712–£43,662), Higher 42% (£43,663–£75,469), Advanced 45% (£75,470–£125,140), and Top 48% (above £125,140). England, Wales and Northern Ireland use three bands: Basic 20%, Higher 40%, Additional 45%. Select Scotland to use the correct six-band calculation.",
         },
         {
           q: "What is Class 4 National Insurance?",

@@ -26,13 +26,15 @@ const PA_TAPER_THRESHOLD = 100000;
 const BASIC_RATE_LIMIT = 50270;
 const HIGHER_RATE_LIMIT = 125140;
 
-// Scotland has different bands for non-savings/non-dividend income
+// Scotland 2026/27 non-savings/non-dividend income tax bands (HMRC)
+// Six bands: Starter, Basic, Intermediate, Higher, Advanced, Top
 const SCOTTISH_BANDS = [
-  { rate: 0.19, upto: 12570 },      // Starter
-  { rate: 0.20, upto: 25711 },      // Basic (Scottish)
-  { rate: 0.21, upto: 43662 },      // Intermediate
-  { rate: 0.42, upto: 125140 },     // Higher (Scottish)
-  { rate: 0.45, upto: Infinity },   // Top
+  { rate: 0.19, upto: 12570 },      // Starter (PA to £12,570)
+  { rate: 0.20, upto: 25711 },      // Basic (£12,571–£25,711)
+  { rate: 0.21, upto: 43662 },      // Intermediate (£25,712–£43,662)
+  { rate: 0.42, upto: 75469 },      // Higher (£43,663–£75,469)
+  { rate: 0.45, upto: 125140 },     // Advanced (£75,470–£125,140)
+  { rate: 0.48, upto: Infinity },   // Top (above £125,140)
 ];
 
 function ukIncomeTax(taxableIncome: number, region: Region): number {

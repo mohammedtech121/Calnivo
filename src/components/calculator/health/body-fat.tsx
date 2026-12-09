@@ -72,7 +72,7 @@ function UnitToggle<T extends string>({
 }
 
 export default function BodyFatCalculator() {
-  const [tab, setTab] = useState<"navy" | "covert">("navy");
+  const [tab, setTab] = useState<"navy" | "covert">("covert");
   const [gender, setGender] = useState<"male" | "female">("male");
   const [age, setAge] = useState("30");
   const [heightCm, setHeightCm] = useState("175");

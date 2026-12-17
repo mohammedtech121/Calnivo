@@ -97,6 +97,14 @@ function checkCalculatorSeo() {
     if (!entry.includes("example:")) {
       addIssue("warning", `/calculators/${id}`, "Missing worked example", "Add a worked example with real numbers");
     }
+    // Check for rich content (resultGuide, method, limits, sources, lastReviewed)
+    // These are required for indexable calculators to avoid thin content
+    if (!entry.includes("resultGuide:")) {
+      addIssue("warning", `/calculators/${id}`, "Missing resultGuide — thin content risk for indexing", "Add resultGuide paragraphs explaining what the result means");
+    }
+    if (!entry.includes("lastReviewed:")) {
+      addIssue("warning", `/calculators/${id}`, "Missing lastReviewed date", "Add lastReviewed: 'YYYY-MM-DD' to the calculator's seo block");
+    }
   }
 
   // Check for duplicate seoTitles

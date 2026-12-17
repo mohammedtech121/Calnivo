@@ -489,6 +489,46 @@ export const CALCULATORS: CalculatorMeta[] = [
         "interest rate calculator",
         "annual interest calculator",
       ],
+
+      // ── Rich content for indexing value ──
+      resultGuide: [
+        "Simple interest grows linearly: $10,000 at 6% for 5 years earns $3,000 in interest (10,000 × 0.06 × 5), giving $13,000 total. Compound interest grows exponentially: the same $10,000 at 6% compounded monthly for 5 years grows to $13,488.50 — $488.50 more, earned purely by the compounding frequency.",
+        "Compounding frequency matters more than people expect. $10,000 at 5% for 20 years grows to $26,532.98 compounded annually, but $27,126.40 compounded monthly — a $593.42 difference from the same nominal rate. Daily compounding adds about another $55.",
+        "Time is the biggest lever. $10,000 at 7% compounded monthly with $250/month for 20 years grows to $150,425. The same setup for 30 years grows to $386,158 — you contributed $100,000 total but earned $286,158 in interest. Starting ten years earlier is usually worth more than contributing twice as much later.",
+      ],
+      method: {
+        formula:
+          "Simple: I = P × r × t, where P is principal, r is the annual rate (decimal), and t is years. Compound: A = P × (1 + r/n)^(n×t), where n is compounding periods per year. With monthly deposits PMT, add PMT × [((1+r/n)^(n×t) − 1)/(r/n)]. Total interest = A − P − total deposits.",
+        assumptions: [
+          "The interest rate is the nominal annual rate, held constant for the entire period.",
+          "Deposits are made at the end of each compounding period (ordinary annuity).",
+          "No taxes or fees are deducted from interest as it is earned.",
+          "Compounding occurs at the stated frequency (daily, monthly, quarterly, or annually).",
+        ],
+        excludes: [
+          "Inflation, which erodes the real purchasing power of the balance over time.",
+          "Taxes on interest income (taxed as ordinary income in the U.S. at your marginal rate).",
+          "Account fees, fund expense ratios, and advisory fees that reduce the effective return.",
+          "Variable returns — real investments do not grow at a constant rate.",
+        ],
+      },
+      limits: [
+        "A constant rate is a planning assumption, not a forecast — investment returns vary year to year and can be negative.",
+        "Inflation of 2-3% per year roughly halves the real value of a fixed amount over 25 years.",
+        "Interest earned in a non-retirement account is taxed at your marginal rate, reducing the effective growth.",
+        "Deposits made at the beginning of each period (annuity-due) grow slightly more than this end-of-period model.",
+      ],
+      sources: [
+        {
+          title: "SEC — Compound interest calculator",
+          url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+        },
+        {
+          title: "Federal Reserve — Saving and compound interest",
+          url: "https://www.federalreserve.gov/faqs/interest_1447.htm",
+        },
+      ],
+      lastReviewed: "2026-12-10",
     },
   },
   {

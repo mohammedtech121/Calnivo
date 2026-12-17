@@ -29,7 +29,6 @@ export const NOINDEX_CALCULATOR_IDS: ReadonlySet<string> = new Set([
   "inflation",
   "investment",
   "amortization",
-  "interest",
   "payment",
 ]);
 

@@ -1122,6 +1122,31 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
 
       // ── HMRC sources + lastReviewed ──
+      resultGuide: [
+        "Your incremental tax figure shows only the extra Income Tax and Class 4 National Insurance caused by your side income — not the tax already collected on your PAYE salary. With £30,000 employment income and £5,000 gross trading receipts in England (2026/27), claiming the £1,000 trading allowance leaves £4,000 of taxable trading profit. At the 20% basic rate that adds £800 of Income Tax and £0 of Class 4 NI (profits are below the £12,570 lower profits limit), leaving £3,200 in net side income.",
+        "When your PAYE income already pushes you past £50,270 in England, Wales, or Northern Ireland, every extra pound of side profit is taxed at 40% instead of 20%. On the same £4,000 taxable profit, incremental Income Tax doubles to £1,600 — cutting net side income to £2,400 — even before considering Class 4 NI on profits above £12,570.",
+        "Switching to the actual-expenses route only beats the trading allowance when allowable costs exceed £1,000 (2026/27). For example, £1,800 of genuine equipment and travel expenses on £5,000 of receipts cuts taxable profit to £3,200, saving £160 of Income Tax at 20% or £320 at 40% compared with the flat allowance.",
+      ],
+      method: {
+        formula:
+          "Taxable trading profit = max(0, gross receipts − chosen deduction), where the deduction is either the trading allowance (£1,000 for 2026/27; £3,000 announced for 2027/28) or actual allowable expenses. Incremental Income Tax = incomeTax(employment + trading profit) − incomeTax(employment) using regional bands (England/Wales/NI three-band or Scotland six-band) with the £1 per £2 Personal Allowance taper above £100,000. Class 4 NI = 6% on trading profits from £12,570 to £50,270 plus 2% above £50,270. Net side income = trading profit − incremental Income Tax − Class 4 NI.",
+        assumptions: [
+          "Employment income and trading profits are assessed in the same UK tax year using HMRC 2026/27 rates and Personal Allowance (£12,570).",
+          "Both the allowance and actual expenses are deducted in a single code path and never stacked on the same income source.",
+          "Scotland mode uses the six non-savings, non-dividend Scottish bands (Starter 19%, Basic 20%, Intermediate 21%, Higher 42%, Advanced 45%, Top 48%).",
+        ],
+        excludes: [
+          "Class 2 voluntary National Insurance contributions and student loan repayments (Plan 1, 2, 4, 5, or Postgraduate).",
+          "Payments on account, Self Assessment penalties, VAT registration (£90,000 threshold), and Gift Aid or pension tax relief.",
+          "Property allowance claims, partnership income, and losses carried forward from prior tax years.",
+        ],
+      },
+      limits: [
+        "The £3,000 trading allowance option for 2027/28 reflects announced policy under Finance Bill 2026-27 and depends on final enacted legislation — verify HMRC guidance before filing.",
+        "You cannot claim the trading allowance if you have allowable trading losses you want to offset against other income, or if the income comes from a company or partnership you control.",
+        "Crossing £100,000 in combined income triggers the Personal Allowance taper (£1 lost per £2 earned), creating a steep effective marginal rate up to £125,140 that is not always obvious from headline tax bands.",
+        "This tool is an educational estimate only and does not replace advice from a qualified UK chartered accountant or HMRC Self Assessment filing.",
+      ],
       sources: [
         {
           title: "HMRC — Tax-free allowances on property and trading income",
@@ -1193,6 +1218,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "overtime calculator",
         "monthly income calculator",
       ],
+      resultGuide: [
+        "Every pay-period card shows the exact gross equivalent of the same annual earnings before taxes. At $25/hour for 40 hours/week across 52 weeks, annual gross pay is $52,000 — equal to $4,333.33/month, $2,000/biweekly pay period, $1,000/week, and $200/day.",
+        "Toggling the vacation and holiday adjustment shifts the calculation from 52 paid weeks to 50 weeks per year (subtracting 2 unpaid weeks). On a $25/hour rate at 40 hours/week, that drops annual gross earnings by $2,000 to $50,000 — a useful check for contractors and hourly workers who do not receive paid time off.",
+        "Overtime moves annual pay faster than most people expect because each extra hour is valued at 1.5× the base hourly rate. Adding 5 overtime hours per week at $25/hour adds $187.50/week — or $9,750/year across 52 weeks — bringing gross earnings to $61,750.",
+      ],
+      method: {
+        formula:
+          "Annual gross pay = hourly rate × hours per week × weeks per year (52 standard, or 50 when the unpaid-leave toggle is enabled). Monthly = annual ÷ 12. Biweekly = annual ÷ 26. Weekly = annual ÷ weeks. Daily = weekly ÷ 5 (standard five-day week). Overtime is converted using 1.5× the regular hourly rate for weekly hours above 40 when included.",
+        assumptions: [
+          "Inputs represent gross pay before federal, state, or local income taxes and payroll withholdings.",
+          "Standard full-time schedules assume 5 workdays per week and 12 equal calendar months for monthly display.",
+          "Overtime follows the U.S. Fair Labor Standards Act (FLSA) default of 1.5× regular pay above 40 hours per workweek for non-exempt workers.",
+        ],
+        excludes: [
+          "Federal and state income tax, Social Security (6.2%), Medicare (1.45%), and local payroll taxes.",
+          "Employer benefits such as 401(k) matching, health insurance premiums, bonuses, or stock compensation.",
+          "State-specific daily overtime rules (such as California's 8-hour daily threshold or double-time tiers).",
+        ],
+      },
+      limits: [
+        "Hourly-to-salary comparisons overstate contract work value if you ignore unpaid holidays, sick days, self-employment tax, and private health insurance.",
+        "Exempt salaried employees generally do not earn 1.5× overtime under FLSA rules, so overtime multipliers should only be applied to eligible non-exempt roles.",
+        "Monthly gross figures divide annual pay by 12, which differs from a typical biweekly paycheck cycle where 10 months have two paychecks and 2 months have three.",
+      ],
+      sources: [
+        {
+          title: "U.S. Department of Labor — Overtime Pay (FLSA)",
+          url: "https://www.dol.gov/agencies/whd/overtime",
+        },
+        {
+          title: "Bureau of Labor Statistics — Occupational Employment & Wage Statistics",
+          url: "https://www.bls.gov/oes/",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
   {
@@ -1698,6 +1758,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "race time predictor",
         "running speed calculator",
       ],
+      resultGuide: [
+        "Your pace output translates total finish time into a repeatable per-mile and per-kilometer rhythm alongside equivalent treadmill speed. Running a 10K (6.21 miles) in 50:00 equals 8:03 min/mi, 5:00 min/km, 7.45 mph, or 12.0 km/h.",
+        "Small pace shifts compound quickly over long races: trimming just 15 seconds per mile takes 1 minute 33 seconds off a 10K, 3 minutes 16 seconds off a half marathon (13.11 mi), and 6 minutes 33 seconds off a full marathon (26.22 mi).",
+        "In Negative Split Planner mode, entering 2% sets your first-half target pace 2% slower than your second-half target pace while preserving your overall finish-time goal — helping avoid early glycogen depletion on race day.",
+      ],
+      method: {
+        formula:
+          "Pace = total time ÷ distance. Total time = pace × distance. Distance = total time ÷ pace. Unit conversion uses the international mile (1 mile = 1.609344 km). Speed (mph) = 60 ÷ pace in min/mi; speed (km/h) = 60 ÷ pace in min/km.",
+        assumptions: [
+          "Default pace, time, and distance modes assume even-split pacing with no stops, aid-station delays, or elevation changes.",
+          "Race presets use standard road distances: 5K (5.0 km), 10K (10.0 km), half marathon (21.0975 km / 13.1094 mi), and marathon (42.195 km / 26.2188 mi).",
+          "Split tables display cumulative elapsed times calculated directly from the exact per-kilometer pace.",
+        ],
+        excludes: [
+          "Elevation gain/loss, wind resistance, heat, humidity, and altitude adjustments.",
+          "Heart-rate zones, VO2 max estimation, or individualized marathon training plans.",
+          "Aid-station walk breaks or GPS distance drift on winding courses.",
+        ],
+      },
+      limits: [
+        "Even-split math does not reflect hilly courses where maintaining constant effort yields slower uphill splits and faster downhill splits.",
+        "GPS watches frequently measure 0.5–1.5% longer than certified race courses due to tangents and satellite drift, so watch pace must be slightly faster than official chip pace to hit the same finish time.",
+        "Short-race paces (such as a 5K) cannot be extrapolated linearly to marathon distance because aerobic fatigue and fueling limits grow nonlinearly past 90 minutes.",
+      ],
+      sources: [
+        {
+          title: "World Athletics — Road Race Measurement & Distances",
+          url: "https://worldathletics.org/about-iaaf/documents/book-of-rules",
+        },
+        {
+          title: "NIST — International Mile & Unit Conversion Factors",
+          url: "https://www.nist.gov/pml/owm/metric-si/unit-conversion",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
   {
@@ -1891,6 +1986,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "pregnancy week calculator",
         "when am I due",
       ],
+      resultGuide: [
+        "Your Estimated Due Date (EDD) marks 40 weeks (280 days) from the first day of your last menstrual period (LMP) assuming a 28-day cycle. With an LMP of January 1 and a 28-day cycle, the EDD is October 8; entering a 30-day cycle shifts ovulation later and moves the EDD forward 2 days to October 10.",
+        "Current gestational age counts completed weeks and days since LMP, and the progress bar maps where today sits inside the three clinical trimesters (first trimester: weeks 0–12, second trimester: weeks 13–26, third trimester: week 27 through delivery).",
+        "Treat the EDD as a planning window rather than a fixed appointment: per clinical obstetrics data, roughly 4–5% of babies arrive on the exact due date, while most spontaneous full-term deliveries occur between 38 and 41 weeks.",
+      ],
+      method: {
+        formula:
+          "Estimated Due Date (EDD) = LMP + 280 days + (cycle length − 28) days (Naegele's rule with cycle-length adjustment). Gestational age = days elapsed between LMP and today. Remaining days = EDD − today. Trimester cutoffs follow standard week bands (0–13, 14–27, 28–40).",
+        assumptions: [
+          "Cycle length reflects your typical regular cycle duration, with ovulation assumed roughly 14 days before the next expected period.",
+          "Dates are computed in local calendar days without time-zone shifts.",
+          "Only the LMP-based method is computed by this interactive tool.",
+        ],
+        excludes: [
+          "First-trimester crown-rump length (CRL) ultrasound dating, which is more accurate than LMP when cycles are irregular.",
+          "IVF embryo-transfer dating (ACOG standard: transfer date + 261 days for a day-5 blastocyst, or + 263 days for a day-3 embryo).",
+          "Clinical risk factors, multiple gestations (twins/triplets), or provider-scheduled inductions and cesarean deliveries.",
+        ],
+      },
+      limits: [
+        "LMP dating assumes you know the exact first day of a normal period and ovulate predictably; spotting, recent hormonal birth control, PCOS, or irregular cycles can shift the true due date by 1–3 weeks.",
+        "ACOG recommends redating a pregnancy when an early ultrasound before 14 weeks differs from the LMP-based date by more than 5–7 days (depending on gestational age).",
+        "This calculator provides educational estimates only and is not medical advice — always confirm your official due date and prenatal timeline with your OB-GYN or midwife.",
+      ],
+      sources: [
+        {
+          title: "ACOG — Methods for Estimating the Due Date (Committee Opinion No. 700)",
+          url: "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date",
+        },
+        {
+          title: "MedlinePlus (NIH) — Calculating a Pregnancy Due Date",
+          url: "https://medlineplus.gov/ency/article/002367.htm",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
 
@@ -1949,6 +2079,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "factorial calculator",
         "exponent calculator with e",
       ],
+      resultGuide: [
+        "Expressions are evaluated live as you type using standard mathematical precedence rather than left-to-right pocket-calculator order. For example, 10 − 4 × 2 returns 2 (not 12), and sin(30) + cos(60) − 2^3 in DEG mode evaluates to 0.5 + 0.5 − 8 = −7.",
+        "Pay close attention to the DEG/RAD toggle before running trigonometry or inverse-trig problems: sin(30) returns 0.5 in DEG mode (homework default), whereas sin(30) in RAD mode returns −0.98803… because 30 is interpreted as 30 radians (~1,719°).",
+        "Unary minus binds looser than exponentiation, so −2^2 returns −4 (meaning −(2²)). Wrap negative bases in parentheses — (−2)^2 — whenever you want +4.",
+      ],
+      method: {
+        formula:
+          "Input tokens pass through a tokenizer → Dijkstra shunting-yard parser → Reverse Polish Notation (RPN) evaluator obeying PEMDAS: parentheses, exponents (^) and factorials (!), multiplication/division left-to-right, and addition/subtraction left-to-right. Trig functions convert degrees to radians via x × π / 180 when DEG mode is active. log(x) is base 10; ln(x) is base e.",
+        assumptions: [
+          "All arithmetic uses standard IEEE 754 double-precision (64-bit) floating-point numbers (~15–17 significant decimal digits).",
+          "Factorial n! is defined for non-negative integers (0! = 1); exponents are right-associative so 2^3^2 evaluates as 2^(3^2) = 512.",
+          "Everything runs locally in your browser with no expressions sent to a server.",
+        ],
+        excludes: [
+          "Symbolic algebra (derivatives, integrals, factoring), arbitrary-precision BigInt/decimal arithmetic, and complex numbers (such as sqrt(-1)).",
+          "Matrix operations, graphing, and equation solvers.",
+          "Statistical lists (use the dedicated Standard Deviation Calculator for datasets).",
+        ],
+      },
+      limits: [
+        "IEEE 754 binary floating point can introduce tiny rounding artifacts such as 0.1 + 0.2 = 0.30000000000000004 or sin(180°) ≈ 1.22×10⁻¹⁶ instead of exact 0; results are formatted for readability, but exact symbolic proofs require a CAS.",
+        "Very large factorials (above 170!) exceed the 64-bit floating-point limit (~1.797×10³⁰⁸) and produce overflow/Error.",
+        "Forgetting to switch between DEG and RAD is the most common source of wrong answers in calculus, physics, and engineering exams.",
+      ],
+      sources: [
+        {
+          title: "NIST — Digital Library of Mathematical Functions (Elementary Functions)",
+          url: "https://dlmf.nist.gov/4",
+        },
+        {
+          title: "IEEE 754 / MDN — JavaScript Number (Double-Precision Floating Point)",
+          url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
   {
@@ -2274,6 +2439,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "descriptive statistics calculator",
         "coefficient of variation calculator",
       ],
+      resultGuide: [
+        "Standard deviation measures how far your numbers typically sit from the mean in the same units as your data. For the classic set 2, 4, 4, 4, 5, 5, 7, 9 (n = 8, mean = 5), population standard deviation σ is 2.000 while sample standard deviation s is 2.138 — slightly larger because dividing by n − 1 corrects the downward bias of a sample.",
+        "Compare the Coefficient of Variation (CV = σ ÷ μ × 100%) when comparing spread across two datasets with different averages or units. For the example above, CV = 2 ÷ 5 = 40%, meaning typical deviations are 40% as large as the mean.",
+        "In Combined Groups mode, pooling two groups combines both within-group variance and the difference between group means — so two tight groups with very different averages (for example, mean 10 and mean 30) produce a much larger combined SD than either group alone.",
+      ],
+      method: {
+        formula:
+          "Mean μ = (Σxᵢ) / n. Population variance σ² = Σ(xᵢ − μ)² / n; population SD σ = √σ². Sample variance s² = Σ(xᵢ − x̄)² / (n − 1) (Bessel's correction); sample SD s = √s². Combined-groups pooled mean = Σ(nᵢ·x̄ᵢ) / N; pooled sample variance = Σ[(nᵢ − 1)sᵢ² + nᵢ(x̄ᵢ − x̄)²] / (N − 1); pooled population variance = Σ[nᵢσᵢ² + nᵢ(x̄ᵢ − x̄)²] / N.",
+        assumptions: [
+          "Inputs are parsed across spaces, commas, semicolons, pipes, tabs, or newlines; non-numeric tokens (such as spreadsheet column headers) are skipped automatically.",
+          "Datasets are capped at 10,000 numeric values to keep browser computation instantaneous.",
+          "Sample statistics require n ≥ 2; single-value sets report σ = 0 and leave sample variance/SD undefined (—).",
+        ],
+        excludes: [
+          "Inferential tests such as t-tests, p-values, ANOVA, confidence intervals, or z-score lookup tables.",
+          "Automatic outlier removal, skewness, kurtosis, and weighted-observation regression.",
+          "Missing-data imputation for blank or corrupted spreadsheet rows.",
+        ],
+      },
+      limits: [
+        "Standard deviation assumes deviations are measured symmetrically around the mean — a single extreme outlier inflates both the mean and SD sharply, so pair it with the median and range for skewed data (like income or home prices).",
+        "Using population σ when your dataset is only a sample of a larger group systematically underestimates true variability, especially when n < 30.",
+        "CV becomes unstable or meaningless when the mean is near zero, negative, or measured on an interval scale (such as Celsius or Fahrenheit).",
+      ],
+      sources: [
+        {
+          title: "NIST/SEMATECH — e-Handbook of Statistical Methods (Measures of Scale)",
+          url: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+        },
+        {
+          title: "OpenStax — Introductory Statistics: Measures of the Spread of the Data",
+          url: "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
 
@@ -2485,6 +2685,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "minutes to hours converter",
         "elapsed time calculator",
       ],
+      resultGuide: [
+        "The primary output gives your exact combined or remaining duration in h:mm:ss format, paired with decimal hours for payroll, billing, or spreadsheet entry. Adding 02:45:30 and 01:20:45 produces 04:06:15 — equal to 4.1042 decimal hours.",
+        "Because every input is normalized to integer seconds before arithmetic runs, carries across the 60-second and 60-minute boundaries happen cleanly without rounding drift — even for durations well above 24 hours such as multi-week project logs or marathon audio files.",
+        "Use decimal hours (not h:mm) whenever multiplying duration by an hourly rate: 4:30 × $40/hr is 4.5 × $40 = $180.00, not 4.30 × $40 = $172.00.",
+      ],
+      method: {
+        formula:
+          "Convert each duration to total seconds: S = hours × 3,600 + minutes × 60 + seconds. Add (S₁ + S₂) or subtract (S₁ − S₂). Convert back via hours = ⌊|S| / 3,600⌋, minutes = ⌊(|S| mod 3,600) / 60⌋, seconds = |S| mod 60. Decimal hours = S ÷ 3,600.",
+        assumptions: [
+          "Inputs represent elapsed durations (hours, minutes, seconds), not wall-clock dates tied to a time zone.",
+          "1 hour is strictly 60 minutes (3,600 seconds) with no leap seconds.",
+          "Negative subtraction results retain their minus sign so you can see how far over or under a target duration you are.",
+        ],
+        excludes: [
+          "Daylight Saving Time (DST) transitions, leap seconds, and calendar date rollovers.",
+          "Time-zone conversions between regions (e.g. EST to UTC).",
+          "Automatic unpaid-break deductions (use the Hours Calculator for shift-based timesheets).",
+        ],
+      },
+      limits: [
+        "Confusing base-60 minutes with base-100 decimals (reading 1:30 as 1.30 hours instead of 1.50 hours) causes an underpayment or billing error on every single non-zero minute value.",
+        "Elapsed-duration subtraction does not know whether a real-world span crossed a Daylight Saving Time spring-forward or fall-back boundary, which adds or removes 1 hour on wall clocks.",
+        "Very large rounded decimal-hour sums can drift by a few seconds when converted back to h:mm:ss; keep totals in integer seconds or h:mm:ss when precision matters.",
+      ],
+      sources: [
+        {
+          title: "NIST — SI Units: Time (Second, Minute, Hour Definitions)",
+          url: "https://www.nist.gov/pml/owm/si-units-time",
+        },
+        {
+          title: "ISO 8601 — Date and Time Representation Overview",
+          url: "https://www.iso.org/iso-8601-date-and-time-format.html",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
   {
@@ -2543,6 +2778,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "overtime calculator",
         "payroll hours calculator",
       ],
+      resultGuide: [
+        "Your Net Paid Hours total equals elapsed shift duration minus any unpaid breaks, shown in both h:mm and decimal hours. For an 08:30 to 17:15 shift (8:45 elapsed) with a 45-minute unpaid lunch, net paid time is 8:00 (8.00 decimal hours) — worth $176.00 gross at $22/hr.",
+        "Flipping a break to Paid keeps that break duration inside net paid hours without changing the elapsed span. On an 09:00 to 17:00 shift with a 30-minute break, toggling unpaid vs paid moves daily paid hours from 7.50 to 8.00.",
+        "Overnight shifts wrap cleanly across midnight: clocking in at 22:00 and out at 06:00 adds 24 hours (1,440 minutes) before subtracting, returning 8:00 elapsed rather than a negative number.",
+      ],
+      method: {
+        formula:
+          "Convert clock-in and clock-out times (00:00–23:59) to minutes since midnight. Elapsed minutes = end − start (plus 1,440 when end < start for overnight shifts). If break is unpaid, net worked minutes = max(0, elapsed − break minutes); if break is paid, net worked minutes = elapsed. Decimal hours = net worked minutes ÷ 60.",
+        assumptions: [
+          "Every row represents a single shift strictly shorter than 24 hours.",
+          "Break minutes are subtracted only when the break toggle is set to Unpaid.",
+          "Gross pay estimates multiply net decimal hours by a single flat hourly rate.",
+        ],
+        excludes: [
+          "Federal or state overtime multipliers (such as 1.5× over 40 weekly hours or California daily overtime above 8 hours).",
+          "Employer clock-rounding policies (such as 7-minute / quarter-hour rounding rules) and shift differentials.",
+          "Income tax, FICA payroll taxes, and benefit deductions.",
+        ],
+      },
+      limits: [
+        "Shifts lasting 24 hours or longer cannot be distinguished from shorter shifts using clock time alone because start and end share the same 24-hour clock.",
+        "Under U.S. federal labor law (FLSA), short rest breaks (typically 5–20 minutes) are generally compensable and should be marked Paid, whereas bona fide meal periods of 30+ minutes are usually Unpaid only when the employee is completely relieved of duties.",
+        "Weekly totals over 40 hours may trigger mandatory overtime pay for non-exempt workers, which flat hourly-rate multiplication understates.",
+      ],
+      sources: [
+        {
+          title: "U.S. Department of Labor — Breaks and Meal Periods",
+          url: "https://www.dol.gov/general/topic/workhours/breaks",
+        },
+        {
+          title: "U.S. Department of Labor — Hours Worked Under the FLSA",
+          url: "https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
   {
@@ -2866,6 +3136,41 @@ export const CALCULATORS: CalculatorMeta[] = [
         "password entropy calculator",
         "16 character password generator",
       ],
+      resultGuide: [
+        "Entropy measures the true mathematical search space of your password in bits — every extra bit doubles the number of guesses required by brute force. With all four character sets enabled (87 symbols total: 26 uppercase, 26 lowercase, 10 digits, 25 symbols), a 16-character password reaches 16 × log₂(87) ≈ 103.1 bits of entropy — far beyond offline GPU cracking feasibility.",
+        "Adding length beats adding unusual symbols: a 12-character password from the full 87-character pool has 77.3 bits of entropy, while extending a lowercase-only password (26 chars) from 12 to 20 characters raises it from 56.4 to 94.0 bits.",
+        "Enabling Exclude Ambiguous removes look-alike characters (0, O, 1, l, I, |, backtick) to prevent typos when reading passwords off a screen, reducing the alphabet slightly — so increase length by 1 character if you want identical entropy.",
+      ],
+      method: {
+        formula:
+          "Random bytes are drawn from the browser's CSPRNG via crypto.getRandomValues using rejection sampling to eliminate modulo bias. Entropy (bits) = length × log₂(alphabet size), where alphabet size reflects the exact deduplicated character sets currently enabled after ambiguous-character filtering. Strength thresholds: < 28 bits Weak, 28–35 Fair, 36–59 Good, 60–127 Strong, 128+ Very Strong (capped at Fair if length < 8 or only 1 set is enabled).",
+        assumptions: [
+          "Entropy assumes uniformly independent selection across the enabled character pool — true only when generated by a CSPRNG rather than human choice.",
+          "Generation occurs 100% locally in browser memory; passwords are never transmitted, logged, or stored by Calnivo.",
+          "Time-to-crack tiers represent rough illustrative offline attack bounds rather than a guarantee against targeted attacks.",
+        ],
+        excludes: [
+          "Checks against breached-password corpuses (such as Have I Been Pwned), which only matter for reused or human-chosen passwords.",
+          "Site-specific composition quirks (maximum length caps or banned punctuation characters).",
+          "Protection against phishing, keyloggers, malware, or password reuse across websites.",
+        ],
+      },
+      limits: [
+        "Calculated entropy applies to freshly generated random strings only — substituting '@' for 'a' in a dictionary word gives far less real security than the character-set formula implies.",
+        "Some legacy banking or government portals still reject symbols or truncate passwords past 16–32 characters; if a site truncates silently, your real entropy drops accordingly.",
+        "A strong password cannot defend against credential stuffing if reused on multiple accounts, or against phishing without multi-factor authentication (MFA / passkeys).",
+      ],
+      sources: [
+        {
+          title: "NIST SP 800-63B — Digital Identity Guidelines (Authentication & Passwords)",
+          url: "https://pages.nist.gov/800-63-4/sp800-63b.html",
+        },
+        {
+          title: "MDN / W3C Web Crypto API — Crypto.getRandomValues()",
+          url: "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues",
+        },
+      ],
+      lastReviewed: "2026-12-23",
     },
   },
   {

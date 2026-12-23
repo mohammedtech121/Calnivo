@@ -7,7 +7,26 @@
   # Use Bun for install + build (matches local dev).
   NETLIFY_USE_BUN = "true"
 
+# Enforce a single canonical origin: https://calnivocalc.com (non-www, 301).
+[[redirects]]
+  from = "http://calnivocalc.com/*"
+  to = "https://calnivocalc.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.calnivocalc.com/*"
+  to = "https://calnivocalc.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.calnivocalc.com/*"
+  to = "https://calnivocalc.com/:splat"
+  status = 301
+  force = true
+
 # The @netlify/plugin-nextjs handles Next.js routing (including the SPA
-# root, sitemap.xml, robots.txt) automatically — no manual redirects needed.
+# root, sitemap.xml, robots.txt) automatically.
 [[plugins]]
   package = "@netlify/plugin-nextjs"

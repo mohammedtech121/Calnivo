@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   type CalculatorMeta,
 } from "@/lib/calculators/registry";
+import { RELATED_GUIDES_BY_CALCULATOR } from "@/lib/calculators/related-guides";
 import {
   Calculator,
   Lightbulb,
@@ -36,6 +37,7 @@ interface Props {
 export function CalculatorSeoContent({ meta }: Props) {
   const seo = meta.seo;
   if (!seo) return null;
+  const guides = RELATED_GUIDES_BY_CALCULATOR[meta.id] ?? [];
 
   return (
     <section className="mt-10 space-y-8" aria-label="About this calculator">
@@ -205,6 +207,32 @@ export function CalculatorSeoContent({ meta }: Props) {
               </div>
             ))}
           </dl>
+        </article>
+      )}
+
+      {guides.length > 0 && (
+        <article className="rounded-2xl border border-brand bg-white p-6 shadow-brand sm:p-8">
+          <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight text-brand-ink">
+            <BookOpen className="h-5 w-5 text-brand-accent-deep" />
+            Related guides
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={`/blog/${g.slug}`}
+                  className="block rounded-xl border border-brand bg-brand-canvas/60 p-4 transition-colors hover:border-brand-accent hover:bg-accent/40"
+                >
+                  <p className="text-[15px] font-semibold text-brand-ink">
+                    {g.title}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-brand-muted">
+                    {g.summary}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </article>
       )}
 

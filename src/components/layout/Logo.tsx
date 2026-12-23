@@ -12,7 +12,7 @@ export function Logo({ onClick }: { onClick?: () => void }) {
     >
       <Image
         src="/calnivo-logo.png"
-        alt="Calnivo"
+        alt=""
         width={36}
         height={36}
         className="h-9 w-auto rounded-lg transition-transform group-hover:scale-105"

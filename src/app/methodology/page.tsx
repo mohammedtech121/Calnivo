@@ -96,6 +96,12 @@ const CORRECTIONS_LOG: Correction[] = [
   },
 ];
 
+/** Return the first complete sentence without splitting inside decimals (e.g. 6.25). */
+function firstSentence(text: string): string {
+  const m = text.match(/^(.*?\.(?!\d))(?:\s+|$)/);
+  return m ? m[1] : text;
+}
+
 export default function MethodologyPage() {
   const indexed = CALCULATORS.filter((c) => !NOT_READY.has(c.id));
 
@@ -142,8 +148,8 @@ export default function MethodologyPage() {
               <p className="mt-1 text-sm text-brand-muted">
                 The formula is implemented in TypeScript and checked against an
                 independent reference (a spreadsheet function such as PMT, or
-                an official worked example). One reference case per indexed
-                calculator runs in our automated test suite on every push.
+                an official worked example). Worked reference cases are checked against independent calculations
+                before each update is published.
               </p>
             </div>
             <div className="rounded-2xl border border-brand bg-white p-5 shadow-brand">
@@ -153,9 +159,8 @@ export default function MethodologyPage() {
               <p className="mt-1 text-sm text-brand-muted">
                 Every worked example on a calculator page is computed
                 independently (in Python or a spreadsheet) and checked against
-                the live calculator output before publishing. Examples are
-                stored as text in the registry and regression-tested in our
-                test suite so the text and the tool cannot drift apart.
+                the live calculator output before publishing. Examples are stored alongside each calculator in the registry and
+                re-verified whenever a formula or assumption changes.
               </p>
             </div>
             <div className="rounded-2xl border border-brand bg-white p-5 shadow-brand">
@@ -211,7 +216,7 @@ export default function MethodologyPage() {
                           </Link>
                         </td>
                         <td className="px-4 py-3 text-brand-muted">
-                          {formulaText ? formulaText.split(".")[0] + "." : "—"}
+                          {formulaText ? firstSentence(formulaText) : "—"}
                         </td>
                         <td className="px-4 py-3 text-brand-muted">
                           {src ? (

@@ -5,6 +5,7 @@ import { Search, X, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useCalcNav } from "@/store/calculator-nav";
 import {
+  CALCULATORS,
   searchCalculators,
   type CalculatorMeta,
   CATEGORY_META,
@@ -66,7 +67,7 @@ export function Header() {
               onChange={(e) => setQuery(e.target.value)}
               onFocus={() => setFocused(true)}
               onBlur={() => setTimeout(() => setFocused(false), 150)}
-              placeholder="Search 40 calculators…"
+              placeholder={`Search ${CALCULATORS.length} calculators…`}
               className="w-full bg-transparent text-sm text-brand-ink placeholder:text-brand-muted/70 outline-none"
             />
             {query && (

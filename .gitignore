@@ -58,7 +58,6 @@ server.log
 # sandbox scaffolding (not part of the shipped app)
 /skills/
 /examples/
-/tests/
 /download/
 /.zscripts/
 /.z-ai-config/

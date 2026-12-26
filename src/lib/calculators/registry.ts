@@ -211,7 +211,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       // ── AdSense Fix 1: real per-calculator content (verified numbers) ──
       resultGuide: [
         "The monthly payment shown is principal and interest only unless you add property tax, home insurance and HOA dues, in which case it becomes your full PITI payment. On a $320,000 loan at 6.5% over 30 years, principal and interest is $2,022.62 a month. In the first month $1,733.33 of that is interest and only $289.29 reduces the loan, which is why balances fall slowly at first.",
-        "Total interest is every dollar you pay above the amount borrowed. On that same 30-year loan it is $408,142.36, meaning a $320,000 home ultimately costs $728,142.36 in principal and interest. The rate matters more than the price: dropping the rate from 6.5% to 5.5% on the same loan cuts total interest from $408,142 to about $333,000.",
+        "Total interest is every dollar you pay above the amount borrowed. On that same 30-year loan it is $408,142.36, meaning a $320,000 loan ultimately costs $728,142.36 in principal and interest. The rate matters more than the price: dropping the rate from 6.5% to 5.5% on the same loan cuts total interest from $408,142 to about $334,093.",
         "The term trade-off is the single biggest lever. The same $320,000 at 6.5% over 15 years costs $2,787.54 a month — $764.92 more — but total interest falls from $408,142.36 to $181,757.84, a saving of $226,384.52. Choose the shorter term only if the higher payment still leaves a safety margin.",
       ],
       method: {
@@ -304,7 +304,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       // ── AdSense Fix 1: real per-calculator content (verified numbers) ──
       resultGuide: [
         "The monthly payment is the fixed amount that pays off the loan exactly over the term. A $25,000 personal loan at 9.5% APR over 60 months costs $525.05 a month. Lowering the rate from 9.5% to 7.5% on the same loan drops the payment to $501.51 and saves about $1,400 in interest.",
-        "Total interest is everything you pay above the amount borrowed — here $6,502.79 on a $25,000 loan, so the loan truly costs $31,502.79. A longer term lowers the monthly payment but raises total interest: the same $25,000 at 9.5% over 72 months costs $456.33 a month but $7,855.76 in interest, $1,352.97 more than the 60-month loan.",
+        "Total interest is everything you pay above the amount borrowed — here $6,502.79 on a $25,000 loan, so the loan truly costs $31,502.79. A longer term lowers the monthly payment but raises total interest: the same $25,000 at 9.5% over 72 months costs $456.87 a month but $7,894.44 in interest, $1,391.65 more than the 60-month loan.",
         "Extra payments shorten the term and cut interest — but this calculator does not model extra payments; it assumes level monthly payments. Adding $50 a month to the $25,000 loan above would pay it off in 54 months with interest of $5,764.64 — a saving of $738.15. To model extra payments, use the amortization calculator or your lender's tool.",
       ],
       method: {
@@ -446,7 +446,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate daily simple or compound interest between two dates using Actual/365, Actual/360, or Actual/Actual conventions, plus standard multi-year interest modes.",
     icon: Percent,
-    seoTitle: "",
+    seoTitle: "Daily Interest Calculator Between Two Dates: Actual/365 and Actual/360",
     keywords: ["interest", "simple", "earnings"],
     seo: {
       definition:
@@ -494,7 +494,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       resultGuide: [
         "Simple interest grows linearly: $10,000 at 6% for 5 years earns $3,000 in interest (10,000 × 0.06 × 5), giving $13,000 total. Compound interest grows exponentially: the same $10,000 at 6% compounded monthly for 5 years grows to $13,488.50 — $488.50 more, earned purely by the compounding frequency.",
         "Compounding frequency matters more than people expect. $10,000 at 5% for 20 years grows to $26,532.98 compounded annually, but $27,126.40 compounded monthly — a $593.42 difference from the same nominal rate. Daily compounding adds about another $55.",
-        "Time is the biggest lever. $10,000 at 7% compounded monthly with $250/month for 20 years grows to $150,425. The same setup for 30 years grows to $386,158 — you contributed $100,000 total but earned $286,158 in interest. Starting ten years earlier is usually worth more than contributing twice as much later.",
+        "Time is the biggest lever. $10,000 at 7% compounded monthly with $250/month (end-of-month) for 20 years grows to $170,619. The same setup for 30 years grows to $386,158 — you contributed $100,000 total but earned $286,158 in interest. Starting ten years earlier is usually worth more than contributing twice as much later.",
       ],
       method: {
         formula:
@@ -539,7 +539,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate loan payments with flexible compounding and compare grace-period options including interest-only, capitalized-interest, interest-free and term-extension scenarios.",
     icon: Wallet,
-    seoTitle: "Holidays Loan Payment Calculator with Grace Period: Compare Payment",
+    seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
     keywords: ["payment", "installment"],
     seo: {
       definition:
@@ -760,7 +760,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "How much will $10,000 be worth in 20 years at 7%?",
-          a: "$10,000 invested at 7% compounded monthly for 20 years grows to $40,389.40 — about a 4× return. Adding $300 per month over the same period brings the final balance to roughly $191,000.",
+          a: "$10,000 invested at 7% compounded monthly for 20 years grows to $40,387.39 — about a 4× return. Adding $300 per month (end-of-month) over the same period brings the final balance to $196,665.39.",
         },
         {
           q: "How do I calculate investment growth with monthly contributions?",
@@ -1033,8 +1033,8 @@ export const CALCULATORS: CalculatorMeta[] = [
       // ── AdSense Fix 1: real per-calculator content (verified numbers) ──
       resultGuide: [
         "Final balance is the principal plus all contributions plus every dollar of reinvested interest. $5,000 invested at 7% compounded monthly, with $250 added each month for 20 years, grows to about $150,425. That breaks down to $65,000 in contributions ($5,000 initial + $60,000 monthly) and $85,425 in compound interest — more than you contributed.",
-        "Compounding frequency matters more than people expect. $10,000 at 5% for 20 years grows to $27,126.40 compounded monthly, but only $26,532.98 compounded annually — a $593.42 difference from the same nominal rate. Daily compounding adds about another $13 on top of monthly.",
-        "Time is the biggest lever. The same $10,000 at 7% monthly with $250/month over 30 years (instead of 20) grows to $386,158, of which $286,158 is interest — you contributed $100,000 but earned nearly three times that in interest. Starting ten years earlier is usually worth more than contributing twice as much later.",
+        "Compounding frequency matters more than people expect. $10,000 at 5% for 20 years grows to $27,126.40 compounded monthly, but only $26,532.98 compounded annually — a $593.42 difference from the same nominal rate. Daily compounding adds about another $55 ($54.55) on top of monthly.",
+        "Time is the biggest lever. With $10,000 initially and $250/month (end-of-month) at 7% compounded monthly, 20 years grows to $170,619 and 30 years grows to $386,158, of which $286,158 is interest — you contributed $100,000 but earned nearly three times that in interest. Starting ten years earlier is usually worth more than contributing twice as much later.",
       ],
       method: {
         formula:
@@ -1079,7 +1079,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate UK side-hustle and sole-trader tax for 2026/27 and 2027/28. Compare the trading allowance with actual expenses and model incremental Income Tax and Class 4 NI.",
     icon: Landmark,
-    seoTitle: "",
+    seoTitle: "UK Trading Allowance Tax Calculator: 2026/27 and 2027/28",
     keywords: ["uk trading allowance", "side hustle tax", "sole trader tax", "uk tax"],
     seo: {
       definition:
@@ -1264,7 +1264,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate the balance-weighted average interest rate across multiple loans or solve for the implied nominal APR and APY of a single loan from payment and term.",
     icon: Percent,
-    seoTitle: "",
+    seoTitle: "Weighted Average Interest Rate Calculator for Multiple Loans",
     keywords: ["rate", "apr", "apy", "interest rate"],
     seo: {
       definition:
@@ -1316,7 +1316,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     short: "Sales Tax",
     description: "Calculate checkout totals with sequential percentage discounts, fixed-dollar coupons and sales tax, or reverse a tax-included receipt back to pre-tax price.",
     icon: Receipt,
-    seoTitle: "",
+    seoTitle: "Sales Tax and Discount Calculator: Final Price After Coupons",
     keywords: ["sales tax", "vat", "purchase"],
     seo: {
       definition:
@@ -1402,7 +1402,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "What BMI should a 5'9\" man aim for?",
-          a: "For an adult who is 5'9\" (175 cm), a weight between roughly 125–168 lb (56.7–76.2 kg) places BMI in the 18.5–24.9 normal range.",
+          a: "For an adult who is 5'9\" (175 cm), a weight between roughly 125–168 lb (56.7–76.3 kg) places BMI in the 18.5–24.9 normal range.",
         },
       ],
       relatedSearches: [
@@ -1416,7 +1416,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       // ── AdSense Fix 1: real per-calculator content (verified numbers) ──
       resultGuide: [
-        "Your BMI value is a single screening number, not a body-fat measurement. A 70 kg adult at 175 cm has BMI = 70 ÷ 1.75² = 22.9, which sits in the normal range. The healthy-weight band for 175 cm is roughly 56.6–76.2 kg; below 56.6 kg is underweight and above 76.2 kg is overweight on the standard adult scale.",
+        "Your BMI value is a single screening number, not a body-fat measurement. A 70 kg adult at 175 cm has BMI = 70 ÷ 1.75² = 22.9, which sits in the normal range. The healthy-weight band for 175 cm is roughly 56.7–76.3 kg (125–168 lb); below 56.7 kg is underweight and above 76.3 kg is overweight on the standard adult scale.",
         "The category is what you act on, not the decimal. A BMI of 22.9 and 23.4 mean essentially the same thing — both normal. A change of less than one full point is rarely meaningful, and day-to-day weight can move BMI by half a point from hydration alone.",
         "What moves BMI most is weight, not height — BMI squares height, so small height differences barely shift the score once you are an adult. Losing 5 kg from 80 kg to 75 kg at 175 cm moves BMI from 26.1 (overweight) to 24.5 (normal), the single biggest lever most people have.",
       ],
@@ -1466,7 +1466,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate maintenance calories (TDEE), build a cautious lean-bulk surplus and plan macronutrient targets adjusted from multi-week body-weight trends.",
     icon: Flame,
-    seoTitle: "",
+    seoTitle: "Lean Bulk Calorie Calculator: Maintenance, Surplus and Macros",
     keywords: ["calorie", "tdee", "diet", "energy"],
     seo: {
       definition:
@@ -1562,7 +1562,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate body fat percentage using the U.S. Navy circumference method (default) with height, waist, neck and hip measurements, plus an optional Covert Bailey tab.",
     icon: Activity,
-    seoTitle: "",
+    seoTitle: "Body Fat Calculator Using the U.S. Navy Circumference Method",
     keywords: ["body fat", "navy", "composition"],
     seo: {
       definition:
@@ -1616,7 +1616,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate basal metabolic rate and resting energy expenditure using the Cunningham 1980 BMR and 1991 REE lean-mass equations, plus other standard BMR models.",
     icon: HeartPulse,
-    seoTitle: "",
+    seoTitle: "Cunningham BMR Calculator: Estimate Resting Needs from Lean Mass",
     keywords: ["bmr", "metabolism", "resting"],
     seo: {
       definition:
@@ -1684,7 +1684,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Adjust expectations for muscle mass, bone structure, and age.",
       ],
       example:
-        "For a 5'9\" (69-inch) male using the Devine formula: ideal weight = 50 + 2.3 × (69 − 60) = 50 + 20.7 = 70.7 kg (about 156 lb). The Robinson formula gives 50 + 1.9×9 = 69.1 kg, and Hamwi gives 48 + 2.7×9 = 72.3 kg.",
+        "For a 5'9\" (69-inch) male using the Devine formula: ideal weight = 50 + 2.3 × (69 − 60) = 50 + 20.7 = 70.7 kg (about 156 lb). The Robinson formula gives 52 + 1.9×9 = 69.1 kg, and Hamwi gives 48 + 2.7×9 = 72.3 kg.",
       faqs: [
         {
           q: "How do I calculate my ideal body weight?",
@@ -1721,7 +1721,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     short: "Pace",
     description: "Plan a negative-split race schedule for 5K, 10K, half marathon or marathon, and compute running pace, finish time or distance in km and miles.",
     icon: Timer,
-    seoTitle: "Marathon Negative Split Pace Calculator for 5K, 10K, Half Marathon and",
+    seoTitle: "Negative Split Pace Calculator for 5K, 10K, Half Marathon and Marathon",
     keywords: ["pace", "running", "speed"],
     seo: {
       definition:
@@ -2129,7 +2129,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Convert decimal inches to tape-measure fractions, add or subtract mixed feet-and-inches measurements, and solve general fraction arithmetic step by step.",
     icon: Divide,
-    seoTitle: "More Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and",
+    seoTitle: "Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and More",
     keywords: ["fraction", "ratio"],
     seo: {
       definition:
@@ -2188,7 +2188,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate the combined effect of successive percentage increases and decreases, reverse multipliers to original values, and solve everyday percentage problems.",
     icon: Percent,
-    seoTitle: "Decreases Successive Percentage Change Calculator: Multiple Increases and",
+    seoTitle: "Successive Percentage Change Calculator: Multiple Increases and Decreases",
     keywords: ["percentage", "percent", "ratio"],
     seo: {
       definition:
@@ -2397,7 +2397,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Combine group sample sizes, means and standard deviations into overall combined mean and SD without raw data, or compute statistics for raw number sets.",
     icon: Sigma,
-    seoTitle: "Groups Combined Mean and Standard Deviation Calculator for Multiple",
+    seoTitle: "Combined Mean and Standard Deviation Calculator for Multiple Groups",
     keywords: ["standard deviation", "variance", "statistics"],
     seo: {
       definition:
@@ -2492,7 +2492,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate your target retirement date from date of birth with explicit leap-day handling, plus exact age in years, months, days and total days lived.",
     icon: Cake,
-    seoTitle: "",
+    seoTitle: "Retirement Age Calculator by Date of Birth: Find Your Target Date",
     keywords: ["age", "birthday", "years"],
     seo: {
       definition:
@@ -2736,7 +2736,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate overnight shift hours across midnight with unpaid break deductions, decimal payroll hours and multi-shift weekly totals.",
     icon: Hourglass,
-    seoTitle: "",
+    seoTitle: "Night Shift Hours Calculator for Overnight Shifts and Breaks",
     keywords: ["hours", "work", "timesheet"],
     seo: {
       definition:
@@ -2829,7 +2829,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate the future average GPA needed to raise your cumulative GPA across planned credits, or compute credit-weighted course GPA across your scale.",
     icon: GraduationCap,
-    seoTitle: "",
+    seoTitle: "Raise Cumulative GPA Calculator: Find the Average You Need Next",
     keywords: ["gpa", "grade", "school"],
     seo: {
       definition:
@@ -2981,7 +2981,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate concrete volume from square footage and slab thickness in cubic yards and bags, compare 4-inch vs 6-inch slabs and add a clearly labelled allowance.",
     icon: HardHat,
-    seoTitle: "",
+    seoTitle: "Concrete Calculator with Square Footage: Slabs, Yards and Waste",
     keywords: ["concrete", "construction", "volume"],
     seo: {
       definition:

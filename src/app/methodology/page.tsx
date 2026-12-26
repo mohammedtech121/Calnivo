@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Layout } from "@/components/layout/Layout";
 import { CALCULATORS, CALCULATOR_MAP } from "@/lib/calculators/registry";
 import { NOINDEX_CALCULATOR_IDS } from "@/lib/calculators/indexability";
+import { EDITORIAL_GUIDES } from "@/lib/calculators/editorial";
 import {
   ShieldCheck,
   ClipboardCheck,
@@ -46,6 +47,12 @@ interface Correction {
 }
 
 const CORRECTIONS_LOG: Correction[] = [
+  {
+    date: "2026-12-26",
+    calculator: "Site-wide Audit (V2 / V2.1 Reconciliation)",
+    change:
+      "Restored all 16 full seoTitle and metaDescription entries in EDITORIAL_GUIDES and synced registry.ts seoTitle values (clearing blank/truncated metadata). Fixed numerical prose discrepancies in loan ($456.87/mo, $7,894.44 interest, $1,391.65 difference), investment ($40,387.39 lump sum, $196,665.39 with $300/mo end-of-month), mortgage (5.5% interest ~$334,093), interest/compound-interest ($170,619 at 20y with $10,000 + $250/mo; daily vs monthly +$54.55), BMI (unified 56.7–76.3 kg), and ideal-weight (Robinson constant 52). Rebuilt methodology table to pull EDITORIAL_GUIDES sources/dates, unified sitemap generation from SEO config + registry + indexability policy, corrected IRS Rev. Proc. 2025-32 2026 federal tax brackets (MFJ 35% ceiling $768,700 vs $1,281,300; Head of Household 10%/24%/32% ceilings $17,700 / $201,750 / $256,200), added a 41-calculator numerical test suite, upgraded typed SEO checks, and added CI workflow enforcement.",
+  },
   {
     date: "2026-12-08",
     calculator: "UK Trading Allowance Tax",
@@ -104,6 +111,8 @@ function firstSentence(text: string): string {
 
 export default function MethodologyPage() {
   const indexed = CALCULATORS.filter((c) => !NOT_READY.has(c.id));
+  const noindexed = CALCULATORS.filter((c) => NOT_READY.has(c.id));
+  const editorialCount = Object.keys(EDITORIAL_GUIDES).length;
 
   return (
     <Layout>
@@ -146,10 +155,10 @@ export default function MethodologyPage() {
                 2. Implement and test
               </h3>
               <p className="mt-1 text-sm text-brand-muted">
-                The formula is implemented in TypeScript and checked against an
-                independent reference (a spreadsheet function such as PMT, or
-                an official worked example). Worked reference cases are checked against independent calculations
-                before each update is published.
+                Each formula is implemented in TypeScript and covered by an
+                automated regression test suite (bun test) spanning all{" "}
+                {CALCULATORS.length} calculator IDs against independent closed-form
+                or published reference values.
               </p>
             </div>
             <div className="rounded-2xl border border-brand bg-white p-5 shadow-brand">
@@ -157,10 +166,9 @@ export default function MethodologyPage() {
                 3. Verify examples against the code
               </h3>
               <p className="mt-1 text-sm text-brand-muted">
-                Every worked example on a calculator page is computed
-                independently (in Python or a spreadsheet) and checked against
-                the live calculator output before publishing. Examples are stored alongside each calculator in the registry and
-                re-verified whenever a formula or assumption changes.
+                Worked examples and answer-first explanations are stored in the
+                registry and editorial modules, checked by automated editorial
+                parity and typed SEO validators, and enforced in CI before merge.
               </p>
             </div>
             <div className="rounded-2xl border border-brand bg-white p-5 shadow-brand">
@@ -184,11 +192,30 @@ export default function MethodologyPage() {
             Calculator index
           </h2>
           <p className="mt-2 text-sm text-brand-muted">
-            Only calculators that have been rewritten with the full content
-            structure (formula, method, limits, sources, last-reviewed date)
-            are listed here and indexed by search engines. The rest are
-            noindexed until they are rewritten.
+            The table below lists calculators that are indexable by Calnivo
+            site policy (formula, primary source, and last-reviewed date in
+            source control). Site policy governs the robots meta tag and sitemap;
+            actual Google-indexed counts are tracked separately in Search
+            Console and are not inferred from code alone.
           </p>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-xl border border-brand bg-white px-4 py-3 text-center shadow-brand">
+              <div className="text-xl font-bold text-brand-ink">{CALCULATORS.length}</div>
+              <div className="text-xs text-brand-muted">Total calculators</div>
+            </div>
+            <div className="rounded-xl border border-brand bg-white px-4 py-3 text-center shadow-brand">
+              <div className="text-xl font-bold text-brand-ink">{indexed.length}</div>
+              <div className="text-xs text-brand-muted">Indexable by policy</div>
+            </div>
+            <div className="rounded-xl border border-brand bg-white px-4 py-3 text-center shadow-brand">
+              <div className="text-xl font-bold text-brand-ink">{noindexed.length}</div>
+              <div className="text-xs text-brand-muted">Noindexed by policy</div>
+            </div>
+            <div className="rounded-xl border border-brand bg-white px-4 py-3 text-center shadow-brand">
+              <div className="text-xl font-bold text-brand-ink">{editorialCount}</div>
+              <div className="text-xs text-brand-muted">Long-form guides</div>
+            </div>
+          </div>
           <div className="mt-4 overflow-hidden rounded-xl border border-brand">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
@@ -203,8 +230,15 @@ export default function MethodologyPage() {
                 <tbody className="divide-y divide-border text-brand-ink">
                   {indexed.map((c) => {
                     const meta = CALCULATOR_MAP[c.id];
-                    const src = meta.seo?.sources?.[0];
-                    const formulaText = meta.seo?.method?.formula ?? meta.seo?.formula ?? "";
+                    const editorial = EDITORIAL_GUIDES[c.id];
+                    const src = editorial?.sources?.[0] ?? meta.seo?.sources?.[0];
+                    const formulaText =
+                      editorial?.answerFirstFormula ??
+                      meta.seo?.method?.formula ??
+                      meta.seo?.formula ??
+                      "";
+                    const lastReviewed =
+                      editorial?.lastReviewed ?? meta.seo?.lastReviewed;
                     return (
                       <tr key={c.id} className="bg-white">
                         <td className="px-4 py-3 font-medium">
@@ -233,7 +267,7 @@ export default function MethodologyPage() {
                           )}
                         </td>
                         <td className="px-4 py-3 text-right tabular-nums text-brand-muted">
-                          {meta.seo?.lastReviewed ?? "—"}
+                          {lastReviewed ?? "—"}
                         </td>
                       </tr>
                     );
@@ -243,9 +277,11 @@ export default function MethodologyPage() {
             </div>
           </div>
           <p className="mt-3 text-xs text-brand-muted">
-            {indexed.length} calculators indexed ·{" "}
-            {CALCULATORS.length - indexed.length} calculators pending rewrite
-            (noindexed in the meantime).
+            {indexed.length} indexable by Calnivo site policy ·{" "}
+            {noindexed.length} intentionally noindexed pending review (out of{" "}
+            {CALCULATORS.length} total calculators). Policy status controls
+            rendered robots tags and sitemap inclusion; verify live Google
+            indexation separately in Search Console.
           </p>
         </section>
 

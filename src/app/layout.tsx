@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ConsentBanner } from "@/components/layout/ConsentBanner";
 import { AnalyticsLoader } from "@/components/layout/AnalyticsLoader";
+import { CALCULATORS } from "@/lib/calculators/registry";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Calnivo",
   },
   description:
-    "Free online calculators for mortgage, BMI, loan, compound interest, retirement and more. 41 tools with formulas, examples, and step-by-step guides. No sign-up required.",
+    `Free online calculators for mortgage, BMI, loan, compound interest, retirement and more. ${CALCULATORS.length} tools with formulas, examples, and step-by-step guides. No sign-up required.`,
   applicationName: "Calnivo",
   authors: [{ name: "Mohammed Khan" }, { name: "Hammad Khan" }],
   creator: "Calnivo",
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Calnivo — Free Online Calculators",
     description:
-      "Fast, comprehensive, free online calculators across finance, fitness, health, math and everyday utilities. 41 tools, all client-side, no sign-up required.",
+      `Fast, comprehensive, free online calculators across finance, fitness, health, math and everyday utilities. ${CALCULATORS.length} tools, all client-side, no sign-up required.`,
     url: SITE_URL,
     siteName: "Calnivo",
     type: "website",
@@ -79,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Calnivo — Free Online Calculators",
     description:
-      "41 free online calculators for finance, fitness, health, math and everyday utilities.",
+      `${CALCULATORS.length} free online calculators for finance, fitness, health, math and everyday utilities.`,
     images: ["/og-image.png"],
   },
   other: {
@@ -105,7 +106,7 @@ const jsonLd = {
   name: "Calnivo",
   url: SITE_URL,
   description:
-    "Free online calculators for finance, fitness, health, math and everyday utilities. 41 tools, all client-side, no sign-up required.",
+    `Free online calculators for finance, fitness, health, math and everyday utilities. ${CALCULATORS.length} tools, all client-side, no sign-up required.`,
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any",
   browserRequirements: "Requires a modern web browser with JavaScript enabled.",
@@ -175,7 +176,7 @@ const organizationLd = {
     height: 512,
   },
   description:
-    "Free online calculators for finance, fitness, health, math and everyday utilities. 41 tools, all client-side, no sign-up required.",
+    `Free online calculators for finance, fitness, health, math and everyday utilities. ${CALCULATORS.length} tools, all client-side, no sign-up required.`,
   sameAs: [INSTAGRAM_URL],
   founder: [
     {

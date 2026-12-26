@@ -31,6 +31,12 @@ export interface SeoPageConfig {
   inNavigation: boolean;
   /** OG type for the page */
   ogType: "website" | "article";
+  /** Meaningful last-modified date (ISO YYYY-MM-DD) for sitemap generation */
+  lastModified?: string;
+  /** Sitemap changeFrequency hint */
+  changeFrequency?: "weekly" | "monthly" | "yearly";
+  /** Sitemap priority hint (0.0 to 1.0) */
+  priority?: number;
 }
 
 export const SEO_CONFIG = {
@@ -51,21 +57,27 @@ export const STATIC_PAGES: SeoPageConfig[] = [
     path: "/",
     title: "Free Online Calculators: Mortgage, BMI, Loan & More",
     description:
-      "Free online calculators for mortgage, BMI, loan, compound interest, retirement and more. 41 tools with formulas, examples, and step-by-step guides. No sign-up required.",
+      "Free online calculators for mortgage, BMI, loan, compound interest, retirement and more. Browse free tools with formulas, examples, and step-by-step guides. No sign-up required.",
     indexable: true,
     inSitemap: true,
     inNavigation: true,
     ogType: "website",
+    lastModified: "2026-12-26",
+    changeFrequency: "weekly",
+    priority: 1,
   },
   {
     path: "/calculators",
-    title: "All Calculators — Browse 41 Free Online Tools",
+    title: "All Calculators — Free Online Tools by Category",
     description:
-      "Browse all 41 free online calculators on Calnivo. Finance, fitness, health, math, and everyday utilities — all 100% client-side, no sign-up required.",
+      "Browse all free online calculators on Calnivo. Finance, fitness, health, math, and everyday utilities — all 100% client-side, no sign-up required.",
     indexable: true,
     inSitemap: true,
     inNavigation: true,
     ogType: "website",
+    lastModified: "2026-12-26",
+    changeFrequency: "weekly",
+    priority: 0.9,
   },
   {
     path: "/blog",
@@ -76,6 +88,9 @@ export const STATIC_PAGES: SeoPageConfig[] = [
     inSitemap: true,
     inNavigation: true,
     ogType: "website",
+    lastModified: "2026-11-17",
+    changeFrequency: "weekly",
+    priority: 0.7,
   },
   {
     path: "/about",
@@ -86,6 +101,9 @@ export const STATIC_PAGES: SeoPageConfig[] = [
     inSitemap: true,
     inNavigation: true,
     ogType: "article",
+    lastModified: "2026-11-17",
+    changeFrequency: "yearly",
+    priority: 0.4,
   },
   {
     path: "/methodology",
@@ -96,6 +114,9 @@ export const STATIC_PAGES: SeoPageConfig[] = [
     inSitemap: true,
     inNavigation: true,
     ogType: "article",
+    lastModified: "2026-12-26",
+    changeFrequency: "monthly",
+    priority: 0.5,
   },
   {
     path: "/disclaimer",
@@ -106,36 +127,48 @@ export const STATIC_PAGES: SeoPageConfig[] = [
     inSitemap: true,
     inNavigation: true,
     ogType: "article",
+    lastModified: "2026-12-26",
+    changeFrequency: "yearly",
+    priority: 0.4,
   },
   {
     path: "/privacy",
-    title: "Privacy Policy | Calnivo",
+    title: "Privacy Policy",
     description:
       "Calnivo's privacy policy. Calculator inputs run in your browser. We use Google Analytics 4 with consent. Read the full details here.",
     indexable: true,
     inSitemap: true,
     inNavigation: true,
     ogType: "article",
+    lastModified: "2026-11-17",
+    changeFrequency: "yearly",
+    priority: 0.3,
   },
   {
     path: "/terms",
-    title: "Terms of Use | Calnivo",
+    title: "Terms of Use",
     description:
       "Calnivo's terms of use. Calculators are provided for informational purposes only and are not financial, medical, or legal advice.",
     indexable: true,
     inSitemap: true,
     inNavigation: true,
     ogType: "article",
+    lastModified: "2026-11-17",
+    changeFrequency: "yearly",
+    priority: 0.3,
   },
   {
     path: "/contact",
-    title: "Contact | Calnivo",
+    title: "Contact",
     description:
       "Get in touch with the Calnivo team. Report a bug, request a calculator, or send feedback.",
     indexable: true,
     inSitemap: true,
     inNavigation: true,
     ogType: "article",
+    lastModified: "2026-11-17",
+    changeFrequency: "yearly",
+    priority: 0.3,
   },
 ];
 
@@ -144,6 +177,10 @@ export const STATIC_PAGES: SeoPageConfig[] = [
  * This list is used by the SEO checker to verify they exist and have
  * unique titles. Update this list when adding a new blog article.
  */
+export const DEFAULT_BLOG_LASTMOD = "2026-11-17";
+
+export const BLOG_LASTMOD: Record<string, string> = {};
+
 export const BLOG_SLUGS: string[] = [
   "how-to-calculate-mortgage-payment",
   "understanding-bmi",

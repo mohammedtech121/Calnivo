@@ -1,253 +1,246 @@
 #!/usr/bin/env bun
 /**
- * Calnivo SEO Quality Gate
+ * Calnivo Typed SEO Quality Gate (V2 CI-02)
  *
- * Runs as part of the CI/CD pipeline (GitHub Actions) and can be run
- * locally with: bun run scripts/seo-check.ts
+ * Imports actual runtime modules instead of parsing TypeScript source with regex.
+ * Run via: bun run check:seo
  *
  * Checks:
- * 1. All static pages have unique titles and descriptions
- * 2. All static pages have canonical URLs
- * 3. No accidental noindex on important pages
- * 4. Sitemap includes all indexable pages
- * 5. Noindex calculators are excluded from sitemap
- * 6. All blog articles are registered in seo-config.ts
- * 7. No duplicate calculator seoTitles
- * 8. All indexable calculators have at least definition + formula
- * 9. robots.txt exists and references the sitemap
- * 10. ads.txt exists with the correct publisher ID
- *
- * Exit code 0 = all critical checks pass
- * Exit code 1 = critical SEO issues found (blocks deployment)
+ * 1. All calculator IDs are unique; category counts sum to CALCULATORS.length
+ * 2. Every ID in NOINDEX_CALCULATOR_IDS exists in CALCULATORS (zero orphan IDs)
+ * 3. Every indexable calculator has formula, primary source URL (https://), and lastReviewed
+ * 4. All effective calculator titles/descriptions are non-empty, unique, brand-suffix-free, and non-fragmentary
+ * 5. All static pages have unique, non-empty, brand-suffix-free raw titles and descriptions
+ * 6. Bidirectional parity between src/app/blog/* directories and BLOG_SLUGS
+ * 7. Generated sitemap() has exact set equality with intended indexable canonical URLs (zero noindex, zero duplicates)
+ * 8. Single robots source: public/robots.txt exists with Sitemap directive, and src/app/robots.ts does not exist
+ * 9. public/ads.txt exists and contains valid publisher line
  */
-
-import { readFileSync, existsSync, readdirSync, statSync } from "fs";
-import { join } from "path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { CALCULATORS } from "../src/lib/calculators/registry";
+import { EDITORIAL_GUIDES } from "../src/lib/calculators/editorial";
+import { NOINDEX_CALCULATOR_IDS } from "../src/lib/calculators/indexability";
+import {
+  SEO_CONFIG,
+  STATIC_PAGES,
+  BLOG_SLUGS,
+} from "../src/lib/seo-config";
+import sitemap from "../src/app/sitemap";
 
 const ROOT = process.cwd();
 const SRC = join(ROOT, "src");
 const PUBLIC = join(ROOT, "public");
+const SITE_URL = SEO_CONFIG.siteUrl;
 
-interface Issue {
-  severity: "critical" | "warning";
-  page: string;
-  message: string;
-  fix?: string;
-}
+const errors: string[] = [];
+const warnings: string[] = [];
 
-const issues: Issue[] = [];
+function checkRegistryAndIndexability() {
+  const seenIds = new Set<string>();
+  const categoryCounts: Record<string, number> = {};
 
-function addIssue(severity: "critical" | "warning", page: string, message: string, fix?: string) {
-  issues.push({ severity, page, message, fix });
-}
-
-// ── Check 1: Static page metadata uniqueness ──
-function checkStaticPageMetadata() {
-  const seoConfig = readFileSync(join(SRC, "lib", "seo-config.ts"), "utf-8");
-  const titles = seoConfig.match(/title:\s*"([^"]+)"/g) || [];
-  const descriptions = seoConfig.match(/description:\s*\n?\s*"([^"]+)"/g) || [];
-
-  const titleSet = new Map<string, number>();
-  for (const t of titles) {
-    const clean = t.replace(/title:\s*"|"$/g, "");
-    titleSet.set(clean, (titleSet.get(clean) || 0) + 1);
+  for (const calc of CALCULATORS) {
+    if (seenIds.has(calc.id)) {
+      errors.push(`Duplicate calculator ID in registry: ${calc.id}`);
+    }
+    seenIds.add(calc.id);
+    categoryCounts[calc.category] = (categoryCounts[calc.category] ?? 0) + 1;
   }
-  for (const [title, count] of titleSet) {
-    if (count > 1 && title !== "Calnivo") {
-      addIssue("critical", "seo-config.ts", `Duplicate title: "${title}" appears ${count} times`, "Make each title unique");
+
+  const catSum = Object.values(categoryCounts).reduce((a, b) => a + b, 0);
+  if (catSum !== CALCULATORS.length) {
+    errors.push(`Category count sum (${catSum}) !== CALCULATORS.length (${CALCULATORS.length})`);
+  }
+
+  for (const id of NOINDEX_CALCULATOR_IDS) {
+    if (!seenIds.has(id)) {
+      errors.push(`Unknown ID in NOINDEX_CALCULATOR_IDS: ${id}`);
+    }
+  }
+
+  const titles = new Map<string, string>();
+  const descs = new Map<string, string>();
+
+  for (const calc of CALCULATORS) {
+    const ed = EDITORIAL_GUIDES[calc.id];
+    const effectiveTitle = (ed?.seoTitle || calc.seoTitle || `${calc.short} Calculator`).trim();
+    const effectiveDesc = (ed?.metaDescription || calc.description || "").trim();
+    const isIndexed = !NOINDEX_CALCULATOR_IDS.has(calc.id);
+
+    if (!effectiveTitle) {
+      errors.push(`/calculators/${calc.id}: empty effective title`);
+    }
+    if (/\|\s*Calnivo|[-—]\s*Calnivo$/i.test(effectiveTitle)) {
+      errors.push(`/calculators/${calc.id}: raw title contains brand suffix: "${effectiveTitle}"`);
+    }
+    if (!effectiveDesc) {
+      errors.push(`/calculators/${calc.id}: empty effective description`);
+    }
+    if (/^[a-z]/.test(effectiveDesc)) {
+      errors.push(`/calculators/${calc.id}: description starts lowercase (fragment): "${effectiveDesc}"`);
+    }
+
+    const titleKey = effectiveTitle.toLowerCase();
+    if (titles.has(titleKey)) {
+      errors.push(`Duplicate calculator title: "${effectiveTitle}" (${titles.get(titleKey)} & ${calc.id})`);
+    } else {
+      titles.set(titleKey, calc.id);
+    }
+
+    const descKey = effectiveDesc.toLowerCase();
+    if (descs.has(descKey)) {
+      errors.push(`Duplicate calculator description (${descs.get(descKey)} & ${calc.id})`);
+    } else {
+      descs.set(descKey, calc.id);
+    }
+
+    if (isIndexed) {
+      const formula = ed?.answerFirstFormula ?? calc.seo?.method?.formula ?? calc.seo?.formula;
+      const src = ed?.sources?.[0] ?? calc.seo?.sources?.[0];
+      const lastReviewed = ed?.lastReviewed ?? calc.seo?.lastReviewed;
+      if (!formula?.trim()) {
+        errors.push(`/calculators/${calc.id} (INDEXED): missing formula`);
+      }
+      if (!src?.url?.startsWith("https://")) {
+        errors.push(`/calculators/${calc.id} (INDEXED): missing valid https:// primary source`);
+      }
+      if (!lastReviewed || !/^\d{4}-\d{2}-\d{2}$/.test(lastReviewed)) {
+        errors.push(`/calculators/${calc.id} (INDEXED): missing/invalid lastReviewed date (${lastReviewed})`);
+      }
     }
   }
 }
 
-// ── Check 2: All indexable calculators have basic SEO content ──
-function checkCalculatorSeo() {
-  const registry = readFileSync(join(SRC, "lib", "calculators", "registry.ts"), "utf-8");
-  const indexability = readFileSync(join(SRC, "lib", "calculators", "indexability.ts"), "utf-8");
+function checkStaticPagesAndBlogs() {
+  const seenPaths = new Set<string>();
+  const seenTitles = new Map<string, string>();
+  const seenDescs = new Map<string, string>();
 
-  // Extract noindex IDs
-  const noindexMatch = indexability.match(/new Set\(\[([\s\S]*?)\]\)/);
-  const noindexIds = new Set<string>();
-  if (noindexMatch) {
-    const ids = noindexMatch[1].match(/"([^"]+)"/g) || [];
-    for (const id of ids) {
-      noindexIds.add(id.replace(/"/g, ""));
+  for (const page of STATIC_PAGES) {
+    if (seenPaths.has(page.path)) {
+      errors.push(`Duplicate path in STATIC_PAGES: ${page.path}`);
+    }
+    seenPaths.add(page.path);
+
+    if (/\|\s*Calnivo/i.test(page.title)) {
+      errors.push(`STATIC_PAGES ${page.path}: raw title must omit "| Calnivo": "${page.title}"`);
+    }
+    const tk = page.title.trim().toLowerCase();
+    if (seenTitles.has(tk)) {
+      errors.push(`Duplicate STATIC_PAGES title: "${page.title}" (${seenTitles.get(tk)} & ${page.path})`);
+    } else {
+      seenTitles.set(tk, page.path);
+    }
+    const dk = page.description.trim().toLowerCase();
+    if (seenDescs.has(dk)) {
+      errors.push(`Duplicate STATIC_PAGES description (${seenDescs.get(dk)} & ${page.path})`);
+    } else {
+      seenDescs.set(dk, page.path);
     }
   }
 
-  // Extract all calculator IDs
-  const calcIds = registry.match(/id:\s*"([^"]+)"/g) || [];
-  const allIds = calcIds.map((m) => m.replace(/id:\s*"|"$/g, ""));
-
-  for (const id of allIds) {
-    if (noindexIds.has(id)) continue; // Skip noindexed calculators
-
-    // Check the calculator entry has definition and formula
-    const entryPattern = new RegExp(`id: "${id}".*?(?=\\n  \\{|$)`, "s");
-    const match = registry.match(entryPattern);
-    if (!match) continue;
-
-    const entry = match[0];
-
-    if (!entry.includes("definition:")) {
-      addIssue("critical", `/calculators/${id}`, "Missing SEO definition", "Add a definition to the calculator's seo block");
-    }
-    if (!entry.includes("formula:")) {
-      addIssue("critical", `/calculators/${id}`, "Missing SEO formula", "Add a formula explanation to the calculator's seo block");
-    }
-    if (!entry.includes("example:")) {
-      addIssue("warning", `/calculators/${id}`, "Missing worked example", "Add a worked example with real numbers");
-    }
-    // Check for rich content (resultGuide, method, limits, sources, lastReviewed)
-    // These are required for indexable calculators to avoid thin content
-    if (!entry.includes("resultGuide:")) {
-      addIssue("warning", `/calculators/${id}`, "Missing resultGuide — thin content risk for indexing", "Add resultGuide paragraphs explaining what the result means");
-    }
-    if (!entry.includes("lastReviewed:")) {
-      addIssue("warning", `/calculators/${id}`, "Missing lastReviewed date", "Add lastReviewed: 'YYYY-MM-DD' to the calculator's seo block");
-    }
-  }
-
-  // Check for duplicate seoTitles
-  const seoTitles = registry.match(/seoTitle:\s*"([^"]+)"/g) || [];
-  const titleSet = new Map<string, number>();
-  for (const t of seoTitles) {
-    const clean = t.replace(/seoTitle:\s*"|"$/g, "");
-    titleSet.set(clean, (titleSet.get(clean) || 0) + 1);
-  }
-  for (const [title, count] of titleSet) {
-    if (count > 1) {
-      addIssue("critical", "registry.ts", `Duplicate seoTitle: "${title}" appears ${count} times`, "Make each calculator seoTitle unique");
-    }
-  }
-}
-
-// ── Check 3: Sitemap excludes noindexed calculators ──
-function checkSitemap() {
-  const sitemap = readFileSync(join(SRC, "app", "sitemap.ts"), "utf-8");
-  const indexability = readFileSync(join(SRC, "lib", "calculators", "indexability.ts"), "utf-8");
-
-  if (!sitemap.includes("NOINDEX_CALCULATOR_IDS")) {
-    addIssue("critical", "sitemap.ts", "Sitemap does not import NOINDEX_CALCULATOR_IDS", "Import the shared noindex set");
-  }
-  if (!sitemap.includes(".filter((calc) => !NOT_READY.has(calc.id))")) {
-    addIssue("critical", "sitemap.ts", "Sitemap does not filter out noindexed calculators", "Add the filter");
-  }
-  if (!sitemap.includes("lastModified")) {
-    addIssue("warning", "sitemap.ts", "Sitemap entries missing lastModified dates", "Add lastModified to all entries");
-  }
-}
-
-// ── Check 4: robots.txt exists and has sitemap reference ──
-function checkRobotsTxt() {
-  const robotsPath = join(PUBLIC, "robots.txt");
-  if (!existsSync(robotsPath)) {
-    addIssue("critical", "robots.txt", "robots.txt not found in public/", "Create public/robots.txt");
-    return;
-  }
-  const robots = readFileSync(robotsPath, "utf-8");
-  if (!robots.includes("Sitemap:")) {
-    addIssue("critical", "robots.txt", "robots.txt missing Sitemap directive", "Add: Sitemap: https://calnivocalc.com/sitemap.xml");
-  }
-  if (!robots.includes("User-agent: *")) {
-    addIssue("critical", "robots.txt", "robots.txt missing User-agent: * rule", "Add a default allow rule");
-  }
-}
-
-// ── Check 5: ads.txt exists ──
-function checkAdsTxt() {
-  const adsPath = join(PUBLIC, "ads.txt");
-  if (!existsSync(adsPath)) {
-    addIssue("warning", "ads.txt", "ads.txt not found in public/", "Create public/ads.txt with your AdSense publisher ID");
-    return;
-  }
-  const ads = readFileSync(adsPath, "utf-8");
-  if (!ads.includes("pub-4136175675290701")) {
-    addIssue("warning", "ads.txt", "ads.txt does not contain the expected publisher ID", "Verify the publisher ID matches your AdSense account");
-  }
-}
-
-// ── Check 6: All blog articles are registered ──
-function checkBlogArticles() {
-  const seoConfig = readFileSync(join(SRC, "lib", "seo-config.ts"), "utf-8");
   const blogDir = join(SRC, "app", "blog");
-
-  if (!existsSync(blogDir)) return;
-
-  const actualSlugs = readdirSync(blogDir).filter((f) => {
-    const stat = statSync(join(blogDir, f));
-    return stat.isDirectory() && f !== "page.tsx";
+  const diskSlugs = readdirSync(blogDir).filter((name) => {
+    const full = join(blogDir, name);
+    return statSync(full).isDirectory() && existsSync(join(full, "page.tsx"));
   });
+  const slugSet = new Set(BLOG_SLUGS);
+  const diskSet = new Set(diskSlugs);
 
-  for (const slug of actualSlugs) {
-    if (!seoConfig.includes(slug)) {
-      addIssue("warning", `/blog/${slug}`, "Blog article not registered in seo-config.ts BLOG_SLUGS", `Add "${slug}" to the BLOG_SLUGS array`);
+  for (const s of diskSlugs) {
+    if (!slugSet.has(s)) {
+      errors.push(`Blog directory missing from BLOG_SLUGS: ${s}`);
+    }
+  }
+  for (const s of BLOG_SLUGS) {
+    if (!diskSet.has(s)) {
+      errors.push(`BLOG_SLUGS entry missing page directory: ${s}`);
     }
   }
 }
 
-// ── Check 7: No duplicate robots files ──
-function checkDuplicateRobots() {
-  const staticRobots = join(PUBLIC, "robots.txt");
-  const dynamicRobots = join(SRC, "app", "robots.ts");
+function checkSitemap() {
+  const entries = sitemap();
+  const actualUrls = entries.map((e) => e.url);
+  const actualSet = new Set(actualUrls);
 
-  if (existsSync(staticRobots) && existsSync(dynamicRobots)) {
-    addIssue("critical", "robots.txt", "Both public/robots.txt and src/app/robots.ts exist — this creates a conflict", "Delete one (keep the static public/robots.txt)");
+  if (actualUrls.length !== actualSet.size) {
+    errors.push(`Sitemap contains duplicate URLs (${actualUrls.length} entries vs ${actualSet.size} unique)`);
+  }
+
+  const expectedUrls = [
+    ...STATIC_PAGES.filter((p) => p.indexable && p.inSitemap).map((p) =>
+      p.path === "/" ? SITE_URL : `${SITE_URL}${p.path}`,
+    ),
+    ...BLOG_SLUGS.map((s) => `${SITE_URL}/blog/${s}`),
+    ...CALCULATORS.filter((c) => !NOINDEX_CALCULATOR_IDS.has(c.id)).map(
+      (c) => `${SITE_URL}/calculators/${c.id}`,
+    ),
+  ];
+  const expectedSet = new Set(expectedUrls);
+
+  for (const url of expectedSet) {
+    if (!actualSet.has(url)) {
+      errors.push(`Sitemap missing expected indexable URL: ${url}`);
+    }
+  }
+  for (const url of actualSet) {
+    if (!expectedSet.has(url)) {
+      errors.push(`Sitemap includes unexpected/noindex URL: ${url}`);
+    }
+  }
+  for (const entry of entries) {
+    if (!entry.lastModified || Number.isNaN(new Date(entry.lastModified).getTime())) {
+      errors.push(`Sitemap entry has invalid lastModified: ${entry.url}`);
+    }
   }
 }
 
-// ── Check 8: Calculator page template has canonical + robots ──
-function checkCalculatorTemplate() {
-  const pageTemplate = readFileSync(join(SRC, "app", "calculators", "[id]", "page.tsx"), "utf-8");
+function checkRobotsAndAds() {
+  const robotsTxt = join(PUBLIC, "robots.txt");
+  const robotsTs = join(SRC, "app", "robots.ts");
 
-  if (!pageTemplate.includes("alternates: { canonical:")) {
-    addIssue("critical", "calculators/[id]/page.tsx", "Calculator template missing canonical URLs", "Add alternates: { canonical: `/calculators/${meta.id}` }");
+  if (!existsSync(robotsTxt)) {
+    errors.push("Missing public/robots.txt");
+  } else {
+    const content = readFileSync(robotsTxt, "utf-8");
+    if (!content.includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) {
+      errors.push(`public/robots.txt missing Sitemap: ${SITE_URL}/sitemap.xml`);
+    }
   }
-  if (!pageTemplate.includes("robots:")) {
-    addIssue("critical", "calculators/[id]/page.tsx", "Calculator template missing robots directives", "Add robots: isNotReady ? { index: false } : { index: true }");
+
+  if (existsSync(robotsTs)) {
+    errors.push("Duplicate robots source detected: remove src/app/robots.ts (keep public/robots.txt)");
   }
-  if (!pageTemplate.includes("NOINDEX_CALCULATOR_IDS")) {
-    addIssue("critical", "calculators/[id]/page.tsx", "Calculator template not using centralized noindex set", "Import NOINDEX_CALCULATOR_IDS from indexability.ts");
+
+  const adsTxt = join(PUBLIC, "ads.txt");
+  if (!existsSync(adsTxt)) {
+    warnings.push("public/ads.txt not found");
+  } else if (!readFileSync(adsTxt, "utf-8").includes("pub-4136175675290701")) {
+    errors.push("public/ads.txt missing expected publisher ID ca-pub-4136175675290701");
   }
 }
 
-// ── Run all checks ──
-console.log("🔍 Calnivo SEO Quality Gate\n");
-console.log("Running checks...\n");
-
-checkStaticPageMetadata();
-checkCalculatorSeo();
+checkRegistryAndIndexability();
+checkStaticPagesAndBlogs();
 checkSitemap();
-checkRobotsTxt();
-checkAdsTxt();
-checkBlogArticles();
-checkDuplicateRobots();
-checkCalculatorTemplate();
+checkRobotsAndAds();
 
-// ── Report ──
-const critical = issues.filter((i) => i.severity === "critical");
-const warnings = issues.filter((i) => i.severity === "warning");
+const indexableCalcs = CALCULATORS.filter((c) => !NOINDEX_CALCULATOR_IDS.has(c.id)).length;
+console.log(
+  `SEO Gate Summary: ${CALCULATORS.length} calculators (${indexableCalcs} indexable / ${NOINDEX_CALCULATOR_IDS.size} noindex), ${STATIC_PAGES.length} static pages, ${BLOG_SLUGS.length} blog posts, ${sitemap().length} sitemap URLs`,
+);
 
-if (issues.length === 0) {
-  console.log("✅ All SEO checks passed. No issues found.\n");
-  process.exit(0);
+if (warnings.length > 0) {
+  console.log("Warnings:");
+  for (const w of warnings) console.log("  - " + w);
 }
 
-console.log(`\n${critical.length} critical issue(s), ${warnings.length} warning(s)\n`);
-
-for (const issue of issues) {
-  const icon = issue.severity === "critical" ? "❌" : "⚠️";
-  console.log(`${icon} [${issue.severity.toUpperCase()}] ${issue.page}`);
-  console.log(`   ${issue.message}`);
-  if (issue.fix) {
-    console.log(`   Fix: ${issue.fix}`);
-  }
-  console.log();
-}
-
-if (critical.length > 0) {
-  console.log(`❌ ${critical.length} critical SEO issue(s) found. Deployment should be blocked.\n`);
+if (errors.length > 0) {
+  console.error("SEO Gate FAILED:");
+  for (const e of errors) console.error("  - " + e);
   process.exit(1);
-} else {
-  console.log(`⚠️  ${warnings.length} warning(s) found. Review recommended but deployment can proceed.\n`);
-  process.exit(0);
 }
+
+console.log("✅ All typed SEO, indexability, metadata, sitemap, and robots checks passed.");

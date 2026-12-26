@@ -2,8 +2,8 @@ import type { EditorialGuide } from "../editorial-types";
 
 export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
   "uk-trading-allowance-tax": {
-    seoTitle: "",
-    metaDescription: "allowance with allowable expenses and understand the tax-year, region and reporting rules that affect the result.",
+    seoTitle: "UK Trading Allowance Tax Calculator: 2026/27 and 2027/28",
+    metaDescription: "Estimate taxable side-income profit for the UK. Compare the trading allowance with allowable expenses and understand the tax-year, region and reporting rules that affect the result.",
     answerFirstFormula: "Trading profit (allowance route) = max(0, gross receipts − trading allowance). Trading profit (expense route) = max(0, gross receipts − allowable expenses). Incremental Income Tax = incomeTax(employment + tradingProfit) − incomeTax(employment). Class 4 NI (2026/27) = 6% on profits £12,570–£50,270 + 2% above. Personal Allowance (£12,570) tapers by £1 per £2 above £100,000.",
     answerFirstExample: "England, 2026/27: £30,000 PAYE salary plus £5,000 qualifying trading receipts using the £1,000 trading allowance gives £4,000 taxable trading profit. Incremental Income Tax is £800 (20% basic rate) and Class 4 NI is £0 (profit below £12,570), leaving £4,200 cash remaining before actual operating costs (£3,200 taxable profit less tax and NI).",
     lastReviewed: "2026-12-26",
@@ -130,8 +130,8 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
     ],
   },
   payment: {
-    seoTitle: "Holidays Loan Payment Calculator with Grace Period: Compare Payment",
-    metaDescription: "payments. Compare interest-only, capitalized-interest, interest-free and term-extension scenarios with clear assumptions.",
+    seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
+    metaDescription: "Estimate how a loan grace period changes the balance and later payments. Compare interest-only, capitalized-interest, interest-free and term-extension scenarios with clear assumptions.",
     answerFirstFormula: "Standard amortizing payment: M = B × i ÷ [1 − (1 + i)^(−n)], where B is the balance when regular repayment starts, i is the periodic interest rate (annual nominal rate ÷ payments per year), and n is the remaining number of payments. During a capitalized-interest grace period of g months with no payments, B = P × (1 + i)^g. During an interest-only grace period, monthly interest is P × i and principal remains P.",
     answerFirstExample: "An $18,000 loan at 7.2% nominal annual rate (i = 0.006/month) with a 6-month capitalized no-payment grace period grows to B = $18,657.80. Repaying over the remaining 54 months gives $405.53/mo; extending maturity so 60 full payments remain gives $371.21/mo. Paying interest-only during grace costs $108.00/mo and keeps principal at $18,000.",
     lastReviewed: "2026-12-26",
@@ -257,8 +257,8 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
     ],
   },
   "interest-rate": {
-    seoTitle: "",
-    metaDescription: "refinance offer. See each loan’s contribution, the simple-average trap and what the blended rate leaves out.",
+    seoTitle: "Weighted Average Interest Rate Calculator for Multiple Loans",
+    metaDescription: "Calculate a balance-weighted rate across loans and compare it with a refinance offer. See each loan’s contribution, the simple-average trap and what the blended rate leaves out.",
     answerFirstFormula: "Balance-weighted average nominal interest rate = Σ(balanceᵢ × rateᵢ) ÷ Σ(balanceᵢ), using current outstanding principal balances and a consistent rate basis across all included loans (including 0% promotional balances when part of the debt portfolio). For solving an implied nominal APR from a single loan amount, payment, and term, use the APR solver tab.",
     answerFirstExample: "Three balances: $8,000 at 6.9% ($552/yr), $12,000 at 12.4% ($1,488/yr), and $5,000 at 0% ($0/yr). Total annualized interest is $2,040 across $25,000 of balances, so the weighted average rate is 8.16% — significantly higher than the misleading simple average of 6.43%.",
     lastReviewed: "2026-12-26",
@@ -387,8 +387,8 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
     ],
   },
   interest: {
-    seoTitle: "",
-    metaDescription: "count convention, leap-year treatment and the difference between simple accrual and daily compounding.",
+    seoTitle: "Daily Interest Calculator Between Two Dates: Actual/365 and Actual/360",
+    metaDescription: "Estimate simple interest between two dates. Inspect elapsed days, day-count convention, leap-year treatment and the difference between simple accrual and daily compounding.",
     answerFirstFormula: "Daily simple interest between two dates: I = P × r × d ÷ denominator, where P is constant principal, r is the annual nominal rate as a decimal, d is the counted number of days in the interval, and the denominator is 365 (Actual/365) or 360 (Actual/360). For daily compounding on a fixed balance, A = P × (1 + r_d)^d.",
     answerFirstExample: "A constant $12,400 principal at an 8.75% simple annual rate over 46 elapsed days earns $136.74 under Actual/365 ($12,400 × 0.0875 × 46 ÷ 365) versus $138.64 under Actual/360 ($12,400 × 0.0875 × 46 ÷ 360) — a $1.90 difference caused solely by the day-count denominator.",
     lastReviewed: "2026-12-26",

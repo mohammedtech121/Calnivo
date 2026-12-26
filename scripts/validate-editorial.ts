@@ -276,6 +276,35 @@ for (const id of baselineIds) {
     warnings.push(`${id}: implemented words (${extracted.totalWords}) exceed PDF baseline (${base.sourceWords}) by ${(parityPct - 100).toFixed(1)}%`);
   }
 
+  // Strict seoTitle & metaDescription checks (V2 META-01/02/03)
+  const rawTitle = (guide.seoTitle || "").trim();
+  const rawDesc = (guide.metaDescription || "").trim();
+  if (!rawTitle) {
+    errors.push(`${id}: empty editorial seoTitle`);
+    missing.push("seoTitle");
+  } else {
+    if (/\|\s*Calnivo|[-—]\s*Calnivo$/i.test(rawTitle)) {
+      errors.push(`${id}: editorial seoTitle contains brand suffix: "${rawTitle}"`);
+    }
+    if (/^(Holidays Loan|Marathon Negative|Decreases Successive|More Tape|Groups Combined)/.test(rawTitle)) {
+      errors.push(`${id}: editorial seoTitle appears garbled/truncated: "${rawTitle}"`);
+    }
+    if (calc && calc.seoTitle && calc.seoTitle !== rawTitle) {
+      errors.push(`${id}: registry seoTitle ("${calc.seoTitle}") differs from editorial seoTitle ("${rawTitle}")`);
+    }
+  }
+  if (!rawDesc || rawDesc.length < 80) {
+    errors.push(`${id}: missing or too-short editorial metaDescription (${rawDesc.length} chars)`);
+    missing.push("metaDescription");
+  } else {
+    if (/^[a-z]/.test(rawDesc)) {
+      errors.push(`${id}: editorial metaDescription starts lowercase (likely truncated fragment): "${rawDesc}"`);
+    }
+    if (!/[.!?]$/.test(rawDesc)) {
+      errors.push(`${id}: editorial metaDescription missing terminal punctuation: "${rawDesc}"`);
+    }
+  }
+
   // Answer-first sync checks
   if (!guide.answerFirstFormula || !guide.answerFirstExample) {
     missing.push("answer-first override");

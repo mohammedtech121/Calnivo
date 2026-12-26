@@ -2,8 +2,8 @@ import type { EditorialGuide } from "../editorial-types";
 
 export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
   hours: {
-    seoTitle: "",
-    metaDescription: "overnight time entry, break treatment, decimal-hour conversion and weekly totals without confusing hours worked with overtime rules.",
+    seoTitle: "Night Shift Hours Calculator for Overnight Shifts and Breaks",
+    metaDescription: "Calculate paid and unpaid hours when a shift crosses midnight. Review overnight time entry, break treatment, decimal-hour conversion and weekly totals without confusing hours worked with overtime rules.",
     answerFirstFormula: "Elapsed overnight shift duration: if end time < start time, add 24 hours to end time before subtracting start time. Net paid hours = elapsed duration − qualifying unpaid breaks (paid short rest breaks are not deducted). Decimal hours = whole hours + (minutes ÷ 60). Clock-only math assumes standard 24-hour wall days without DST shifts.",
     answerFirstExample: "A night shift from 10:00 p.m. to 6:30 a.m. spans 8 hours 30 minutes across midnight. Deducting a 30-minute unpaid meal break leaves 8 hours 0 minutes (8.00 decimal hours). An 11:45 p.m. to 7:15 a.m. shift with a 20-minute unpaid break gives 7 hours 10 minutes (≈ 7.1667 decimal hours).",
     lastReviewed: "2026-12-26",
@@ -140,8 +140,8 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
     ],
   },
   age: {
-    seoTitle: "",
-    metaDescription: "your date of birth. Separate a personal target date from government pension eligibility and benefit rules.",
+    seoTitle: "Retirement Age Calculator by Date of Birth: Find Your Target Date",
+    metaDescription: "Calculate the calendar date you reach a chosen retirement age from your date of birth. Separate a personal target date from government pension eligibility and benefit rules.",
     answerFirstFormula: "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
     answerFirstExample: "A person born on 14 November 1967 who selects a personal target retirement age of 65 reaches that calendar milestone on 14 November 2032. By contrast, under current U.S. Social Security rules, someone born in 1965 has a statutory full retirement age of 67 (in 2032).",
     lastReviewed: "2026-12-26",
@@ -278,8 +278,8 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
     ],
   },
   gpa: {
-    seoTitle: "",
-    metaDescription: "GPA. Include completed credits, planned credits and your institution’s grade-point scale.",
+    seoTitle: "Raise Cumulative GPA Calculator: Find the Average You Need Next",
+    metaDescription: "Calculate the future average GPA needed to reach a target cumulative GPA. Include completed credits, planned credits and your institution’s grade-point scale.",
     answerFirstFormula: "Credit-weighted GPA = total quality points ÷ total GPA credits, where quality points = grade point × credits. Required future average to reach a target cumulative GPA: Required GPA = [(target GPA × (current credits + future credits)) − (current GPA × current credits)] ÷ future credits. If the required average exceeds the maximum scale value (e.g., 4.0), the target is mathematically unreachable without more credits or grade replacement.",
     answerFirstExample: "With a 2.85 cumulative GPA across 60 credits (171 quality points), reaching a 3.20 GPA after 30 additional credits (90 total, requiring 288 quality points) needs 288 − 171 = 117 quality points ÷ 30 credits = 3.90 future GPA on a 4.0 scale.",
     lastReviewed: "2026-12-26",
@@ -412,8 +412,8 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
     ],
   },
   concrete: {
-    seoTitle: "",
-    metaDescription: "Convert cubic feet to cubic yards, compare 4-inch and 6-inch slabs and add a clearly labelled ordering allowance.",
+    seoTitle: "Concrete Calculator with Square Footage: Slabs, Yards and Waste",
+    metaDescription: "Estimate concrete volume from square footage and slab thickness. Convert cubic feet to cubic yards, compare 4-inch and 6-inch slabs and add a clearly labelled ordering allowance.",
     answerFirstFormula: "Slab concrete volume: Volume (ft³) = Area (sq ft) × (Thickness in inches ÷ 12). Cubic yards = Volume (ft³) ÷ 27. Planning total with user-selected allowance = Theoretical yd³ × (1 + allowance%). For bagged mix, divide cubic feet by the exact yield printed on the bag label (e.g., 0.60 ft³ for an 80-lb bag) and round up.",
     answerFirstExample: "A 1,000 sq ft slab at 4 inches thick (0.3333 ft) needs 333.33 ft³ = 12.35 yd³ theoretically (13.21 yd³ with a 7% allowance). At 6 inches thick (0.5 ft), the same 1,000 sq ft needs 500 ft³ = 18.52 yd³ theoretically (19.81 yd³ with a 7% allowance) — 50% more concrete.",
     lastReviewed: "2026-12-26",

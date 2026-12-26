@@ -2,8 +2,8 @@ import type { EditorialGuide } from "../editorial-types";
 
 export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
   "sales-tax": {
-    seoTitle: "",
-    metaDescription: "sequential percentage discounts, fixed coupons and taxable-price assumptions without treating one state rule as universal.",
+    seoTitle: "Sales Tax and Discount Calculator: Final Price After Coupons",
+    metaDescription: "Calculate a discounted checkout price and estimated sales tax. Compare sequential percentage discounts, fixed coupons and taxable-price assumptions without treating one state rule as universal.",
     answerFirstFormula: "Sequential discount checkout: Price after discounts = P × (1 − d₁/100) × (1 − d₂/100) − fixed coupon (floored at $0). Estimated sales tax = taxable base × (tax rate ÷ 100), and final total = discounted price + sales tax. Sequential percentages multiply rather than add; whether coupons reduce the taxable base depends on local tax rules.",
     answerFirstExample: "A $249 item with a 15% discount drops to $211.65 (−$37.35). A second 10% discount applies to $211.65, leaving $190.485 unrounded (−$21.165). Adding 8.25% sales tax on that discounted base gives approximately $206.20 when rounded at the final total (or $206.21 if the pre-tax price rounds to $190.49 first).",
     lastReviewed: "2026-12-26",
@@ -132,8 +132,8 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
     ],
   },
   calorie: {
-    seoTitle: "",
-    metaDescription: "starting point for muscle gain. Understand macro targets, weight trends and how to adjust an estimate over time.",
+    seoTitle: "Lean Bulk Calorie Calculator: Maintenance, Surplus and Macros",
+    metaDescription: "Estimate maintenance calories and build a cautious calorie-surplus starting point for muscle gain. Understand macro targets, weight trends and how to adjust an estimate over time.",
     answerFirstFormula: "Lean bulk target calories = estimated maintenance TDEE + chosen modest calorie surplus. TDEE = BMR × activity factor (using Mifflin-St Jeor: Men = 10×kg + 6.25×cm − 5×age + 5; Women = 10×kg + 6.25×cm − 5×age − 161). Macronutrient energy equivalence: protein = 4 kcal/g, carbohydrate = 4 kcal/g, fat = 9 kcal/g. Treat the starting estimate as a baseline to adjust from multi-week weight trends.",
     answerFirstExample: "An adult with an estimated maintenance intake of 2,450 kcal/day choosing a modest 200 kcal/day surplus starts at 2,650 kcal/day. For a 70 kg exercising adult, the ISSN protein reference range of 1.4–2.0 g/kg/day corresponds to 98–140 g of protein per day.",
     lastReviewed: "2026-12-26",
@@ -270,8 +270,8 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
     ],
   },
   "body-fat": {
-    seoTitle: "",
-    metaDescription: "using the Navy circumference equations. Learn how to measure consistently and why this is not a clinical body-composition test.",
+    seoTitle: "Body Fat Calculator Using the U.S. Navy Circumference Method",
+    metaDescription: "Estimate body fat percentage from height and tape measurements using the Navy circumference equations. Learn how to measure consistently and why this is not a clinical body-composition test.",
     answerFirstFormula: "U.S. Navy circumference method (cm): Men %BF = 495 ÷ [1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)] − 450. Women %BF = 495 ÷ [1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)] − 450. Waist is measured at the navel for men, and hip at the widest point for women. All circumference differences inside log10 must be positive.",
     answerFirstExample: "For a man measuring 84 cm waist, 38 cm neck, and 178 cm height: log10(46) = 1.6628 and log10(178) = 2.2504. %BF = 495 ÷ (1.0324 − 0.19077 × 1.6628 + 0.15456 × 2.2504) − 450 ≈ 15.65% (displayed as 15.6%–15.7% depending on rounding).",
     lastReviewed: "2026-12-26",
@@ -408,8 +408,8 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
     ],
   },
   pace: {
-    seoTitle: "Marathon Negative Split Pace Calculator for 5K, 10K, Half Marathon and",
-    metaDescription: "second-half pace. Compare split times, pace per mile or kilometre and practical pacing checkpoints.",
+    seoTitle: "Negative Split Pace Calculator for 5K, 10K, Half Marathon and Marathon",
+    metaDescription: "Plan a negative-split race using a target finish time and a controlled second-half pace. Compare split times, pace per mile or kilometre and practical pacing checkpoints.",
     answerFirstFormula: "Equal-half negative split plan: First-half time + Second-half time = Target finish time, with Second-half time < First-half time. Split pace = Segment time ÷ Segment distance. Because a time difference between halves (e.g., 1:00 faster) differs from a pace-per-unit or percentage difference, keep the split definition and distance unit (km or mi) explicit.",
     answerFirstExample: "A 10K goal of 50:00 with a 1:00 time-based negative split assigns 25:30 to the first 5K (5:06/km) and 24:30 to the second 5K (4:54/km). Together the two halves sum to 50:00 exactly, with a 12-second-per-kilometre pace drop in the second half.",
     lastReviewed: "2026-12-26",

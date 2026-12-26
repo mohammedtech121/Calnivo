@@ -2,8 +2,8 @@ import type { EditorialGuide } from "../editorial-types";
 
 export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
   bmr: {
-    seoTitle: "",
-    metaDescription: "equation. Understand the equation’s original context, units, fat-free-mass input and why it differs from other resting-energy formulas.",
+    seoTitle: "Cunningham BMR Calculator: Estimate Resting Needs from Lean Mass",
+    metaDescription: "Estimate basal metabolic rate with the Cunningham lean-body-mass equation. Understand the equation’s original context, units, fat-free-mass input and why it differs from other resting-energy formulas.",
     answerFirstFormula: "Cunningham 1980 BMR = 500 + 22 × LBM (kcal/day), where LBM is lean body mass in kg. The separate Cunningham 1991 REE equation (also known as Katch-McArdle) = 370 + 21.6 × FFM (kcal/day), where FFM is fat-free mass in kg. When derived from body fat %, LBM = body weight × (1 − body-fat fraction). BMR/REE must be multiplied by an activity factor to estimate TDEE.",
     answerFirstExample: "For a person with 62 kg of lean body mass: the Cunningham 1980 BMR equation gives 500 + (22 × 62) = 1,864 kcal/day, while the separate 1991 REE equation gives 370 + (21.6 × 62) = 1,709.2 kcal/day. Multiplied by an illustrative 1.45 activity factor, 1,864 kcal/day corresponds to ~2,703 kcal/day TDEE.",
     lastReviewed: "2026-12-26",
@@ -136,8 +136,8 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
     ],
   },
   percentage: {
-    seoTitle: "Decreases Successive Percentage Change Calculator: Multiple Increases and",
-    metaDescription: "another. See each multiplier, the final value and the net percentage change.",
+    seoTitle: "Successive Percentage Change Calculator: Multiple Increases and Decreases",
+    metaDescription: "Calculate the combined effect of percentage changes applied one after another. See each multiplier, the final value and the net percentage change.",
     answerFirstFormula: "Successive percentage change: Final value = Starting value × Π(1 + pᵢ/100), where increases use +pᵢ and decreases use −pᵢ. Combined net % change = (combined multiplier − 1) × 100%. To reverse a sequence of pure percentage changes, Original value = Final value ÷ combined multiplier. (Single-step % of Y and % change modes are also available.)",
     answerFirstExample: "A $120 price increased by 20% rises to $144.00; decreasing that new price by 20% leaves $115.20 (multiplier 1.20 × 0.80 = 0.96, a −4% net change — not 0%). Similarly, $500,000 growing +8%, +6%, and +4% reaches $595,296 (+19.06% cumulative, not +18%).",
     lastReviewed: "2026-12-26",
@@ -272,8 +272,8 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
     ],
   },
   fraction: {
-    seoTitle: "More Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and",
-    metaDescription: "mixed measurements and round to a selected tape-mark resolution. See the decimal equivalent for every result.",
+    seoTitle: "Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and More",
+    metaDescription: "Convert decimal inches to common tape fractions, add or subtract mixed measurements and round to a selected tape-mark resolution. See the decimal equivalent for every result.",
     answerFirstFormula: "Tape measure fraction conversion: separate whole inches from the decimal remainder, multiply the remainder by the chosen tape denominator d (e.g., 8, 16, 32, or 64), round to the nearest whole numerator, reduce by GCD, and carry into whole inches when the numerator reaches d. For feet-and-inches normalization, 12 in = 1 ft and 1 in = 25.4 mm exactly.",
     answerFirstExample: "To convert 6.6875 inches to sixteenths: 0.6875 × 16 = 11, giving 6 11/16 in. Adding 37 7/16 in + 2 13/16 in yields 39 20/16 in, which carries and simplifies to 40 1/4 in. Rounding 0.70 in to sixteenths (0.70 × 16 = 11.2) yields 11/16 in (0.6875 in, difference 0.0125 in).",
     lastReviewed: "2026-12-26",
@@ -402,8 +402,8 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
     ],
   },
   "standard-deviation": {
-    seoTitle: "Groups Combined Mean and Standard Deviation Calculator for Multiple",
-    metaDescription: "raw observations. See the overall mean and spread, and distinguish combined overall SD from pooled within-group SD.",
+    seoTitle: "Combined Mean and Standard Deviation Calculator for Multiple Groups",
+    metaDescription: "Combine group sample sizes, means and standard deviations without raw observations. See the overall mean and spread, and distinguish combined overall SD from pooled within-group SD.",
     answerFirstFormula: "Combined mean: M = Σ(nᵢ × meanᵢ) ÷ N, where N = Σnᵢ. Combined sample variance: s² = Σ[(nᵢ − 1)sᵢ² + nᵢ(meanᵢ − M)²] ÷ (N − 1), and combined sample SD = √s². Combined population variance uses nᵢσᵢ² inside the sum and divides by N. Do not simply average group SDs or confuse combined overall SD with pooled within-group SD.",
     answerFirstExample: "Group A (n = 10, mean = 72, s = 8) and Group B (n = 15, mean = 80, s = 6): N = 25, combined mean M = (720 + 1,200) ÷ 25 = 76.8. Within-group SS = 9×64 + 14×36 = 1,080; between-group SS = 10×(72−76.8)² + 15×(80−76.8)² = 384. Sample variance = 1,464 ÷ 24 = 61, so combined sample SD = √61 ≈ 7.81 (not the average 7.0).",
     lastReviewed: "2026-12-26",

@@ -30,7 +30,7 @@ export default function DisclaimerPage() {
         <h1 className="text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
           Disclaimer
         </h1>
-        <p className="mt-2 text-sm text-brand-muted">Last updated: October 2026</p>
+        <p className="mt-2 text-sm text-brand-muted">Last updated: December 2026</p>
 
         <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-brand-muted">
           {/* General */}
@@ -119,7 +119,7 @@ export default function DisclaimerPage() {
             <p className="mt-2">
               While we test calculators for accuracy, we make no warranty that calculations are
               error-free, complete, or applicable to your situation. Always review input units,
-              assumptions, and edge cases. If you find a calculation error, please{" "}
+              assumptions, and edge cases. Review our formulas, primary sources, and dated corrections log on the{" "}<Link href="/methodology" className="font-medium text-brand-accent-deep hover:underline">Methodology &amp; Corrections page</Link>. If you find a calculation error, please{" "}
               <Link
                 href="/contact"
                 className="font-medium text-brand-accent-deep hover:underline"

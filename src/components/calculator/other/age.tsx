@@ -58,9 +58,8 @@ export default function AgeCalculator() {
     if (!isValid(b) || !isValid(a)) return null;
     if (a < b) return { error: "Age-at date must be on or after birth date." } as const;
 
-    // Calendar-math approach for years/months/days.
-    // Correctly handles Feb 29 birthdays in non-leap years (treats anniversary
-    // as the next valid day-of-year). Borrow logic normalizes negative deltas.
+    // Calendar-math approach for years/months/days using borrow logic to
+    // normalize negative deltas against the preceding month's day count.
     let years = a.getFullYear() - b.getFullYear();
     let months = a.getMonth() - b.getMonth();
     let days = a.getDate() - b.getDate();
@@ -131,7 +130,7 @@ export default function AgeCalculator() {
     if (targetAge <= 0) return null;
 
     // Retirement date = DOB + targetAge calendar years.
-    // Feb 29 birthdays in non-leap target years roll to Feb 28 (JS Date behavior).
+    // In JavaScript, new Date(nonLeapYear, 1, 29) overflows to March 1.
     const retireDate = new Date(
       b.getFullYear() + targetAge,
       b.getMonth(),
@@ -166,6 +165,7 @@ export default function AgeCalculator() {
       rDays: Math.max(0, rDays),
       totalDaysRemaining,
       alreadyReached,
+      isLeapDayDob: b.getMonth() === 1 && b.getDate() === 29,
     };
   }, [birth, retirementAge, ageAt]);
 
@@ -327,7 +327,9 @@ export default function AgeCalculator() {
                 value={retireResult.retireDate}
                 sub={retireResult.alreadyReached
                   ? "This age has already been reached"
-                  : `${retireResult.retireDow}`}
+                  : retireResult.isLeapDayDob
+                    ? `${retireResult.retireDow} (Feb 29 rolls to Mar 1 in non-leap years)`
+                    : `${retireResult.retireDow}`}
               />
               {!retireResult.alreadyReached ? (
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">

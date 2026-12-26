@@ -26,47 +26,61 @@ const PA_TAPER_THRESHOLD = 100000;
 const BASIC_RATE_LIMIT = 50270;
 const HIGHER_RATE_LIMIT = 125140;
 
-// Scotland 2026/27 non-savings/non-dividend income tax bands (HMRC)
-// Six bands: Starter, Basic, Intermediate, Higher, Advanced, Top
-const SCOTTISH_BANDS = [
-  { rate: 0.19, upto: 12570 },      // Starter (PA to £12,570)
-  { rate: 0.20, upto: 25711 },      // Basic (£12,571–£25,711)
-  { rate: 0.21, upto: 43662 },      // Intermediate (£25,712–£43,662)
-  { rate: 0.42, upto: 75469 },      // Higher (£43,663–£75,469)
-  { rate: 0.45, upto: 125140 },     // Advanced (£75,470–£125,140)
-  { rate: 0.48, upto: Infinity },   // Top (above £125,140)
+// Scotland 2026/27 non-savings/non-dividend income tax band widths above the
+// Personal Allowance (mygov.scot / HMRC):
+// Starter 19%: £12,571–£16,537 (£3,967)
+// Basic 20%: £16,538–£29,526 (£12,989)
+// Intermediate 21%: £29,527–£43,662 (£14,136)
+// Higher 42%: £43,663–£75,000 (£31,338)
+// Advanced 45%: £75,001–£125,140 (up to total income £125,140)
+// Top 48%: above £125,140
+const SCOTTISH_BAND_WIDTHS = [
+  { rate: 0.19, width: 16537 - PERSONAL_ALLOWANCE },
+  { rate: 0.20, width: 29526 - 16537 },
+  { rate: 0.21, width: 43662 - 29526 },
+  { rate: 0.42, width: 75000 - 43662 },
 ];
+
+const BASIC_BAND_WIDTH = BASIC_RATE_LIMIT - PERSONAL_ALLOWANCE; // £37,700
 
 function ukIncomeTax(taxableIncome: number, region: Region): number {
   if (taxableIncome <= 0) return 0;
 
-  if (region === "scotland") {
-    let tax = 0;
-    let prev = 0;
-    for (const band of SCOTTISH_BANDS) {
-      const width = band.upto - prev;
-      const inBand = Math.min(taxableIncome, band.upto) - prev;
-      if (inBand <= 0) break;
-      tax += inBand * band.rate;
-      prev = band.upto;
-      if (taxableIncome <= band.upto) break;
-    }
-    return tax;
-  }
-
-  // England, Wales, Northern Ireland share the same bands
   let pa = PERSONAL_ALLOWANCE;
   if (taxableIncome > PA_TAPER_THRESHOLD) {
     pa = Math.max(0, PERSONAL_ALLOWANCE - Math.floor((taxableIncome - PA_TAPER_THRESHOLD) / 2));
   }
 
   const taxed = Math.max(0, taxableIncome - pa);
-  const basicLimit = BASIC_RATE_LIMIT - pa;
-  const higherLimit = HIGHER_RATE_LIMIT - pa;
+  const topThreshold = HIGHER_RATE_LIMIT - pa;
 
-  const basic = Math.min(taxed, Math.max(0, basicLimit));
-  const higher = Math.max(0, Math.min(taxed, higherLimit) - basicLimit);
-  const additional = Math.max(0, taxed - higherLimit);
+  if (region === "scotland") {
+    let tax = 0;
+    let remaining = taxed;
+    let used = 0;
+    for (const band of SCOTTISH_BAND_WIDTHS) {
+      const inBand = Math.min(remaining, band.width);
+      if (inBand <= 0) break;
+      tax += inBand * band.rate;
+      remaining -= inBand;
+      used += inBand;
+    }
+    if (remaining > 0) {
+      const advancedCap = Math.max(0, topThreshold - used);
+      const advanced = Math.min(remaining, advancedCap);
+      tax += advanced * 0.45;
+      remaining -= advanced;
+    }
+    if (remaining > 0) {
+      tax += remaining * 0.48;
+    }
+    return tax;
+  }
+
+  // England, Wales, Northern Ireland share the same bands (fixed £37,700 basic band)
+  const basic = Math.min(taxed, BASIC_BAND_WIDTH);
+  const higher = Math.max(0, Math.min(taxed, topThreshold) - BASIC_BAND_WIDTH);
+  const additional = Math.max(0, taxed - topThreshold);
 
   return basic * 0.20 + higher * 0.40 + additional * 0.45;
 }
@@ -114,6 +128,8 @@ export default function UkTradingAllowanceCalculator() {
     // Net side income = trading profit minus tax and NI
     // (tradingProfit already accounts for the allowance or expenses deduction)
     const netSideIncome = tradingProfit - ni - incrementalTax;
+    // Gross cash remaining after modeled tax & NI, before deducting actual operating costs
+    const cashBeforeCosts = receipts - ni - incrementalTax;
 
     // Marginal rate
     const marginalRate = tradingProfit > 0 ? (incrementalTax / tradingProfit) * 100 : 0;
@@ -133,6 +149,7 @@ export default function UkTradingAllowanceCalculator() {
       incrementalTax,
       ni,
       netSideIncome,
+      cashBeforeCosts,
       marginalRate,
     };
   }, [taxYear, region, employmentIncome, tradingReceipts, expenses, route]);
@@ -228,8 +245,9 @@ export default function UkTradingAllowanceCalculator() {
               highlight={false}
             />
             <ResultCard
-              label="Net side income"
+              label="Taxable profit less tax & NI"
               value={fmtMoney(r.netSideIncome, { currency: "GBP" })}
+              sub={`Cash before costs: ${fmtMoney(r.cashBeforeCosts, { currency: "GBP" })}`}
               highlight={false}
             />
           </div>
@@ -246,6 +264,7 @@ export default function UkTradingAllowanceCalculator() {
           <Stat label="Tax (employment + trading)" value={fmtMoney(r.taxWithTrading, { currency: "GBP" })} />
           <Stat label="Marginal rate on trading" value={`${fmtNum(r.marginalRate, 1)}%`} />
           <Stat label="Total tax + NI on trading" value={fmtMoney(r.incrementalTax + r.ni, { currency: "GBP" })} />
+          <Stat label="Cash left (before costs)" value={fmtMoney(r.cashBeforeCosts, { currency: "GBP" })} />
         </div>
         <p className="mt-3 text-xs text-brand-muted">
           Incremental Income Tax = tax(employment + trading profit) − tax(employment).

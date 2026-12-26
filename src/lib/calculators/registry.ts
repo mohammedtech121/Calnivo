@@ -446,7 +446,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Compute simple and compound interest earned on a principal amount.",
     icon: Percent,
-    seoTitle: "Daily Interest Calculator Between Two Dates",
+    seoTitle: "Daily Interest Calculator Between Two Dates: Actual/365 and Actual/360",
     keywords: ["interest", "simple", "earnings"],
     seo: {
       definition:
@@ -539,7 +539,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "General payment calculator for loans with flexible compounding options.",
     icon: Wallet,
-    seoTitle: "Loan Payment Calculator with Grace Period",
+    seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
     keywords: ["payment", "installment"],
     seo: {
       definition:
@@ -1078,7 +1078,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate UK side-hustle and sole-trader tax. Compare the trading allowance with actual expenses and calculate incremental Income Tax and Class 4 NI.",
     icon: Landmark,
-    seoTitle: "UK Trading Allowance Tax Calculator",
+    seoTitle: "UK Trading Allowance Tax Calculator: 2026/27 and 2027/28",
     keywords: ["uk trading allowance", "side hustle tax", "sole trader tax", "uk tax"],
     seo: {
       definition:
@@ -1093,7 +1093,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Choose the deduction route (auto picks the lower profit).",
       ],
       example:
-        "Employment income £30,000 plus trading receipts £5,000 in 2026/27 (England). Trading allowance £1,000 gives a taxable profit of £4,000. Incremental Income Tax is £800 (20% marginal rate), Class 4 NI is £0 (profit below £12,570), net side income is £3,200.",
+        "Employment income £30,000 plus trading receipts £5,000 in 2026/27 (England). Trading allowance £1,000 gives a taxable profit of £4,000. Incremental Income Tax is £800 (20% marginal rate) and Class 4 NI is £0 (profit below £12,570), leaving £4,200 cash before operating costs (£3,200 taxable profit less tax and NI).",
       faqs: [
         {
           q: "What is the UK trading allowance?",
@@ -1105,7 +1105,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "How does Scotland differ for income tax?",
-          a: "Scotland has six non-savings/non-dividend income-tax bands for 2026/27: Starter 19% (to £12,570), Basic 20% (£12,571–£25,711), Intermediate 21% (£25,712–£43,662), Higher 42% (£43,663–£75,469), Advanced 45% (£75,470–£125,140), and Top 48% (above £125,140). England, Wales and Northern Ireland use three bands: Basic 20%, Higher 40%, Additional 45%. Select Scotland to use the correct six-band calculation.",
+          a: "Scotland has six non-savings/non-dividend income-tax bands above the £12,570 Personal Allowance for 2026/27: Starter 19% (£12,571–£16,537), Basic 20% (£16,538–£29,526), Intermediate 21% (£29,527–£43,662), Higher 42% (£43,663–£75,000), Advanced 45% (£75,001–£125,140), and Top 48% (above £125,140). England, Wales and Northern Ireland use three bands above the Personal Allowance: Basic 20%, Higher 40%, and Additional 45%.",
         },
         {
           q: "What is Class 4 National Insurance?",
@@ -1123,13 +1123,13 @@ export const CALCULATORS: CalculatorMeta[] = [
 
       // ── HMRC sources + lastReviewed ──
       resultGuide: [
-        "Your incremental tax figure shows only the extra Income Tax and Class 4 National Insurance caused by your side income — not the tax already collected on your PAYE salary. With £30,000 employment income and £5,000 gross trading receipts in England (2026/27), claiming the £1,000 trading allowance leaves £4,000 of taxable trading profit. At the 20% basic rate that adds £800 of Income Tax and £0 of Class 4 NI (profits are below the £12,570 lower profits limit), leaving £3,200 in net side income.",
-        "When your PAYE income already pushes you past £50,270 in England, Wales, or Northern Ireland, every extra pound of side profit is taxed at 40% instead of 20%. On the same £4,000 taxable profit, incremental Income Tax doubles to £1,600 — cutting net side income to £2,400 — even before considering Class 4 NI on profits above £12,570.",
+        "Your incremental tax figure shows only the extra Income Tax and Class 4 National Insurance caused by your side income — not the tax already collected on your PAYE salary. With £30,000 employment income and £5,000 gross trading receipts in England (2026/27), claiming the £1,000 trading allowance leaves £4,000 of taxable trading profit. At the 20% basic rate that adds £800 of Income Tax and £0 of Class 4 NI (profits are below the £12,570 lower profits limit): cash left before actual operating costs is £4,200 (£5,000 − £800), while taxable profit less tax and NI is £3,200 (£4,000 − £800).",
+        "When your PAYE income already pushes you past £50,270 in England, Wales, or Northern Ireland, every extra pound of side profit is taxed at 40% instead of 20%. On the same £4,000 taxable profit, incremental Income Tax doubles to £1,600 — leaving £3,400 cash before costs or £2,400 taxable profit less tax and NI — even before considering Class 4 NI on profits above £12,570.",
         "Switching to the actual-expenses route only beats the trading allowance when allowable costs exceed £1,000 (2026/27). For example, £1,800 of genuine equipment and travel expenses on £5,000 of receipts cuts taxable profit to £3,200, saving £160 of Income Tax at 20% or £320 at 40% compared with the flat allowance.",
       ],
       method: {
         formula:
-          "Taxable trading profit = max(0, gross receipts − chosen deduction), where the deduction is either the trading allowance (£1,000 for 2026/27; £3,000 announced for 2027/28) or actual allowable expenses. Incremental Income Tax = incomeTax(employment + trading profit) − incomeTax(employment) using regional bands (England/Wales/NI three-band or Scotland six-band) with the £1 per £2 Personal Allowance taper above £100,000. Class 4 NI = 6% on trading profits from £12,570 to £50,270 plus 2% above £50,270. Net side income = trading profit − incremental Income Tax − Class 4 NI.",
+          "Taxable trading profit = max(0, gross receipts − chosen deduction), where the deduction is either the trading allowance (£1,000 for 2026/27; £3,000 announced for 2027/28) or actual allowable expenses. Incremental Income Tax = incomeTax(employment + trading profit) − incomeTax(employment) using regional bands (England/Wales/NI three-band or Scotland six-band) with the £1 per £2 Personal Allowance taper above £100,000. Class 4 NI = 6% on trading profits from £12,570 to £50,270 plus 2% above £50,270. Taxable profit less tax & NI = trading profit − incremental Income Tax − Class 4 NI; cash left before operating costs = gross receipts − incremental Income Tax − Class 4 NI.",
         assumptions: [
           "Employment income and trading profits are assessed in the same UK tax year using HMRC 2026/27 rates and Personal Allowance (£12,570).",
           "Both the allowance and actual expenses are deducted in a single code path and never stacked on the same income source.",
@@ -1165,7 +1165,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions",
         },
       ],
-      lastReviewed: "2026-12-08",
+      lastReviewed: "2026-12-25",
     },
   },
   {
@@ -1263,7 +1263,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Determine the nominal APR and APY of a loan from the payment and term.",
     icon: Percent,
-    seoTitle: "Weighted Average Interest Rate Calculator",
+    seoTitle: "Weighted Average Interest Rate Calculator for Multiple Loans",
     keywords: ["rate", "apr", "apy", "interest rate"],
     seo: {
       definition:
@@ -1314,7 +1314,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     short: "Sales Tax",
     description: "Quickly add sales tax to any purchase amount.",
     icon: Receipt,
-    seoTitle: "Sales Tax and Discount Calculator",
+    seoTitle: "Sales Tax and Discount Calculator: Final Price After Coupons",
     keywords: ["sales tax", "vat", "purchase"],
     seo: {
       definition:
@@ -1463,7 +1463,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate daily calorie needs based on activity level and goals (TDEE).",
     icon: Flame,
-    seoTitle: "Lean Bulk Calorie Calculator",
+    seoTitle: "Lean Bulk Calorie Calculator: Maintenance, Surplus and Macros",
     keywords: ["calorie", "tdee", "diet", "energy"],
     seo: {
       definition:
@@ -1559,7 +1559,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate body fat percentage using the U.S. Navy circumference method.",
     icon: Activity,
-    seoTitle: "Covert Bailey Body Fat Calculator",
+    seoTitle: "Body Fat Calculator Using the U.S. Navy Circumference Method",
     keywords: ["body fat", "navy", "composition"],
     seo: {
       definition:
@@ -1612,7 +1612,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate your Basal Metabolic Rate — calories burned at complete rest.",
     icon: HeartPulse,
-    seoTitle: "Cunningham BMR Calculator",
+    seoTitle: "Cunningham BMR Calculator: Estimate Resting Needs from Lean Mass",
     keywords: ["bmr", "metabolism", "resting"],
     seo: {
       definition:
@@ -1716,7 +1716,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     short: "Pace",
     description: "Compute your running pace, time or distance.",
     icon: Timer,
-    seoTitle: "Negative Split Pace Calculator",
+    seoTitle: "Negative Split Pace Calculator for 5K, 10K, Half Marathon and Marathon",
     keywords: ["pace", "running", "speed"],
     seo: {
       definition:
@@ -2124,7 +2124,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Add, subtract, multiply and divide fractions with step-by-step results.",
     icon: Divide,
-    seoTitle: "Tape Measure Fraction Calculator",
+    seoTitle: "Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and More",
     keywords: ["fraction", "ratio"],
     seo: {
       definition:
@@ -2182,7 +2182,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Solve common percentage problems: what is X% of Y, percent change, and more.",
     icon: Percent,
-    seoTitle: "Successive Percentage Change Calculator",
+    seoTitle: "Successive Percentage Change Calculator: Multiple Increases and Decreases",
     keywords: ["percentage", "percent", "ratio"],
     seo: {
       definition:
@@ -2391,7 +2391,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Compute mean, variance and standard deviation for a set of numbers.",
     icon: Sigma,
-    seoTitle: "Combined Mean and Standard Deviation Calculator",
+    seoTitle: "Combined Mean and Standard Deviation Calculator for Multiple Groups",
     keywords: ["standard deviation", "variance", "statistics"],
     seo: {
       definition:
@@ -2486,7 +2486,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate exact age in years, months, days and total days lived.",
     icon: Cake,
-    seoTitle: "Retirement Age Calculator by Date of Birth",
+    seoTitle: "Retirement Age Calculator by Date of Birth: Find Your Target Date",
     keywords: ["age", "birthday", "years"],
     seo: {
       definition:
@@ -2730,7 +2730,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Calculate hours worked between two times, including break deductions.",
     icon: Hourglass,
-    seoTitle: "Night Shift Hours Calculator",
+    seoTitle: "Night Shift Hours Calculator for Overnight Shifts and Breaks",
     keywords: ["hours", "work", "timesheet"],
     seo: {
       definition:
@@ -2823,7 +2823,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Compute your grade point average across courses with credit weighting.",
     icon: GraduationCap,
-    seoTitle: "Raise Cumulative GPA Calculator",
+    seoTitle: "Raise Cumulative GPA Calculator: Find the Average You Need Next",
     keywords: ["gpa", "grade", "school"],
     seo: {
       definition:
@@ -2974,7 +2974,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Estimate concrete volume needed for slabs, footing and columns in cubic yards.",
     icon: HardHat,
-    seoTitle: "Concrete Calculator with Square Footage",
+    seoTitle: "Concrete Calculator with Square Footage: Slabs, Yards and Waste",
     keywords: ["concrete", "construction", "volume"],
     seo: {
       definition:

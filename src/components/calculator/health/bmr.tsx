@@ -21,8 +21,8 @@ type Formula = "mifflin" | "harris" | "katch" | "cunningham";
 const FORMULAS: { value: Formula; label: string }[] = [
   { value: "mifflin", label: "Mifflin-St Jeor" },
   { value: "harris", label: "Harris-Benedict (revised)" },
-  { value: "katch", label: "Katch-McArdle (uses body fat %)" },
-  { value: "cunningham", label: "Cunningham (uses body fat %)" },
+  { value: "katch", label: "Katch-McArdle / Cunningham 1991 REE (uses body fat %)" },
+  { value: "cunningham", label: "Cunningham 1980 BMR (uses body fat %)" },
 ];
 
 function UnitToggle<T extends string>({
@@ -279,7 +279,7 @@ export default function BMRCalculator() {
                     </td>
                   </tr>
                   <tr className={formula === "katch" ? "bg-accent/40" : ""}>
-                    <td className="px-3 py-2 font-medium">Katch-McArdle</td>
+                    <td className="px-3 py-2 font-medium">Katch-McArdle / 1991 REE</td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {isFinite(all.katch) ? fmtNum(all.katch, 0) : "—"}
                     </td>
@@ -288,7 +288,7 @@ export default function BMRCalculator() {
                     </td>
                   </tr>
                   <tr className={formula === "cunningham" ? "bg-accent/40" : ""}>
-                    <td className="px-3 py-2 font-medium">Cunningham</td>
+                    <td className="px-3 py-2 font-medium">Cunningham 1980 BMR</td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {isFinite(all.cunningham) ? fmtNum(all.cunningham, 0) : "—"}
                     </td>

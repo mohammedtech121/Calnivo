@@ -6,6 +6,7 @@ import {
   CALCULATOR_MAP,
   CATEGORY_META,
 } from "@/lib/calculators/registry";
+import { EDITORIAL_GUIDES } from "@/lib/calculators/editorial";
 import { NOINDEX_CALCULATOR_IDS } from "@/lib/calculators/indexability";
 import { Layout } from "@/components/layout/Layout";
 import { CalculatorSeoContent } from "@/components/calculator/CalculatorSeoContent";
@@ -45,10 +46,10 @@ export async function generateMetadata({
   // Use keyword-targeted seoTitle when available, otherwise fall back to short title.
   // Note: do NOT append " | Calnivo" here — the layout's title template handles that.
   // Appending it here causes a duplicate " | Calnivo | Calnivo" in the rendered title.
-  const titleTag = meta.seoTitle
-    ? meta.seoTitle
-    : `${meta.short} Calculator`;
-  const description = meta.description;
+  const editorial = EDITORIAL_GUIDES[id];
+  const titleTag =
+    editorial?.seoTitle || meta.seoTitle || `${meta.short} Calculator`;
+  const description = editorial?.metaDescription || meta.description;
   const url = `https://calnivocalc.com/calculators/${meta.id}`;
   const isNotReady = NOT_READY.has(id);
 
@@ -89,6 +90,7 @@ export default async function Page({
   const meta = CALCULATOR_MAP[id];
   if (!meta) notFound();
 
+  const editorial = EDITORIAL_GUIDES[id];
   const catMeta = CATEGORY_META[meta.category];
   const Icon = meta.icon;
 
@@ -128,11 +130,12 @@ export default async function Page({
     ],
   };
 
-  const faqLd = meta.seo?.faqs?.length
+  const faqItems = editorial?.faqs ?? meta.seo?.faqs ?? [];
+  const faqLd = faqItems.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: meta.seo.faqs.map((f) => ({
+        mainEntity: faqItems.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -206,10 +209,10 @@ export default async function Page({
               </span>
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
-                  {meta.seoTitle || meta.name}
+                  {editorial?.seoTitle || meta.seoTitle || meta.name}
                 </h1>
                 <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-brand-muted">
-                  {meta.description}
+                  {editorial?.metaDescription || meta.description}
                 </p>
               </div>
             </div>

@@ -23,6 +23,10 @@ export interface EditorialGuide {
   seoTitle: string;
   /** Recommended meta description. */
   metaDescription: string;
+  /** Optional page-specific answer-first formula overriding legacy registry text. */
+  answerFirstFormula?: string;
+  /** Optional page-specific answer-first worked example overriding legacy registry text. */
+  answerFirstExample?: string;
   /** Visitor-facing editorial sections rendered as server HTML. */
   sections: EditorialSection[];
   /** Verified worked examples and real-world edge cases. */

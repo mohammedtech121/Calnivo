@@ -444,15 +444,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Simple Interest",
     description:
-      "Compute simple and compound interest earned on a principal amount.",
+      "Estimate daily simple or compound interest between two dates using Actual/365, Actual/360, or Actual/Actual conventions, plus standard multi-year interest modes.",
     icon: Percent,
-    seoTitle: "Daily Interest Calculator Between Two Dates: Actual/365 and Actual/360",
+    seoTitle: "",
     keywords: ["interest", "simple", "earnings"],
     seo: {
       definition:
         "An interest calculator is a free online tool that computes simple and compound interest earned on a principal amount over time. Use it to estimate the growth of a savings deposit, certificate of deposit (CD), bond, or any interest-bearing account.",
       formula:
-        "Simple interest is I = P × r × t, where P is principal, r is the annual interest rate, and t is the time in years. Compound interest uses A = P × (1 + r/n)^(n × t), where n is the number of compounding periods per year, and total interest = A − P.",
+        "Daily simple interest between two dates: I = P × r × d ÷ denominator, where P is constant principal, r is the annual nominal rate as a decimal, d is the counted number of days in the interval, and the denominator is 365 (Actual/365) or 360 (Actual/360). For daily compounding on a fixed balance, A = P × (1 + r_d)^d.",
       howToUse: [
         "Enter the principal amount you're depositing or investing.",
         "Enter the annual interest rate as a percentage.",
@@ -461,7 +461,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Compare the simple-interest and compound-interest results side by side.",
       ],
       example:
-        "$10,000 invested at 5% annual interest compounded monthly for 10 years grows to $16,470.09 — earning $6,470.09 in compound interest. The same deposit with simple interest would earn only $5,000.",
+        "A constant $12,400 principal at an 8.75% simple annual rate over 46 elapsed days earns $136.74 under Actual/365 ($12,400 × 0.0875 × 46 ÷ 365) versus $138.64 under Actual/360 ($12,400 × 0.0875 × 46 ÷ 360) — a $1.90 difference caused solely by the day-count denominator.",
       faqs: [
         {
           q: "What is the difference between simple and compound interest?",
@@ -498,7 +498,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Simple: I = P × r × t, where P is principal, r is the annual rate (decimal), and t is years. Compound: A = P × (1 + r/n)^(n×t), where n is compounding periods per year. With monthly deposits PMT, add PMT × [((1+r/n)^(n×t) − 1)/(r/n)]. Total interest = A − P − total deposits.",
+          "Daily simple interest between two dates: I = P × r × d ÷ denominator, where P is constant principal, r is the annual nominal rate as a decimal, d is the counted number of days in the interval, and the denominator is 365 (Actual/365) or 360 (Actual/360). For daily compounding on a fixed balance, A = P × (1 + r_d)^d.",
         assumptions: [
           "The interest rate is the nominal annual rate, held constant for the entire period.",
           "Deposits are made at the end of each compounding period (ordinary annuity).",
@@ -528,7 +528,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.federalreserve.gov/faqs/interest_1447.htm",
         },
       ],
-      lastReviewed: "2026-12-10",
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -537,15 +537,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Loan Payment",
     description:
-      "General payment calculator for loans with flexible compounding options.",
+      "Estimate loan payments with flexible compounding and compare grace-period options including interest-only, capitalized-interest, interest-free and term-extension scenarios.",
     icon: Wallet,
-    seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
+    seoTitle: "Holidays Loan Payment Calculator with Grace Period: Compare Payment",
     keywords: ["payment", "installment"],
     seo: {
       definition:
         "A payment calculator is a free online tool that calculates the periodic payment for any loan based on principal, interest rate, number of periods, and compounding frequency. It handles flexible payment schedules — weekly, biweekly, monthly, quarterly, or annual — and any compounding convention.",
       formula:
-        "For periodic compounding, M = P × [r(1+r)^n] / [(1+r)^n − 1], where P is the principal, r is the periodic interest rate (annual rate ÷ periods per year), and n is the total number of payments. Total paid = M × n, and total interest = (M × n) − P.",
+        "Standard amortizing payment: M = B × i ÷ [1 − (1 + i)^(−n)], where B is the balance when regular repayment starts, i is the periodic interest rate (annual nominal rate ÷ payments per year), and n is the remaining number of payments. During a capitalized-interest grace period of g months with no payments, B = P × (1 + i)^g. During an interest-only grace period, monthly interest is P × i and principal remains P.",
       howToUse: [
         "Enter the loan principal amount.",
         "Enter the annual interest rate.",
@@ -554,7 +554,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Review the periodic payment, total interest, and total cost.",
       ],
       example:
-        "For a $15,000 loan at 8% APR repaid in 36 monthly payments, the monthly payment is $470.05, with total interest of $1,921.64 over the 3-year term and a total cost of $16,921.64.",
+        "An $18,000 loan at 7.2% nominal annual rate (i = 0.006/month) with a 6-month capitalized no-payment grace period grows to B = $18,657.80. Repaying over the remaining 54 months gives $405.53/mo; extending maturity so 60 full payments remain gives $371.21/mo. Paying interest-only during grace costs $108.00/mo and keeps principal at $18,000.",
       faqs: [
         {
           q: "How do you calculate monthly payment on a loan?",
@@ -582,6 +582,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "PMT calculator",
         "installment loan calculator",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -1076,15 +1077,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "UK Trading Tax",
     description:
-      "Estimate UK side-hustle and sole-trader tax. Compare the trading allowance with actual expenses and calculate incremental Income Tax and Class 4 NI.",
+      "Estimate UK side-hustle and sole-trader tax for 2026/27 and 2027/28. Compare the trading allowance with actual expenses and model incremental Income Tax and Class 4 NI.",
     icon: Landmark,
-    seoTitle: "UK Trading Allowance Tax Calculator: 2026/27 and 2027/28",
+    seoTitle: "",
     keywords: ["uk trading allowance", "side hustle tax", "sole trader tax", "uk tax"],
     seo: {
       definition:
         "A UK Trading Allowance Tax Calculator estimates the additional Income Tax and National Insurance on qualifying side-hustle, freelance or sole-trader income alongside employment income. Compare the £1,000 trading allowance (2026/27) or £3,000 (announced for 2027/28) with actual allowable expenses, and see the incremental tax for your UK region.",
       formula:
-        "Trading profit (allowance route) = max(0, receipts − allowance). Trading profit (expense route) = max(0, receipts − expenses). Incremental Income Tax = incomeTax(employment + tradingProfit) − incomeTax(employment). Class 4 NI = 6% on profits £12,570–£50,270 + 2% above. Personal Allowance tapers by £1 per £2 above £100,000.",
+        "Trading profit (allowance route) = max(0, gross receipts − trading allowance). Trading profit (expense route) = max(0, gross receipts − allowable expenses). Incremental Income Tax = incomeTax(employment + tradingProfit) − incomeTax(employment). Class 4 NI (2026/27) = 6% on profits £12,570–£50,270 + 2% above. Personal Allowance (£12,570) tapers by £1 per £2 above £100,000.",
       howToUse: [
         "Select the tax year (2026/27 or 2027/28) and UK region.",
         "Enter your employment (PAYE) income.",
@@ -1093,7 +1094,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Choose the deduction route (auto picks the lower profit).",
       ],
       example:
-        "Employment income £30,000 plus trading receipts £5,000 in 2026/27 (England). Trading allowance £1,000 gives a taxable profit of £4,000. Incremental Income Tax is £800 (20% marginal rate) and Class 4 NI is £0 (profit below £12,570), leaving £4,200 cash before operating costs (£3,200 taxable profit less tax and NI).",
+        "England, 2026/27: £30,000 PAYE salary plus £5,000 qualifying trading receipts using the £1,000 trading allowance gives £4,000 taxable trading profit. Incremental Income Tax is £800 (20% basic rate) and Class 4 NI is £0 (profit below £12,570), leaving £4,200 cash remaining before actual operating costs (£3,200 taxable profit less tax and NI).",
       faqs: [
         {
           q: "What is the UK trading allowance?",
@@ -1129,7 +1130,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Taxable trading profit = max(0, gross receipts − chosen deduction), where the deduction is either the trading allowance (£1,000 for 2026/27; £3,000 announced for 2027/28) or actual allowable expenses. Incremental Income Tax = incomeTax(employment + trading profit) − incomeTax(employment) using regional bands (England/Wales/NI three-band or Scotland six-band) with the £1 per £2 Personal Allowance taper above £100,000. Class 4 NI = 6% on trading profits from £12,570 to £50,270 plus 2% above £50,270. Taxable profit less tax & NI = trading profit − incremental Income Tax − Class 4 NI; cash left before operating costs = gross receipts − incremental Income Tax − Class 4 NI.",
+          "Trading profit (allowance route) = max(0, gross receipts − trading allowance). Trading profit (expense route) = max(0, gross receipts − allowable expenses). Incremental Income Tax = incomeTax(employment + tradingProfit) − incomeTax(employment). Class 4 NI (2026/27) = 6% on profits £12,570–£50,270 + 2% above. Personal Allowance (£12,570) tapers by £1 per £2 above £100,000.",
         assumptions: [
           "Employment income and trading profits are assessed in the same UK tax year using HMRC 2026/27 rates and Personal Allowance (£12,570).",
           "Both the allowance and actual expenses are deducted in a single code path and never stacked on the same income source.",
@@ -1165,7 +1166,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions",
         },
       ],
-      lastReviewed: "2026-12-25",
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -1261,15 +1262,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Interest Rate",
     description:
-      "Determine the nominal APR and APY of a loan from the payment and term.",
+      "Calculate the balance-weighted average interest rate across multiple loans or solve for the implied nominal APR and APY of a single loan from payment and term.",
     icon: Percent,
-    seoTitle: "Weighted Average Interest Rate Calculator for Multiple Loans",
+    seoTitle: "",
     keywords: ["rate", "apr", "apy", "interest rate"],
     seo: {
       definition:
         "An interest rate calculator is a free online tool that determines the nominal annual percentage rate (APR) and the annual percentage yield (APY) of a loan from the loan amount, monthly payment, and term. Use it to compare financing offers, evaluate the true cost of credit, and check that a quoted rate matches the actual payments.",
       formula:
-        "Solve for the monthly rate r in M = P × [r(1+r)^n] / [(1+r)^n − 1], where M is the monthly payment, P is the principal, and n is the number of months. The nominal APR = r × 12 (the rate lenders quote). The APY (effective annual rate, including monthly compounding) = (1 + r)^12 − 1. There is no closed-form solution — the rate is solved numerically (bisection plus Newton's method).",
+        "Balance-weighted average nominal interest rate = Σ(balanceᵢ × rateᵢ) ÷ Σ(balanceᵢ), using current outstanding principal balances and a consistent rate basis across all included loans (including 0% promotional balances when part of the debt portfolio). For solving an implied nominal APR from a single loan amount, payment, and term, use the APR solver tab.",
       howToUse: [
         "Enter the loan amount (principal).",
         "Enter the monthly payment you're making.",
@@ -1277,7 +1278,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Review the nominal APR (monthly rate × 12) and the APY (the true annual cost including compounding).",
       ],
       example:
-        "A $20,000 loan repaid with $482.83 monthly payments over 48 months has a nominal APR of about 7.42% and an APY of about 7.66%. This calculator solves for the implied rate from the loan amount, monthly payment, and term; it does not account for origination fees or closing costs that would raise the true cost of borrowing.",
+        "Three balances: $8,000 at 6.9% ($552/yr), $12,000 at 12.4% ($1,488/yr), and $5,000 at 0% ($0/yr). Total annualized interest is $2,040 across $25,000 of balances, so the weighted average rate is 8.16% — significantly higher than the misleading simple average of 6.43%.",
       faqs: [
         {
           q: "How do you calculate the interest rate on a loan?",
@@ -1305,6 +1306,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "interest rate converter",
         "nominal vs effective interest rate calculator",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -1312,15 +1314,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     name: "Sales Tax Calculator",
     category: "financial",
     short: "Sales Tax",
-    description: "Quickly add sales tax to any purchase amount.",
+    description: "Calculate checkout totals with sequential percentage discounts, fixed-dollar coupons and sales tax, or reverse a tax-included receipt back to pre-tax price.",
     icon: Receipt,
-    seoTitle: "Sales Tax and Discount Calculator: Final Price After Coupons",
+    seoTitle: "",
     keywords: ["sales tax", "vat", "purchase"],
     seo: {
       definition:
         "A sales tax calculator is a free online tool that adds sales tax (or VAT) to any purchase amount, or reverses a tax-included price to find the pre-tax amount. Use it to compute the final price at checkout across U.S. states, Canadian provinces, and VAT-charging countries.",
       formula:
-        "Total = amount × (1 + rate), where rate is the sales tax rate as a decimal (e.g., 7.25% = 0.0725). To reverse a tax-included total back to its pre-tax amount, divide the total by (1 + rate). The tax portion = total − pre-tax amount.",
+        "Sequential discount checkout: Price after discounts = P × (1 − d₁/100) × (1 − d₂/100) − fixed coupon (floored at $0). Estimated sales tax = taxable base × (tax rate ÷ 100), and final total = discounted price + sales tax. Sequential percentages multiply rather than add; whether coupons reduce the taxable base depends on local tax rules.",
       howToUse: [
         "Enter the purchase amount.",
         "Enter the sales tax rate as a percentage (e.g., 7.25 for California).",
@@ -1329,7 +1331,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Review the tax amount and the final total cost.",
       ],
       example:
-        "A $50 purchase in a state with 7.25% sales tax adds $3.63 in tax, for a total of $53.63. Reversing it: a $100 tax-included receipt at 8% sales tax breaks down to $92.59 of goods plus $7.41 of tax.",
+        "A $249 item with a 15% discount drops to $211.65 (−$37.35). A second 10% discount applies to $211.65, leaving $190.485 unrounded (−$21.165). Adding 8.25% sales tax on that discounted base gives approximately $206.20 when rounded at the final total (or $206.21 if the pre-tax price rounds to $190.49 first).",
       faqs: [
         {
           q: "How do I calculate sales tax on a purchase?",
@@ -1357,6 +1359,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Texas sales tax calculator",
         "combined state and local sales tax calculator",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
 
@@ -1461,15 +1464,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "health",
     short: "Calorie",
     description:
-      "Estimate daily calorie needs based on activity level and goals (TDEE).",
+      "Estimate maintenance calories (TDEE), build a cautious lean-bulk surplus and plan macronutrient targets adjusted from multi-week body-weight trends.",
     icon: Flame,
-    seoTitle: "Lean Bulk Calorie Calculator: Maintenance, Surplus and Macros",
+    seoTitle: "",
     keywords: ["calorie", "tdee", "diet", "energy"],
     seo: {
       definition:
         "A calorie calculator estimates how many calories you need each day based on your age, sex, height, weight, and activity level. It uses the Mifflin-St Jeor equation to compute your Total Daily Energy Expenditure (TDEE) for weight maintenance, loss, or gain.",
       formula:
-        "BMR (Mifflin-St Jeor): Men = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5. Women = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161. TDEE = BMR × activity factor (1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 very active, 1.9 extra active). Subtract ~500 kcal/day to lose about 1 lb per week.",
+        "Lean bulk target calories = estimated maintenance TDEE + chosen modest calorie surplus. TDEE = BMR × activity factor (using Mifflin-St Jeor: Men = 10×kg + 6.25×cm − 5×age + 5; Women = 10×kg + 6.25×cm − 5×age − 161). Macronutrient energy equivalence: protein = 4 kcal/g, carbohydrate = 4 kcal/g, fat = 9 kcal/g. Treat the starting estimate as a baseline to adjust from multi-week weight trends.",
       howToUse: [
         "Select your sex and enter your age, height, and current weight.",
         "Choose your daily activity level, from sedentary to extra active.",
@@ -1478,7 +1481,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Track your intake against the target using a food diary or app.",
       ],
       example:
-        "A 30-year-old male, 80 kg, 178 cm, with moderate activity: BMR = 10×80 + 6.25×178 − 5×30 + 5 = 800 + 1112.5 − 150 + 5 = 1767.5 kcal. TDEE = 1767.5 × 1.55 = 2739 kcal/day. To lose 1 lb/week, target ~2239 kcal/day.",
+        "An adult with an estimated maintenance intake of 2,450 kcal/day choosing a modest 200 kcal/day surplus starts at 2,650 kcal/day. For a 70 kg exercising adult, the ISSN protein reference range of 1.4–2.0 g/kg/day corresponds to 98–140 g of protein per day.",
       faqs: [
         {
           q: "How many calories should I eat a day?",
@@ -1514,7 +1517,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "BMR (Mifflin-St Jeor): men = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5; women = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161. TDEE = BMR × activity factor (1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 very active, 1.9 extra active). Weight-loss target = TDEE − 500 for ~1 lb/week; weight-gain target = TDEE + 500 for ~1 lb/week. Macros: protein 30%, carbs 40%, fat 30% of the target.",
+          "Lean bulk target calories = estimated maintenance TDEE + chosen modest calorie surplus. TDEE = BMR × activity factor (using Mifflin-St Jeor: Men = 10×kg + 6.25×cm − 5×age + 5; Women = 10×kg + 6.25×cm − 5×age − 161). Macronutrient energy equivalence: protein = 4 kcal/g, carbohydrate = 4 kcal/g, fat = 9 kcal/g. Treat the starting estimate as a baseline to adjust from multi-week weight trends.",
         assumptions: [
           "The Mifflin-St Jeor equation (1990) is the most accurate predictive formula for most adults, within about 10% of measured values.",
           "Body composition is average — very muscular or very lean people will be less accurately estimated.",
@@ -1548,7 +1551,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.niddk.nih.gov/bwp",
         },
       ],
-      lastReviewed: "2026-11-17",
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -1557,15 +1560,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "health",
     short: "Body Fat",
     description:
-      "Estimate body fat percentage using the U.S. Navy circumference method.",
+      "Estimate body fat percentage using the U.S. Navy circumference method (default) with height, waist, neck and hip measurements, plus an optional Covert Bailey tab.",
     icon: Activity,
-    seoTitle: "Body Fat Calculator Using the U.S. Navy Circumference Method",
+    seoTitle: "",
     keywords: ["body fat", "navy", "composition"],
     seo: {
       definition:
         "A body fat calculator estimates your body fat percentage using the U.S. Navy circumference method. By entering your neck, waist, and (for women) hip measurements along with height and sex, you get a fast, tape-measure-based alternative to DEXA scans and skinfold calipers.",
       formula:
-        "Navy method for men: %BF = 495 ÷ (1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)) − 450. For women: %BF = 495 ÷ (1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)) − 450. All measurements in cm. Healthy body fat is typically 10–20% for men and 18–28% for women.",
+        "U.S. Navy circumference method (cm): Men %BF = 495 ÷ [1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)] − 450. Women %BF = 495 ÷ [1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)] − 450. Waist is measured at the navel for men, and hip at the widest point for women. All circumference differences inside log10 must be positive.",
       howToUse: [
         "Select your biological sex — the formula differs for men and women.",
         "Enter your height in cm or inches.",
@@ -1574,7 +1577,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Results update as you type to show your body fat percentage and category.",
       ],
       example:
-        "For a man with waist 84 cm, neck 38 cm, height 178 cm: log10(46) = 1.6628 and log10(178) = 2.2504. %BF = 495 ÷ (1.0324 − 0.19077×1.6628 + 0.15456×2.2504) − 450 = 495 ÷ (1.0324 − 0.3171 + 0.3479) − 450 = 495 ÷ 1.0632 − 450 ≈ 15.6% body fat (fitness range).",
+        "For a man measuring 84 cm waist, 38 cm neck, and 178 cm height: log10(46) = 1.6628 and log10(178) = 2.2504. %BF = 495 ÷ (1.0324 − 0.19077 × 1.6628 + 0.15456 × 2.2504) − 450 ≈ 15.65% (displayed as 15.6%–15.7% depending on rounding).",
       faqs: [
         {
           q: "What is a good body fat percentage?",
@@ -1602,6 +1605,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "healthy body fat percentage",
         "army body fat calculator",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -1610,15 +1614,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "health",
     short: "BMR",
     description:
-      "Calculate your Basal Metabolic Rate — calories burned at complete rest.",
+      "Estimate basal metabolic rate and resting energy expenditure using the Cunningham 1980 BMR and 1991 REE lean-mass equations, plus other standard BMR models.",
     icon: HeartPulse,
-    seoTitle: "Cunningham BMR Calculator: Estimate Resting Needs from Lean Mass",
+    seoTitle: "",
     keywords: ["bmr", "metabolism", "resting"],
     seo: {
       definition:
         "A BMR calculator estimates your Basal Metabolic Rate — the number of calories your body burns at complete rest just to keep vital functions like breathing, circulation, and cell production running. BMR is the largest single component of your daily calorie burn and the starting point for any TDEE or calorie deficit plan.",
       formula:
-        "Mifflin-St Jeor (the most accurate formula for most people): Men = 10 × weight(kg) + 6.25 × height(cm) − 5 × age(yrs) + 5. Women = 10 × weight(kg) + 6.25 × height(cm) − 5 × age(yrs) − 161. The result is calories per day at rest. Multiply by an activity factor to estimate TDEE.",
+        "Cunningham 1980 BMR = 500 + 22 × LBM (kcal/day), where LBM is lean body mass in kg. The separate Cunningham 1991 REE equation (also known as Katch-McArdle) = 370 + 21.6 × FFM (kcal/day), where FFM is fat-free mass in kg. When derived from body fat %, LBM = body weight × (1 − body-fat fraction). BMR/REE must be multiplied by an activity factor to estimate TDEE.",
       howToUse: [
         "Select your sex (the formula constant differs).",
         "Enter your age in years.",
@@ -1627,7 +1631,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Results update as you type to show your daily BMR in calories.",
       ],
       example:
-        "For a 28-year-old female, 65 kg, 165 cm: BMR = 10×65 + 6.25×165 − 5×28 − 161 = 650 + 1031.25 − 140 − 161 = 1380 kcal/day at complete rest.",
+        "For a person with 62 kg of lean body mass: the Cunningham 1980 BMR equation gives 500 + (22 × 62) = 1,864 kcal/day, while the separate 1991 REE equation gives 370 + (21.6 × 62) = 1,709.2 kcal/day. Multiplied by an illustrative 1.45 activity factor, 1,864 kcal/day corresponds to ~2,703 kcal/day TDEE.",
       faqs: [
         {
           q: "What is a good BMR?",
@@ -1655,6 +1659,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "BMR calculator for men",
         "resting calorie burn",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -1714,15 +1719,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     name: "Pace Calculator",
     category: "health",
     short: "Pace",
-    description: "Compute your running pace, time or distance.",
+    description: "Plan a negative-split race schedule for 5K, 10K, half marathon or marathon, and compute running pace, finish time or distance in km and miles.",
     icon: Timer,
-    seoTitle: "Negative Split Pace Calculator for 5K, 10K, Half Marathon and Marathon",
+    seoTitle: "Marathon Negative Split Pace Calculator for 5K, 10K, Half Marathon and",
     keywords: ["pace", "running", "speed"],
     seo: {
       definition:
         "A pace calculator computes your running pace, total time, or distance covered based on the two values you enter. Whether you are training for a 5K, marathon, or simply tracking a jog, it converts between min/mi, min/km, mph, and km/h so you can hit your target splits.",
       formula:
-        "Pace = Time ÷ Distance. Time = Pace × Distance. Distance = Time ÷ Pace. To convert min/km to min/mi, multiply by 1.609; to convert min/mi to min/km, divide by 1.609. Speed in mph = 60 ÷ pace (min/mi).",
+        "Equal-half negative split plan: First-half time + Second-half time = Target finish time, with Second-half time < First-half time. Split pace = Segment time ÷ Segment distance. Because a time difference between halves (e.g., 1:00 faster) differs from a pace-per-unit or percentage difference, keep the split definition and distance unit (km or mi) explicit.",
       howToUse: [
         "Enter any two of distance, time, and pace.",
         "Choose your preferred units (miles or kilometers).",
@@ -1730,7 +1735,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Use the results to plan race splits or training runs.",
       ],
       example:
-        "A runner completes a 10K (6.21 miles) in 50 minutes. Pace = 50 ÷ 6.21 = 8.05 min/mi = 8:03 per mile, or 5:00 per kilometer. Equivalent speed = 60 ÷ 8.05 = 7.45 mph (12 km/h).",
+        "A 10K goal of 50:00 with a 1:00 time-based negative split assigns 25:30 to the first 5K (5:06/km) and 24:30 to the second 5K (4:54/km). Together the two halves sum to 50:00 exactly, with a 12-second-per-kilometre pace drop in the second half.",
       faqs: [
         {
           q: "What is a good running pace?",
@@ -1765,7 +1770,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Pace = total time ÷ distance. Total time = pace × distance. Distance = total time ÷ pace. Unit conversion uses the international mile (1 mile = 1.609344 km). Speed (mph) = 60 ÷ pace in min/mi; speed (km/h) = 60 ÷ pace in min/km.",
+          "Equal-half negative split plan: First-half time + Second-half time = Target finish time, with Second-half time < First-half time. Split pace = Segment time ÷ Segment distance. Because a time difference between halves (e.g., 1:00 faster) differs from a pace-per-unit or percentage difference, keep the split definition and distance unit (km or mi) explicit.",
         assumptions: [
           "Default pace, time, and distance modes assume even-split pacing with no stops, aid-station delays, or elevation changes.",
           "Race presets use standard road distances: 5K (5.0 km), 10K (10.0 km), half marathon (21.0975 km / 13.1094 mi), and marathon (42.195 km / 26.2188 mi).",
@@ -1792,7 +1797,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.nist.gov/pml/owm/metric-si/unit-conversion",
         },
       ],
-      lastReviewed: "2026-12-23",
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -2122,15 +2127,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "math",
     short: "Fraction",
     description:
-      "Add, subtract, multiply and divide fractions with step-by-step results.",
+      "Convert decimal inches to tape-measure fractions, add or subtract mixed feet-and-inches measurements, and solve general fraction arithmetic step by step.",
     icon: Divide,
-    seoTitle: "Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and More",
+    seoTitle: "More Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and",
     keywords: ["fraction", "ratio"],
     seo: {
       definition:
         "A fraction calculator is a free online tool that adds, subtracts, multiplies and divides fractions — including mixed numbers and improper fractions — and shows step-by-step results so you can follow the work. It's ideal for homework, recipes, carpentry, and any problem involving ratios.",
       formula:
-        "Addition/subtraction: find L = lcm(b, d) (the least common denominator), rewrite a/b as a×(L/b)/L and c/d as c×(L/d)/L, then add or subtract the numerators over L. Multiplication: (a/b)·(c/d) = (a·c)/(b·d). Division: (a/b) ÷ (c/d) = (a·d)/(b·c), provided c ≠ 0. The final fraction is reduced by gcd(numerator, denominator) and the sign is normalized to the numerator. Using b×d as a common denominator is valid but not necessarily the LCD; for 1/4 + 1/6 the LCD is 12, not 24.",
+        "Tape measure fraction conversion: separate whole inches from the decimal remainder, multiply the remainder by the chosen tape denominator d (e.g., 8, 16, 32, or 64), round to the nearest whole numerator, reduce by GCD, and carry into whole inches when the numerator reaches d. For feet-and-inches normalization, 12 in = 1 ft and 1 in = 25.4 mm exactly.",
       howToUse: [
         "Enter the first fraction's numerator and denominator (use a negative numerator for negative fractions).",
         "Pick an operation: add (+), subtract (−), multiply (×), or divide (÷).",
@@ -2139,7 +2144,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "If you divide by a fraction whose numerator is 0, the calculator shows a clear 'Cannot divide by zero' message.",
       ],
       example:
-        "Compute 1/2 × 2/3. Multiplication gives (1×2)/(2×3) = 2/6. Reduce by gcd(2,6) = 2 → 1/3. Decimal: 1 ÷ 3 ≈ 0.333333. The steps panel shows each multiplication and the reduction.",
+        "To convert 6.6875 inches to sixteenths: 0.6875 × 16 = 11, giving 6 11/16 in. Adding 37 7/16 in + 2 13/16 in yields 39 20/16 in, which carries and simplifies to 40 1/4 in. Rounding 0.70 in to sixteenths (0.70 × 16 = 11.2) yields 11/16 in (0.6875 in, difference 0.0125 in).",
       faqs: [
         {
           q: "How do I add fractions with unlike denominators?",
@@ -2172,6 +2177,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "mixed number calculator",
         "improper fraction calculator",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -2180,15 +2186,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "math",
     short: "Percentage",
     description:
-      "Solve common percentage problems: what is X% of Y, percent change, and more.",
+      "Calculate the combined effect of successive percentage increases and decreases, reverse multipliers to original values, and solve everyday percentage problems.",
     icon: Percent,
-    seoTitle: "Successive Percentage Change Calculator: Multiple Increases and Decreases",
+    seoTitle: "Decreases Successive Percentage Change Calculator: Multiple Increases and",
     keywords: ["percentage", "percent", "ratio"],
     seo: {
       definition:
         "A percentage calculator is a free online tool that solves the four most common percentage problems: what is X% of Y, X is what percent of Y, the percent change between two values, and increase or decrease a value by X%. Use it for discounts, tips, taxes, grades, and growth rates.",
       formula:
-        "To find X% of Y: result = (X ÷ 100) × Y. To find what percent X is of Y: % = (X ÷ Y) × 100. Percent change from X to Y = ((Y − X) ÷ X) × 100 — positive means increase, negative means decrease. To increase or decrease Y by X%: result = Y × (1 ± X/100).",
+        "Successive percentage change: Final value = Starting value × Π(1 + pᵢ/100), where increases use +pᵢ and decreases use −pᵢ. Combined net % change = (combined multiplier − 1) × 100%. To reverse a sequence of pure percentage changes, Original value = Final value ÷ combined multiplier. (Single-step % of Y and % change modes are also available.)",
       howToUse: [
         "Choose the mode that matches your problem: '% of value', '% of total', '% change', or '± %'.",
         "Enter the two values the mode asks for (e.g., the percentage X and the base value Y).",
@@ -2197,7 +2203,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "If you compute percent change from 0, the calculator shows '—' with a 'Starting value (X) must be non-zero' hint (dividing by zero is undefined).",
       ],
       example:
-        "What is 15% of 200? result = (15 ÷ 100) × 200 = 0.15 × 200 = 30. So 15% of 200 is 30. The steps panel also displays the decimal form (0.15) and the formula '(X ÷ 100) × Y = result'.",
+        "A $120 price increased by 20% rises to $144.00; decreasing that new price by 20% leaves $115.20 (multiplier 1.20 × 0.80 = 0.96, a −4% net change — not 0%). Similarly, $500,000 growing +8%, +6%, and +4% reaches $595,296 (+19.06% cumulative, not +18%).",
       faqs: [
         {
           q: "How do I calculate percentage increase?",
@@ -2238,7 +2244,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Percent of: X% of Y = (X/100) × Y. Is-what-percent: X is what % of Y = (X/Y) × 100. Percent change: ((new − old)/old) × 100, with a positive result meaning increase and negative meaning decrease. Increase/decrease by a percent: new = old × (1 ± X/100). All formulas divide by the original (starting) value, never the new value.",
+          "Successive percentage change: Final value = Starting value × Π(1 + pᵢ/100), where increases use +pᵢ and decreases use −pᵢ. Combined net % change = (combined multiplier − 1) × 100%. To reverse a sequence of pure percentage changes, Original value = Final value ÷ combined multiplier. (Single-step % of Y and % change modes are also available.)",
         assumptions: [
           "The starting value is non-zero when computing percent change (division by zero is undefined and returns '—').",
           "Values are real numbers — percentages of negative values are mathematically valid but rarely meaningful in context.",
@@ -2266,7 +2272,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.bls.gov/cpi/factsheets/percent-change-calculator.htm",
         },
       ],
-      lastReviewed: "2026-11-17",
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -2389,15 +2395,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "math",
     short: "Standard Deviation",
     description:
-      "Compute mean, variance and standard deviation for a set of numbers.",
+      "Combine group sample sizes, means and standard deviations into overall combined mean and SD without raw data, or compute statistics for raw number sets.",
     icon: Sigma,
-    seoTitle: "Combined Mean and Standard Deviation Calculator for Multiple Groups",
+    seoTitle: "Groups Combined Mean and Standard Deviation Calculator for Multiple",
     keywords: ["standard deviation", "variance", "statistics"],
     seo: {
       definition:
         "A standard deviation calculator is a free online tool that computes the mean, median, variance, standard deviation, range, and other descriptive statistics for a list of numbers. It reports both population (σ) and sample (s) standard deviation so you can choose the right one for your dataset.",
       formula:
-        "Mean μ = (Σxᵢ)/n. Population variance σ² = Σ(xᵢ − μ)² / n, population std dev σ = √σ². Sample variance s² = Σ(xᵢ − x̄)² / (n − 1), sample std dev s = √s². The sample formulas use n − 1 (Bessel's correction) to give an unbiased estimate when your data is a sample of a larger population. Coefficient of variation CV = (σ / μ) × 100%.",
+        "Combined mean: M = Σ(nᵢ × meanᵢ) ÷ N, where N = Σnᵢ. Combined sample variance: s² = Σ[(nᵢ − 1)sᵢ² + nᵢ(meanᵢ − M)²] ÷ (N − 1), and combined sample SD = √s². Combined population variance uses nᵢσᵢ² inside the sum and divides by N. Do not simply average group SDs or confuse combined overall SD with pooled within-group SD.",
       howToUse: [
         "Paste or type your data set, separated by spaces, commas, semicolons, or newlines.",
         "The calculator parses every numeric token, ignores non-numeric junk, and shows the count it used.",
@@ -2406,7 +2412,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Datasets up to 10,000 values are supported; anything beyond is ignored with a visible notice.",
       ],
       example:
-        "For the data set 2, 4, 4, 4, 5, 5, 7, 9: n = 8, sum = 40, mean μ = 5. Sum of squared deviations = (9+1+1+1+0+0+4+16) = 32. Population variance σ² = 32/8 = 4, so σ = 2. Sample variance s² = 32/7 ≈ 4.571, so s ≈ 2.138. The classic textbook example returns the textbook answer.",
+        "Group A (n = 10, mean = 72, s = 8) and Group B (n = 15, mean = 80, s = 6): N = 25, combined mean M = (720 + 1,200) ÷ 25 = 76.8. Within-group SS = 9×64 + 14×36 = 1,080; between-group SS = 10×(72−76.8)² + 15×(80−76.8)² = 384. Sample variance = 1,464 ÷ 24 = 61, so combined sample SD = √61 ≈ 7.81 (not the average 7.0).",
       faqs: [
         {
           q: "What is the difference between sample and population standard deviation?",
@@ -2446,7 +2452,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Mean μ = (Σxᵢ) / n. Population variance σ² = Σ(xᵢ − μ)² / n; population SD σ = √σ². Sample variance s² = Σ(xᵢ − x̄)² / (n − 1) (Bessel's correction); sample SD s = √s². Combined-groups pooled mean = Σ(nᵢ·x̄ᵢ) / N; pooled sample variance = Σ[(nᵢ − 1)sᵢ² + nᵢ(x̄ᵢ − x̄)²] / (N − 1); pooled population variance = Σ[nᵢσᵢ² + nᵢ(x̄ᵢ − x̄)²] / N.",
+          "Combined mean: M = Σ(nᵢ × meanᵢ) ÷ N, where N = Σnᵢ. Combined sample variance: s² = Σ[(nᵢ − 1)sᵢ² + nᵢ(meanᵢ − M)²] ÷ (N − 1), and combined sample SD = √s². Combined population variance uses nᵢσᵢ² inside the sum and divides by N. Do not simply average group SDs or confuse combined overall SD with pooled within-group SD.",
         assumptions: [
           "Inputs are parsed across spaces, commas, semicolons, pipes, tabs, or newlines; non-numeric tokens (such as spreadsheet column headers) are skipped automatically.",
           "Datasets are capped at 10,000 numeric values to keep browser computation instantaneous.",
@@ -2473,7 +2479,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
         },
       ],
-      lastReviewed: "2026-12-23",
+      lastReviewed: "2026-12-26",
     },
   },
 
@@ -2484,15 +2490,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "Age",
     description:
-      "Calculate exact age in years, months, days and total days lived.",
+      "Calculate your target retirement date from date of birth with explicit leap-day handling, plus exact age in years, months, days and total days lived.",
     icon: Cake,
-    seoTitle: "Retirement Age Calculator by Date of Birth: Find Your Target Date",
+    seoTitle: "",
     keywords: ["age", "birthday", "years"],
     seo: {
       definition:
         "An age calculator is a free online tool that calculates your exact age in years, months, and days from your date of birth. It also shows total days, weeks, and hours lived, plus a countdown to your next birthday.",
       formula:
-        "Age is calculated as the difference between two dates: age = age-at date − birth date. Years are counted as full 365-day cycles (plus leap days), months as full calendar-month cycles, and days as the remainder. Total days lived = (age-at date − birth date) in milliseconds ÷ 86,400,000.",
+        "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
       howToUse: [
         "Enter your date of birth in the 'Birth Date' field.",
         "Optionally change the 'Age At Date' to calculate age as of a past or future date (defaults to today).",
@@ -2500,7 +2506,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Review the totals below: total days, weeks, hours lived, and days until your next birthday.",
       ],
       example:
-        "If you were born on 1995-06-15 and today is 2026-11-17, your age is 31 years, 5 months and 5 days. You have lived 11,481 total days (approximately 1,640 weeks or 275,544 hours), and your next birthday is in 207 days.",
+        "A person born on 14 November 1967 who selects a personal target retirement age of 65 reaches that calendar milestone on 14 November 2032. By contrast, under current U.S. Social Security rules, someone born in 1965 has a statutory full retirement age of 67 (in 2032).",
       faqs: [
         {
           q: "How do I calculate my exact age?",
@@ -2541,7 +2547,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Age is computed by calendar subtraction: years = ageAtYear − birthYear, then borrow down for months and days (if ageAtMonth < birthMonth, borrow a year; if ageAtDay < birthDay, borrow a month from the previous month's last day). Total days = differenceInCalendarDays(ageAt, birth). Total weeks = floor(totalDays / 7). Total months = years × 12 + months. Leap days are counted by the calendar library, not estimated.",
+          "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
         assumptions: [
           "The Gregorian calendar is used throughout, including for dates before its 1582 introduction (proleptic Gregorian).",
           "Birth date and age-at date are both valid calendar dates (Feb 29 only exists in leap years).",
@@ -2571,7 +2577,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.iso.org/iso-8601-date-and-time-format.html",
         },
       ],
-      lastReviewed: "2026-11-17",
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -2728,15 +2734,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "Hours",
     description:
-      "Calculate hours worked between two times, including break deductions.",
+      "Calculate overnight shift hours across midnight with unpaid break deductions, decimal payroll hours and multi-shift weekly totals.",
     icon: Hourglass,
-    seoTitle: "Night Shift Hours Calculator for Overnight Shifts and Breaks",
+    seoTitle: "",
     keywords: ["hours", "work", "timesheet"],
     seo: {
       definition:
         "An hours calculator is a free work-hours calculator that totals the hours and minutes between a start time and end time, automatically deducting unpaid breaks so you can fill in a timesheet or payroll in seconds.",
       formula:
-        "Worked hours = (end time − start time) − break time. If end time is earlier than start time (overnight shift), 24 hours are added before subtracting. Decimal hours = total minutes ÷ 60; pay = decimal hours × hourly rate.",
+        "Elapsed overnight shift duration: if end time < start time, add 24 hours to end time before subtracting start time. Net paid hours = elapsed duration − qualifying unpaid breaks (paid short rest breaks are not deducted). Decimal hours = whole hours + (minutes ÷ 60). Clock-only math assumes standard 24-hour wall days without DST shifts.",
       howToUse: [
         "Enter your Start Time (clock-in) and End Time (clock-out) using the 12-hour or 24-hour picker.",
         "Enter unpaid Break Time (lunch or rest) to be deducted from the total.",
@@ -2745,7 +2751,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Optionally multiply decimal hours by your hourly rate to get gross pay.",
       ],
       example:
-        "Clock in at 08:30, clock out at 17:15, with a 45-minute lunch break. Elapsed = 8 hours 45 minutes; subtracting the break gives 8 hours 0 minutes worked, equal to 8.0 decimal hours. At $22/hr that is $176.00 gross for the day.",
+        "A night shift from 10:00 p.m. to 6:30 a.m. spans 8 hours 30 minutes across midnight. Deducting a 30-minute unpaid meal break leaves 8 hours 0 minutes (8.00 decimal hours). An 11:45 p.m. to 7:15 a.m. shift with a 20-minute unpaid break gives 7 hours 10 minutes (≈ 7.1667 decimal hours).",
       faqs: [
         {
           q: "How do I calculate work hours with breaks?",
@@ -2785,7 +2791,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Convert clock-in and clock-out times (00:00–23:59) to minutes since midnight. Elapsed minutes = end − start (plus 1,440 when end < start for overnight shifts). If break is unpaid, net worked minutes = max(0, elapsed − break minutes); if break is paid, net worked minutes = elapsed. Decimal hours = net worked minutes ÷ 60.",
+          "Elapsed overnight shift duration: if end time < start time, add 24 hours to end time before subtracting start time. Net paid hours = elapsed duration − qualifying unpaid breaks (paid short rest breaks are not deducted). Decimal hours = whole hours + (minutes ÷ 60). Clock-only math assumes standard 24-hour wall days without DST shifts.",
         assumptions: [
           "Every row represents a single shift strictly shorter than 24 hours.",
           "Break minutes are subtracted only when the break toggle is set to Unpaid.",
@@ -2812,7 +2818,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked",
         },
       ],
-      lastReviewed: "2026-12-23",
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -2821,15 +2827,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "GPA",
     description:
-      "Compute your grade point average across courses with credit weighting.",
+      "Calculate the future average GPA needed to raise your cumulative GPA across planned credits, or compute credit-weighted course GPA across your scale.",
     icon: GraduationCap,
-    seoTitle: "Raise Cumulative GPA Calculator: Find the Average You Need Next",
+    seoTitle: "",
     keywords: ["gpa", "grade", "school"],
     seo: {
       definition:
         "A GPA calculator computes your grade point average on a 4.0 scale by weighting each course's grade points by its credit hours and dividing by the total credits attempted, giving you an accurate semester or cumulative GPA.",
       formula:
-        "GPA = Σ(grade_point × credit_hours) ÷ Σ(credit_hours). On a 4.0 scale, A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0. Pluses add 0.3 and minuses subtract 0.3 (e.g. A− = 3.7, B+ = 3.3), except A+ which usually stays 4.0.",
+        "Credit-weighted GPA = total quality points ÷ total GPA credits, where quality points = grade point × credits. Required future average to reach a target cumulative GPA: Required GPA = [(target GPA × (current credits + future credits)) − (current GPA × current credits)] ÷ future credits. If the required average exceeds the maximum scale value (e.g., 4.0), the target is mathematically unreachable without more credits or grade replacement.",
       howToUse: [
         "For each course, enter the letter grade you received (A, A−, B+, etc.).",
         "Enter the credit hours for that course (typically 3 or 4).",
@@ -2838,7 +2844,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "To find cumulative GPA, combine every course across all terms in one list.",
       ],
       example:
-        "Three courses: A (4 credits) = 4.0 × 4 = 16.0 points; B+ (3 credits) = 3.3 × 3 = 9.9 points; C (3 credits) = 2.0 × 3 = 6.0 points. Total points = 31.9; total credits = 10; GPA = 31.9 ÷ 10 = 3.19.",
+        "With a 2.85 cumulative GPA across 60 credits (171 quality points), reaching a 3.20 GPA after 30 additional credits (90 total, requiring 288 quality points) needs 288 − 171 = 117 quality points ÷ 30 credits = 3.90 future GPA on a 4.0 scale.",
       faqs: [
         {
           q: "How is GPA calculated on a 4.0 scale?",
@@ -2871,6 +2877,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "GPA calculator with credits",
         "how to calculate GPA",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
   {
@@ -2972,15 +2979,15 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "Concrete",
     description:
-      "Estimate concrete volume needed for slabs, footing and columns in cubic yards.",
+      "Estimate concrete volume from square footage and slab thickness in cubic yards and bags, compare 4-inch vs 6-inch slabs and add a clearly labelled allowance.",
     icon: HardHat,
-    seoTitle: "Concrete Calculator with Square Footage: Slabs, Yards and Waste",
+    seoTitle: "",
     keywords: ["concrete", "construction", "volume"],
     seo: {
       definition:
         "A concrete calculator estimates the volume of concrete needed for slabs, footings, and columns in cubic yards, cubic feet and cubic meters — and tells you how many 60 lb or 80 lb bags to buy.",
       formula:
-        "Volume = length × width × depth (in feet) = cubic feet. Cubic yards = cubic feet ÷ 27 (because 1 yard³ = 27 ft³). Bags needed = cubic feet ÷ yield per bag (a 60 lb bag yields ~0.45 ft³; an 80 lb bag yields ~0.60 ft³). Always add 5–10% for spillage and uneven subgrade.",
+        "Slab concrete volume: Volume (ft³) = Area (sq ft) × (Thickness in inches ÷ 12). Cubic yards = Volume (ft³) ÷ 27. Planning total with user-selected allowance = Theoretical yd³ × (1 + allowance%). For bagged mix, divide cubic feet by the exact yield printed on the bag label (e.g., 0.60 ft³ for an 80-lb bag) and round up.",
       howToUse: [
         "Choose your shape: slab, footing, column (round), or column (square).",
         "Enter the dimensions in feet and inches (or meters if using metric).",
@@ -2989,7 +2996,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Use the bag count to order 60 lb or 80 lb pre-mixed bags from the home center.",
       ],
       example:
-        "A 10 ft × 10 ft patio slab, 4 inches (0.333 ft) thick: volume = 10 × 10 × 0.333 = 33.3 ft³ = 1.23 yd³. You need 56 eighty-pound bags (each yields 0.60 ft³). With a 10% waste margin, order about 62 bags.",
+        "A 1,000 sq ft slab at 4 inches thick (0.3333 ft) needs 333.33 ft³ = 12.35 yd³ theoretically (13.21 yd³ with a 7% allowance). At 6 inches thick (0.5 ft), the same 1,000 sq ft needs 500 ft³ = 18.52 yd³ theoretically (19.81 yd³ with a 7% allowance) — 50% more concrete.",
       faqs: [
         {
           q: "How many bags of concrete do I need?",
@@ -3022,6 +3029,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "ready mix concrete calculator",
         "concrete column calculator",
       ],
+      lastReviewed: "2026-12-26",
     },
   },
   {

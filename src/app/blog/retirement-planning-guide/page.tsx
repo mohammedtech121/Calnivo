@@ -219,8 +219,8 @@ export default function Article() {
         "url": "https://www.consumerfinance.gov/retirement/"
     },
     {
-        "name": "IRS Publication 590 — Individual Retirement Arrangements",
-        "url": "https://www.irs.gov/forms-pubs/about-publication-590"
+        "name": "IRS Publication 590-B — Distributions from IRAs",
+        "url": "https://www.irs.gov/publications/p590b"
     }
 ]}
         />

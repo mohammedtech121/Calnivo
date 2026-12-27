@@ -70,7 +70,7 @@ export default function SalaryCalculator() {
               onChange={(e) => setAdjustVacation(e.target.checked)}
               className="h-4 w-4 accent-[#FF6A00]"
             />
-            Subtract 2 weeks vacation + 10 holidays
+            Subtract 2 unpaid weeks
             <span className="text-xs text-brand-muted">
               ({adjustVacation ? "50 weeks/yr" : "52 weeks/yr"})
             </span>

@@ -24,6 +24,51 @@ import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
+export function computeCourseGpa<T extends { grade: string; credits: string }>(courses: T[], scaleMax: string, gradePoints: Record<string, number>) {
+  const computed = courses.map((c) => {
+    const cr = Math.max(0, parseNum(c.credits));
+    const gp = gradePoints[c.grade] ?? 0;
+    return { ...c, creditsNum: cr, gp, points: cr * gp };
+  });
+  const totalCredits = computed.reduce((s, c) => s + c.creditsNum, 0);
+  const totalPoints = computed.reduce((s, c) => s + c.points, 0);
+  const gpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
+  const scaleNum = parseNum(scaleMax) || 4.0;
+  const scaledGpa = scaleNum === 4.0 ? gpa : (gpa / 4.0) * scaleNum;
+  return { computed, totalCredits, totalPoints, gpa: isFinite(scaledGpa) ? scaledGpa : 0 };
+}
+
+export function computeRaiseGpa(
+  currentGpa: string | number,
+  completedCredits: string | number,
+  targetGpa: string | number,
+  plannedCredits: string | number,
+  scaleMax: string | number,
+) {
+  const raiseGmax = (typeof scaleMax === "number" ? scaleMax : parseNum(scaleMax)) || 4.0;
+  const raiseGc = typeof currentGpa === "number" ? currentGpa : parseNum(currentGpa);
+  const raiseCc = typeof completedCredits === "number" ? completedCredits : parseNum(completedCredits);
+  const raiseGt = typeof targetGpa === "number" ? targetGpa : parseNum(targetGpa);
+  const raiseCnew = typeof plannedCredits === "number" ? plannedCredits : parseNum(plannedCredits);
+  if (raiseCnew <= 0 || raiseCc < 0 || raiseGmax <= 0) return null;
+  if (raiseGc >= raiseGt) {
+    return { requiredGpa: 0, feasible: true, alreadyMet: true, maxAchievable: raiseGc, extraCredits: 0, rawExtraCredits: 0 };
+  }
+  const required = (raiseGt * (raiseCc + raiseCnew) - raiseGc * raiseCc) / raiseCnew;
+  const feasible = required <= raiseGmax;
+  const maxAchievable = (raiseGc * raiseCc + raiseGmax * raiseCnew) / (raiseCc + raiseCnew);
+  let rawExtraCredits = 0;
+  let extraCredits = 0;
+  if (raiseGt < raiseGmax) {
+    rawExtraCredits = (raiseCc * (raiseGt - raiseGc)) / (raiseGmax - raiseGt);
+    extraCredits = Math.ceil(Math.max(0, rawExtraCredits - 1e-12));
+  } else {
+    rawExtraCredits = Infinity;
+    extraCredits = Infinity;
+  }
+  return { requiredGpa: required, feasible, alreadyMet: false, maxAchievable, extraCredits, rawExtraCredits };
+}
+
 const GRADE_POINTS: Record<string, number> = {
   "A+": 4.0,
   A: 4.0,
@@ -67,21 +112,11 @@ export default function GpaCalculator() {
   const [plannedCredits, setPlannedCredits] = useState("15");
   const [raiseScaleMax, setRaiseScaleMax] = useState("4.0");
 
-  const computed = useMemo(() => {
-    return courses.map((c) => {
-      // Credits must be non-negative; clamp to 0 (defensive against "-3" / garbage input).
-      const credits = Math.max(0, parseNum(c.credits));
-      const gp = GRADE_POINTS[c.grade] ?? 0;
-      return { ...c, credits, gp, points: credits * gp };
-    });
-  }, [courses]);
-
-  const totalCredits = computed.reduce((s, c) => s + c.credits, 0);
-  const totalPoints = computed.reduce((s, c) => s + c.points, 0);
-  const gpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
+  const { computed, totalCredits, totalPoints, gpa: safeGpa } = useMemo(
+    () => computeCourseGpa(courses, scaleMax, GRADE_POINTS),
+    [courses, scaleMax],
+  );
   const scaleNum = parseNum(scaleMax) || 4.0;
-  const scaledGpa = scaleNum === 4.0 ? gpa : (gpa / 4.0) * scaleNum;
-  const safeGpa = isFinite(scaledGpa) ? scaledGpa : 0;
 
   // ── Raise GPA computation ──
   // Required GPA on planned future credits =
@@ -92,25 +127,10 @@ export default function GpaCalculator() {
   const raiseGt = parseNum(targetGpa);
   const raiseCnew = parseNum(plannedCredits);
 
-  const raiseResult = useMemo(() => {
-    if (raiseCnew <= 0 || raiseCc < 0 || raiseGmax <= 0) return null;
-    // Already at or above target
-    if (raiseGc >= raiseGt) {
-      return { requiredGpa: 0, feasible: true, alreadyMet: true, maxAchievable: raiseGc, extraCredits: 0 };
-    }
-    const required = (raiseGt * (raiseCc + raiseCnew) - raiseGc * raiseCc) / raiseCnew;
-    const feasible = required <= raiseGmax;
-    // Maximum achievable GPA after planned credits (all max grades)
-    const maxAchievable = (raiseGc * raiseCc + raiseGmax * raiseCnew) / (raiseCc + raiseCnew);
-    // Extra credits needed at max grade: Cextra = C × (Gt − Gc) / (Gmax − Gt)
-    let extraCredits = 0;
-    if (raiseGt < raiseGmax) {
-      extraCredits = raiseCc * (raiseGt - raiseGc) / (raiseGmax - raiseGt);
-    } else {
-      extraCredits = Infinity; // target equals or exceeds max — can't reach exactly
-    }
-    return { requiredGpa: required, feasible, alreadyMet: false, maxAchievable, extraCredits };
-  }, [raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax]);
+  const raiseResult = useMemo(
+    () => computeRaiseGpa(raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax),
+    [raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax],
+  );
 
   function addCourse() {
     setCourses((prev) => [
@@ -275,7 +295,7 @@ export default function GpaCalculator() {
                 </TableCell>
                 <TableCell className="text-center">{c.grade}</TableCell>
                 <TableCell className="text-right tabular-nums">
-                  {fmtNum(c.credits, 1)}
+                  {fmtNum(c.creditsNum, 1)}
                 </TableCell>
                 <TableCell className="text-center tabular-nums">
                   {fmtNum(c.gp, 1)}
@@ -395,7 +415,7 @@ export default function GpaCalculator() {
                     </div>
                     <div className="rounded-lg border border-brand bg-brand-canvas p-3">
                       <div className="text-xs font-medium text-brand-muted">
-                        Extra credits at max grade
+                        Whole credits at max grade
                       </div>
                       <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
                         {isFinite(raiseResult.extraCredits) ? fmtNum(raiseResult.extraCredits, 0) : "∞"}
@@ -410,7 +430,7 @@ export default function GpaCalculator() {
                   )}
                   <p className="mt-3 text-xs text-brand-muted">
                     Formula: Required GPA = [Target × (Completed + New) − Current × Completed] ÷ New.
-                    Extra credits at max grade assumes every future credit receives the scale maximum.
+                    Whole credits assume the highest grade in every future credit. We round the credits up and compare the unrounded GPA with the target. Check your school's rounding policy.
                   </p>
                 </>
               )}

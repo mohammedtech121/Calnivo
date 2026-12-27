@@ -259,12 +259,12 @@ export default function Article() {
           updatedDate="November 2026"
           sources={[
             {
-              name: "CFPB — Owning a home: mortgage basics",
-              url: "https://www.consumerfinance.gov/owning-a-home/mortgage-basics/",
+              name: "CFPB — Owning a home",
+              url: "https://www.consumerfinance.gov/owning-a-home/",
             },
             {
-              name: "Freddie Mac — 15-year vs 30-year mortgage",
-              url: "https://www.freddiemac.com/education/homeownership/understanding-mortgages/15-vs-30-year-mortgage",
+              name: "CFPB — How loan term affects mortgage costs",
+              url: "https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/",
             },
             {
               name: "FDIC — Mortgage payment basics",

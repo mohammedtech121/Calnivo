@@ -209,7 +209,7 @@ export default function PrivacyPage() {
               metadata (IP address, browser type, timestamp) for security and uptime purposes, as
               described in{" "}
               <a
-                href="https://www.netlify.com/privacy-policy/"
+                href="https://www.netlify.com/privacy/"
                 rel="noopener noreferrer"
                 target="_blank"
                 className="font-medium text-brand-accent-deep hover:underline"

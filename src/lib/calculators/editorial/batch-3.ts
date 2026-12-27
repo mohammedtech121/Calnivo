@@ -533,8 +533,8 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
     ],
     sources: [
       {
-        title: "University of Queensland - Statistics lecture, pooling standard deviations (for the distinct pooled-SD concept)",
-        url: "https://courses.smp.uq.edu.au/STAT1201/2010a/lectures/STAT1201-Lectures.pdf",
+        title: "NIST — Pooled standard deviation for two samples",
+        url: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm",
       },
       {
         title: "Duke University - Inference for Numerical Data (pooled SD context)",

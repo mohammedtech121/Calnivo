@@ -281,7 +281,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
     seoTitle: "Raise Cumulative GPA Calculator: Find the Average You Need Next",
     metaDescription: "Calculate the future average GPA needed to reach a target cumulative GPA. Include completed credits, planned credits and your institution’s grade-point scale.",
     answerFirstFormula: "Credit-weighted GPA = total quality points ÷ total GPA credits, where quality points = grade point × credits. Required future average to reach a target cumulative GPA: Required GPA = [(target GPA × (current credits + future credits)) − (current GPA × current credits)] ÷ future credits. If the required average exceeds the maximum scale value (e.g., 4.0), the target is mathematically unreachable without more credits or grade replacement.",
-    answerFirstExample: "With a 2.85 cumulative GPA across 60 credits (171 quality points), reaching a 3.20 GPA after 30 additional credits (90 total, requiring 288 quality points) needs 288 − 171 = 117 quality points ÷ 30 credits = 3.90 future GPA on a 4.0 scale.",
+    answerFirstExample: "A 2.85 GPA over 60 credits gives 171 quality points. To reach 3.20 after 30 more credits, you need 288 points in total. The remaining 117 points require a 3.90 average. At 4.0 throughout, the minimum is 26.25 credits, or 27 whole credits.",
     lastReviewed: "2026-12-26",
     sections: [
       {

@@ -291,8 +291,8 @@ export default function Article() {
               url: "https://www.fdic.gov/resources/deposit-insurance/",
             },
             {
-              name: "Federal Reserve — Truth in Savings Act",
-              url: "https://www.federalreserve.gov/boarddocs/supmanual/cch/tsa.pdf",
+              name: "eCFR — Truth in Savings (Regulation DD)",
+              url: "https://www.ecfr.gov/current/title-12/chapter-X/part-1030",
             },
           ]}
         />

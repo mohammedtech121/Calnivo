@@ -260,8 +260,8 @@ export default function Article() {
               url: "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-an-interest-rate-and-an-apr-en-135/",
             },
             {
-              name: "FTC — Understand how auto loans work",
-              url: "https://www.consumer.ftc.gov/articles/understanding-how-auto-loans-work",
+              name: "FTC — Financing or Leasing a Car",
+              url: "https://consumer.ftc.gov/articles/financing-or-leasing-car",
             },
           ]}
         />

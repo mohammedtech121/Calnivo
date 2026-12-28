@@ -266,8 +266,8 @@ export default function Article() {
               url: "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-apr-and-apy-en-135/",
             },
             {
-              name: "Federal Reserve — Truth in Lending Act overview",
-              url: "https://www.federalreserve.gov/boarddocs/supmanual/cch/tila.htm",
+              name: "eCFR — Truth in Lending (Regulation Z)",
+              url: "https://www.ecfr.gov/current/title-12/chapter-X/part-1026",
             },
           ]}
         />

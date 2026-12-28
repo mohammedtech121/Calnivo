@@ -195,12 +195,12 @@ export default function Article() {
           updatedDate="October 2026"
           sources={[
     {
-        "name": "CDC — About Adult BMI",
-        "url": "https://www.cdc.gov/healthyweight/assessing/bmi/adult_bmi/index.html"
+        "name": "CDC — Adult BMI Categories",
+        "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
     },
     {
-        "name": "WHO — BMI Classification",
-        "url": "https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle-body-mass-index-bmi"
+        "name": "WHO — Obesity and overweight",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
     }
 ]}
         />

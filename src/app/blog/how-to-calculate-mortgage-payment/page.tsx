@@ -212,8 +212,8 @@ export default function Article() {
           updatedDate="October 2026"
           sources={[
     {
-        "name": "CFPB — Mortgage Calculator Guide",
-        "url": "https://www.consumerfinance.gov/owning-a-home/mortgage-basics/"
+        "name": "CFPB — Owning a home",
+        "url": "https://www.consumerfinance.gov/owning-a-home/"
     },
     {
         "name": "Investopedia — Mortgage Payment Formula",

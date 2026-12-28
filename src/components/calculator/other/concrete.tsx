@@ -25,12 +25,69 @@ const BAG_YIELDS = [
 ];
 
 // Unit options for dimension entry
-const DIM_UNITS = [
-  { label: "in", toFt: 1 / 12 },
-  { label: "ft", toFt: 1 },
-  { label: "cm", toFt: 1 / 30.48 },
-  { label: "m", toFt: 1 / 0.3048 },
+export const DIM_UNITS = [
+  { label: "in", toFt: 1 / 12, fullLabel: "inches" },
+  { label: "ft", toFt: 1, fullLabel: "feet" },
+  { label: "cm", toFt: 1 / 30.48, fullLabel: "centimeters" },
+  { label: "m", toFt: 1 / 0.3048, fullLabel: "meters" },
 ];
+
+export type ConcreteInput = {
+  shape: Shape;
+  length: string;
+  width: string;
+  depth: string;
+  diameter: string;
+  height: string;
+  quantity: string;
+  unit: string;
+  bagIdx: number;
+  waste: string;
+};
+
+export function computeConcrete(input: ConcreteInput) {
+  const unitMeta = DIM_UNITS.find((u) => u.label === input.unit) ?? DIM_UNITS[1];
+  const toFt = unitMeta.toFt;
+  const wastePct = Math.max(0, parseNum(input.waste));
+  const qty = Math.max(1, Math.round(parseNum(input.quantity)));
+  const L = Math.max(0, parseNum(input.length) * toFt);
+  const W = Math.max(0, parseNum(input.width) * toFt);
+  const D = Math.max(0, parseNum(input.depth) * toFt);
+  const dia = Math.max(0, parseNum(input.diameter) * toFt);
+  const h = Math.max(0, parseNum(input.height) * toFt);
+  let cf = 0;
+  if (input.shape === "slab" || input.shape === "footing") {
+    cf = L * W * D;
+  } else if (input.shape === "area") {
+    cf = Math.max(0, parseNum(input.length)) * D;
+  } else if (input.shape === "column") {
+    cf = L * W * h;
+  } else if (input.shape === "hole") {
+    cf = Math.PI * (dia / 2) ** 2 * h;
+  }
+  if (!isFinite(cf)) cf = 0;
+  const cubicFeet = Math.max(0, cf * qty);
+  const cubicYards = cubicFeet / 27;
+  const cubicYardsWithWaste = cubicYards * (1 + wastePct / 100);
+  const cubicMeters = cubicFeet * 0.0283168;
+  const bagYield = BAG_YIELDS[input.bagIdx]?.cubicFeet ?? 0.6;
+  const bagsExact = bagYield > 0 ? cubicFeet / bagYield : 0;
+  const bagsWithWaste = bagsExact * (1 + wastePct / 100);
+  const bagsRounded = Math.max(0, Math.ceil(bagsWithWaste));
+  return {
+    qty,
+    wastePct,
+    depthLabel: `Thickness (${unitMeta.fullLabel})`,
+    cubicFeet,
+    cubicYards,
+    cubicYardsWithWaste,
+    cubicMeters,
+    bagYield,
+    bagsExact,
+    bagsWithWaste,
+    bagsRounded,
+  };
+}
 
 export default function ConcreteCalculator() {
   const [shape, setShape] = useState<Shape>("slab");
@@ -44,44 +101,33 @@ export default function ConcreteCalculator() {
   const [bagIdx, setBagIdx] = useState<number>(2); // 80lb default
   const [waste, setWaste] = useState<string>("5");
 
-  const toFt = DIM_UNITS.find((u) => u.label === unit)?.toFt ?? 1;
-  const wastePct = Math.max(0, parseNum(waste));
-
-  const vol = useMemo(() => {
-    const qty = Math.max(1, Math.round(parseNum(quantity)));
-    // Dimensions must be non-negative; clamp to 0 (defensive against negative
-    // inputs that would otherwise produce negative volumes / bag counts).
-    const L = Math.max(0, parseNum(length) * toFt);
-    const W = Math.max(0, parseNum(width) * toFt);
-    const D = Math.max(0, parseNum(depth) * toFt);
-    const dia = Math.max(0, parseNum(diameter) * toFt);
-    const h = Math.max(0, parseNum(height) * toFt);
-    let cf = 0;
-    if (shape === "slab" || shape === "footing") {
-      cf = L * W * D;
-    } else if (shape === "area") {
-      // Direct square-footage mode: L is total area in sq ft (already
-      // converted to ft² via the unit selector for m² → ft²), D is
-      // thickness in ft. Volume = area × thickness.
-      cf = L * D;
-    } else if (shape === "column") {
-      // square column: L x W x h
-      cf = L * W * h;
-    } else if (shape === "hole") {
-      // round hole / cylindrical column: π × (dia/2)² × h
-      cf = Math.PI * (dia / 2) ** 2 * h;
-    }
-    if (!isFinite(cf)) cf = 0;
-    return { cubicFeet: cf * qty, qty };
-  }, [shape, length, width, depth, diameter, height, quantity, toFt]);
-
-  const cubicFeet = Math.max(0, vol.cubicFeet);
-  const cubicYards = cubicFeet / 27;
-  const cubicMeters = cubicFeet * 0.0283168;
-  const bagYield = BAG_YIELDS[bagIdx]?.cubicFeet ?? 0.6;
-  const bagsExact = bagYield > 0 ? cubicFeet / bagYield : 0;
-  const bagsWithWaste = bagsExact * (1 + wastePct / 100);
-  const bagsRounded = Math.max(0, Math.ceil(bagsWithWaste));
+  const calc = useMemo(
+    () =>
+      computeConcrete({
+        shape,
+        length,
+        width,
+        depth,
+        diameter,
+        height,
+        quantity,
+        unit,
+        bagIdx,
+        waste,
+      }),
+    [shape, length, width, depth, diameter, height, quantity, unit, bagIdx, waste],
+  );
+  const {
+    wastePct,
+    depthLabel,
+    cubicFeet,
+    cubicYards,
+    cubicYardsWithWaste,
+    cubicMeters,
+    bagsExact,
+    bagsRounded,
+  } = calc;
+  const ydDecimals = shape === "area" ? 2 : 3;
 
   return (
     <div className="space-y-6">
@@ -170,7 +216,7 @@ export default function ConcreteCalculator() {
                   className="tabular-nums"
                 />
               </Field>
-              <Field label="Thickness (inches)">
+              <Field label={depthLabel}>
                 <TextInput
                   type="number"
                   inputMode="decimal"
@@ -272,8 +318,8 @@ export default function ConcreteCalculator() {
             sub={`${BAG_YIELDS[bagIdx].label} · incl. ${wastePct}% waste`}
           />
           <ResultCard
-            label="Volume"
-            value={`${fmtNum(cubicYards, 3)} yd³`}
+            label={shape === "area" ? "Volume before waste" : "Volume"}
+            value={`${fmtNum(cubicYards, ydDecimals)} yd³`}
             sub={`${fmtNum(cubicFeet, 2)} cu ft · ${fmtNum(cubicMeters, 3)} m³`}
             highlight={false}
           />
@@ -295,11 +341,23 @@ export default function ConcreteCalculator() {
                 </td>
               </tr>
               <tr className="border-t border-brand">
-                <td className="px-3 py-2 text-brand-ink">Cubic yards</td>
+                <td className="px-3 py-2 text-brand-ink">
+                  {shape === "area" ? "Cubic yards before waste" : "Cubic yards"}
+                </td>
                 <td className="px-3 py-2 text-right font-semibold tabular-nums text-brand-ink">
-                  {fmtNum(cubicYards, 3)} yd³
+                  {fmtNum(cubicYards, ydDecimals)} yd³
                 </td>
               </tr>
+              {shape === "area" && (
+                <tr className="border-t border-brand">
+                  <td className="px-3 py-2 text-brand-ink">
+                    Cubic yards with {wastePct}% waste
+                  </td>
+                  <td className="px-3 py-2 text-right font-semibold tabular-nums text-brand-ink">
+                    {fmtNum(cubicYardsWithWaste, 2)} yd³
+                  </td>
+                </tr>
+              )}
               <tr className="border-t border-brand">
                 <td className="px-3 py-2 text-brand-ink">Cubic meters</td>
                 <td className="px-3 py-2 text-right font-semibold tabular-nums text-brand-ink">

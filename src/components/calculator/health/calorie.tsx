@@ -73,6 +73,53 @@ function UnitToggle<T extends string>({
   );
 }
 
+export function computeCalorieMacros(daily: number, weightKg: number, goal: string, proteinPerKgInput: number) {
+  const safeDaily = isFinite(daily) && daily > 0 ? daily : 0;
+  const safeWeight = isFinite(weightKg) && weightKg > 0 ? weightKg : 0;
+  if (goal === "lean-bulk") {
+    if (safeDaily <= 0 || safeWeight <= 0) {
+      return {
+        heading: "Macro split (custom)",
+        protein: { pct: 0, grams: 0, kcal: 0 },
+        carbs: { pct: 0, grams: 0, kcal: 0 },
+        fat: { pct: 0, grams: 0, kcal: 0 },
+      };
+    }
+    const rawP = isFinite(proteinPerKgInput) ? proteinPerKgInput : 2.0;
+    const pPerKg = Math.max(1.6, Math.min(2.2, rawP));
+    const proteinKcal = Math.min(safeDaily, safeWeight * pPerKg * 4);
+    const proteinG = proteinKcal / 4;
+    const fatKcal = Math.min(Math.max(0, safeDaily - proteinKcal), safeDaily * 0.25);
+    const fatG = fatKcal / 9;
+    const carbKcal = Math.max(0, safeDaily - proteinKcal - fatKcal);
+    const carbsG = carbKcal / 4;
+    const pct = (k: number) => Math.max(0, (k / safeDaily) * 100);
+    return {
+      heading: "Macro split (custom)",
+      protein: { pct: pct(proteinKcal), grams: proteinG, kcal: proteinKcal },
+      carbs: { pct: pct(carbKcal), grams: carbsG, kcal: carbKcal },
+      fat: { pct: pct(fatKcal), grams: fatG, kcal: fatKcal },
+    };
+  }
+  if (safeDaily <= 0) {
+    return {
+      heading: "Macro split (30 / 40 / 30)",
+      protein: { pct: 0, grams: 0, kcal: 0 },
+      carbs: { pct: 0, grams: 0, kcal: 0 },
+      fat: { pct: 0, grams: 0, kcal: 0 },
+    };
+  }
+  const proteinKcal = safeDaily * 0.3;
+  const carbKcal = safeDaily * 0.4;
+  const fatKcal = safeDaily * 0.3;
+  return {
+    heading: "Macro split (30 / 40 / 30)",
+    protein: { pct: 30, grams: proteinKcal / 4, kcal: proteinKcal },
+    carbs: { pct: 40, grams: carbKcal / 4, kcal: carbKcal },
+    fat: { pct: 30, grams: fatKcal / 9, kcal: fatKcal },
+  };
+}
+
 export default function CalorieCalculator() {
   const [age, setAge] = useState("30");
   const [gender, setGender] = useState<"male" | "female">("male");
@@ -113,20 +160,8 @@ export default function CalorieCalculator() {
 
   // Lean-bulk mode uses adjustable protein (g/kg), 25% fat, rest carbs.
   // Other modes use the fixed 30/40/30 split.
-  let proteinG: number, carbsG: number, fatG: number;
-  if (goal === "lean-bulk") {
-    const pPerKg = Math.max(1.6, Math.min(2.2, parseNum(proteinPerKg)));
-    proteinG = weightInKgVal * pPerKg;
-    const proteinKcal = proteinG * 4;
-    const fatKcal = daily * 0.25;
-    fatG = fatKcal / 9;
-    const carbKcal = Math.max(0, daily - proteinKcal - fatKcal);
-    carbsG = carbKcal / 4;
-  } else {
-    proteinG = (daily * 0.3) / 4;
-    carbsG = (daily * 0.4) / 4;
-    fatG = (daily * 0.3) / 9;
-  }
+  const macros = computeCalorieMacros(daily, weightInKgVal, goal, parseNum(proteinPerKg));
+  const pctDecimals = goal === "lean-bulk" ? 1 : 0;
 
   // Weekly weight change projection (approx 7700 kcal ≈ 1 kg fat)
   const weeklyKcal = delta * 7;
@@ -329,7 +364,7 @@ export default function CalorieCalculator() {
           {/* Macro split table */}
           <div className="mt-5">
             <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
-              Macro split (30 / 40 / 30)
+              {macros.heading}
             </div>
             <div className="overflow-hidden rounded-lg border border-brand">
               <table className="w-full text-sm">
@@ -344,32 +379,38 @@ export default function CalorieCalculator() {
                 <tbody className="divide-y divide-border text-brand-ink">
                   <tr>
                     <td className="px-3 py-2 font-medium">Protein</td>
-                    <td className="px-3 py-2 text-brand-muted">30%</td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtNum(proteinG, 0)} g
+                    <td className="px-3 py-2 text-brand-muted">
+                      {fmtNum(macros.protein.pct, pctDecimals)}%
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtNum(daily * 0.3, 0)} kcal
+                      {fmtNum(macros.protein.grams, 0)} g
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      {fmtNum(macros.protein.kcal, 0)} kcal
                     </td>
                   </tr>
                   <tr>
                     <td className="px-3 py-2 font-medium">Carbs</td>
-                    <td className="px-3 py-2 text-brand-muted">40%</td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtNum(carbsG, 0)} g
+                    <td className="px-3 py-2 text-brand-muted">
+                      {fmtNum(macros.carbs.pct, pctDecimals)}%
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtNum(daily * 0.4, 0)} kcal
+                      {fmtNum(macros.carbs.grams, 0)} g
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      {fmtNum(macros.carbs.kcal, 0)} kcal
                     </td>
                   </tr>
                   <tr>
                     <td className="px-3 py-2 font-medium">Fat</td>
-                    <td className="px-3 py-2 text-brand-muted">30%</td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtNum(fatG, 0)} g
+                    <td className="px-3 py-2 text-brand-muted">
+                      {fmtNum(macros.fat.pct, pctDecimals)}%
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtNum(daily * 0.3, 0)} kcal
+                      {fmtNum(macros.fat.grams, 0)} g
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      {fmtNum(macros.fat.kcal, 0)} kcal
                     </td>
                   </tr>
                 </tbody>

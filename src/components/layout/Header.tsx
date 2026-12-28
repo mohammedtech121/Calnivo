@@ -28,7 +28,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-brand bg-brand-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6 [&>button]:shrink-0">
         <Logo onClick={setHome} />
 
         {/* Desktop category nav */}
@@ -52,7 +52,7 @@ export function Header() {
         </nav>
 
         {/* Search */}
-        <div className="relative ml-auto w-full max-w-md">
+        <div className="relative ml-auto min-w-0 flex-1 max-w-md">
           <div
             className={cn(
               "flex items-center gap-2 rounded-xl border bg-white px-3 py-2 transition-all",
@@ -68,13 +68,13 @@ export function Header() {
               onFocus={() => setFocused(true)}
               onBlur={() => setTimeout(() => setFocused(false), 150)}
               placeholder={`Search ${CALCULATORS.length} calculators…`}
-              className="w-full bg-transparent text-sm text-brand-ink placeholder:text-brand-muted/70 outline-none"
+              className="min-w-0 flex-1 text-ellipsis bg-transparent text-sm text-brand-ink placeholder:text-brand-muted/70 outline-none"
             />
             {query && (
               <button
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setQuery("")}
-                className="text-brand-muted hover:text-brand-ink"
+                className="shrink-0 text-brand-muted hover:text-brand-ink"
                 aria-label="Clear search"
               >
                 <X className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function Header() {
 
           {/* Results dropdown */}
           {results.length > 0 && (
-            <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-xl border border-brand bg-white shadow-brand-lg">
+            <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-xl border border-brand bg-white shadow-brand-lg max-[481px]:left-auto max-[481px]:w-[calc(100vw-2rem)]">
               <ul className="max-h-80 overflow-y-auto scroll-thin py-1.5">
                 {results.map((r) => {
                   const Icon = r.icon;
@@ -115,7 +115,7 @@ export function Header() {
             </div>
           )}
           {focused && query && results.length === 0 && (
-            <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 rounded-xl border border-brand bg-white px-4 py-3 text-sm text-brand-muted shadow-brand-lg">
+            <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 rounded-xl border border-brand bg-white px-4 py-3 text-sm text-brand-muted shadow-brand-lg max-[481px]:left-auto max-[481px]:w-[calc(100vw-2rem)]">
               No calculators match &ldquo;{query}&rdquo;.
             </div>
           )}

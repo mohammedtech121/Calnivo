@@ -192,7 +192,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "How much house can I afford with a $5,000 monthly payment?",
-          a: "If taxes, insurance, and PMI add roughly $400–$700 per month, a $5,000 total payment supports about $650,000–$720,000 of loan principal at 6.5% on a 30-year mortgage. Lenders typically cap your total housing payment at 28% of gross monthly income.",
+          a: "At 6.5% for 30 years, $4,300–$4,600 in monthly principal and interest supports about $680,000–$728,000 in loan principal.",
         },
         {
           q: "Is it better to put 20% down on a house?",
@@ -238,8 +238,8 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       sources: [
         {
-          title: "CFPB — Owning a home: mortgage basics",
-          url: "https://www.consumerfinance.gov/owning-a-home/mortgage-basics/",
+          title: "CFPB — Owning a home",
+          url: "https://www.consumerfinance.gov/owning-a-home/",
         },
         {
           title: "CFPB — What is the difference between interest rate and APR?",
@@ -334,12 +334,12 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-an-interest-rate-and-an-apr-en-135/",
         },
         {
-          title: "CFPB — Understanding personal loans",
-          url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-loan-en-857/",
+          title: "CFPB — What is a personal installment loan?",
+          url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-installment-loan-en-2114/",
         },
         {
-          title: "FTC — Personal loans: what to know before you borrow",
-          url: "https://www.consumer.ftc.gov/articles/what-know-personal-loans",
+          title: "CFPB — Personal installment loan fees",
+          url: "https://www.consumerfinance.gov/ask-cfpb/do-personal-installment-loans-have-fees-en-2120/",
         },
       ],
       lastReviewed: "2026-11-17",
@@ -368,7 +368,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Review the monthly payment, total interest, and total cost of the loan.",
       ],
       example:
-        "For a $35,000 car with $5,000 down and a $3,000 trade-in at 6.0% APR for 60 months, the amount financed is $27,000. The monthly payment is $521.99, and total interest over 5 years is $4,319.40.",
+        "For a $35,000 car with $5,000 down, a $3,000 trade-in and 0% sales tax, the amount financed is $27,000. At 6.0% APR for 60 months, the monthly payment is $521.99 and total interest is $4,319.14. The total uses the unrounded monthly payment.",
       faqs: [
         {
           q: "What is a good APR for a car loan?",
@@ -427,8 +427,8 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       sources: [
         {
-          title: "FTC — Understanding how auto loans work",
-          url: "https://www.consumer.ftc.gov/articles/understanding-how-auto-loans-work",
+          title: "FTC — Financing or Leasing a Car",
+          url: "https://consumer.ftc.gov/articles/financing-or-leasing-car",
         },
         {
           title: "CFPB — Auto loan resources",
@@ -671,8 +671,8 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.consumerfinance.gov/consumer-tools/retirement/",
         },
         {
-          title: "SEC — Beginner's guide to saving and investing",
-          url: "https://www.investor.gov/introduction-investing/investing-basics",
+          title: "Investor.gov — Save and Invest",
+          url: "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest",
         },
       ],
       lastReviewed: "2026-11-17",
@@ -689,18 +689,18 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["amortization", "schedule", "breakdown"],
     seo: {
       definition:
-        "An amortization calculator is a free online tool that builds a full payment schedule showing how each payment splits between principal and interest, plus the remaining loan balance after each period. Use it to see exactly how much interest you'll pay each month, year, or over the life of any loan — and how extra payments change the schedule.",
+        "An amortization calculator shows how each scheduled payment splits between principal and interest and how the remaining loan balance changes each month.",
       formula:
-        "Each period: interest = remaining balance × periodic rate; principal = payment − interest; new balance = old balance − principal. The fixed payment is M = P × [r(1+r)^n] / [(1+r)^n − 1]. Extra payments apply directly to principal, shortening the term and reducing total interest.",
+        "Each period: interest = remaining balance × periodic rate; principal = payment − interest; new balance = old balance − principal. The fixed payment is M = P × [r(1+r)^n] / [(1+r)^n − 1]. This schedule assumes regular monthly payments only.",
       howToUse: [
         "Enter the loan amount.",
         "Enter the annual interest rate.",
-        "Enter the loan term in years or months.",
-        "Optionally add an extra monthly or one-time principal payment.",
-        "Review the amortization schedule by month or by year.",
+        "Enter the loan term in years.",
+        "Optionally enter the start date.",
+        "Review the monthly principal, interest and remaining balance.",
       ],
       example:
-        "A $200,000 loan at 6% interest over 30 years has a monthly payment of $1,199.10. The first payment splits into $1,000 of interest and $199.10 of principal. Adding $200 per month in extra principal pays off the loan in 252 months (about 21 years instead of 30) and saves roughly $79,100 in interest.",
+        "For a $200,000 loan at 6% over 30 years, the monthly payment is $1,199.10. The first payment covers $1,000 in interest and $199.10 in principal. In a separate calculation outside this tool, adding $200 to principal each month pays off the loan in 252 payments and saves $79,800.51 in interest.",
       faqs: [
         {
           q: "How is an amortization schedule calculated?",
@@ -746,13 +746,13 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Future value = P × (1+r)^t + PMT × [((1+r)^t − 1) / r], where P is the initial investment, PMT is the periodic contribution, r is the periodic return, and t is the number of periods. For monthly contributions, divide the annual return by 12 and multiply the years by 12.",
       howToUse: [
         "Enter your initial investment amount.",
-        "Enter your regular contribution amount and frequency (monthly or annually).",
+        "Enter your monthly contribution. Deposits are made at the end of each month.",
         "Enter the expected annual rate of return.",
         "Enter the time horizon in years.",
         "Review the future value, total contributions, and total investment growth.",
       ],
       example:
-        "$10,000 invested today plus $300 per month at an 8% annual return for 25 years grows to about $358,645 — $100,000 from contributions ($10K starting + $90K monthly) and $258,645 from investment growth.",
+        "Investing $10,000 today and $300 at the end of each month for 25 years at an 8% annual return compounded monthly gives $358,709.68. The initial deposit and monthly contributions total $100,000. Investment growth accounts for $258,709.68.",
       faqs: [
         {
           q: "What is a good return on investment?",
@@ -1064,8 +1064,8 @@ export const CALCULATORS: CalculatorMeta[] = [
           url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
         },
         {
-          title: "Federal Reserve — Saving and compound interest",
-          url: "https://www.federalreserve.gov/faqs/interest_1447.htm",
+          title: "Investor.gov — Compound Interest",
+          url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest",
         },
       ],
       lastReviewed: "2026-11-17",
@@ -1180,18 +1180,18 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["salary", "wage", "annual", "hourly"],
     seo: {
       definition:
-        "A salary calculator is a free online tool that converts your pay between hourly, daily, weekly, monthly, and annual amounts. Use it to compare job offers, calculate overtime pay, and see exactly what an hourly wage adds up to over a year.",
+        "Enter an hourly wage and weekly hours to estimate gross pay by day, week, two-week pay period, month and year.",
       formula:
-        "Annual salary = hourly rate × hours per week × weeks per year (typically 52). Monthly salary = annual ÷ 12. Weekly = hourly × hours per week. Daily = hourly × hours per day. For overtime, pay 1.5× the hourly rate for hours above 40 in a week under U.S. federal law.",
+        'Annual pay = hourly wage × hours per week × paid weeks. The default is 50 paid weeks. Clear "Subtract 2 unpaid weeks" to use 52. Monthly pay = annual pay ÷ 12.',
       howToUse: [
-        "Enter your hourly rate or annual salary.",
+        "Enter your hourly wage.",
         "Enter the number of hours you work per week.",
-        "Enter weeks worked per year (default is 52).",
-        "Optionally add overtime hours and the overtime rate.",
+        'Leave "Subtract 2 unpaid weeks" checked for 50 paid weeks.',
+        "Clear the checkbox to use 52 paid weeks.",
         "Review equivalent pay across all time periods.",
       ],
       example:
-        "A $25/hour wage working 40 hours per week for 52 weeks equals an annual salary of $52,000 — about $4,333.33 per month, $1,000 per week, and $200 per day. Adding 5 hours of overtime each week at time-and-a-half raises annual pay to $61,750.",
+        "At $25 per hour for 40 hours a week, gross pay is $50,000 for 50 paid weeks or $52,000 for 52 paid weeks. Separate overtime example outside the calculator: 5 additional hours a week at 1.5 times the hourly rate for 52 weeks bring annual pay to $61,750.",
       faqs: [
         {
           q: "How do I calculate my annual salary from an hourly rate?",
@@ -1220,17 +1220,17 @@ export const CALCULATORS: CalculatorMeta[] = [
         "monthly income calculator",
       ],
       resultGuide: [
-        "Every pay-period card shows the exact gross equivalent of the same annual earnings before taxes. At $25/hour for 40 hours/week across 52 weeks, annual gross pay is $52,000 — equal to $4,333.33/month, $2,000/biweekly pay period, $1,000/week, and $200/day.",
-        "Toggling the vacation and holiday adjustment shifts the calculation from 52 paid weeks to 50 weeks per year (subtracting 2 unpaid weeks). On a $25/hour rate at 40 hours/week, that drops annual gross earnings by $2,000 to $50,000 — a useful check for contractors and hourly workers who do not receive paid time off.",
-        "Overtime moves annual pay faster than most people expect because each extra hour is valued at 1.5× the base hourly rate. Adding 5 overtime hours per week at $25/hour adds $187.50/week — or $9,750/year across 52 weeks — bringing gross earnings to $61,750.",
+        "At $25 per hour for 40 hours, gross pay is $200 per workday, $1,000 per paid week and $2,000 per two paid weeks. Monthly pay averages $4,167 over a 50-week year or $4,333 over a 52-week year, rounded to whole dollars.",
+        "The checkbox removes two paid weeks. At $25 per hour and 40 hours per week, that reduces annual pay by $2,000. There is no separate holiday deduction.",
+        "Separate overtime illustration only. Five extra hours at $37.50 add $187.50 per week, or $9,750 over 52 weeks. The calculator applies one hourly rate to every hour.",
       ],
       method: {
         formula:
-          "Annual gross pay = hourly rate × hours per week × weeks per year (52 standard, or 50 when the unpaid-leave toggle is enabled). Monthly = annual ÷ 12. Biweekly = annual ÷ 26. Weekly = annual ÷ weeks. Daily = weekly ÷ 5 (standard five-day week). Overtime is converted using 1.5× the regular hourly rate for weekly hours above 40 when included.",
+          "Weekly pay = hourly wage × weekly hours. Daily pay = weekly pay ÷ 5. Biweekly pay = weekly pay × 2. Annual pay = weekly pay × 50 by default, or × 52 with the checkbox cleared. Monthly pay = annual pay ÷ 12.",
         assumptions: [
           "Inputs represent gross pay before federal, state, or local income taxes and payroll withholdings.",
           "Standard full-time schedules assume 5 workdays per week and 12 equal calendar months for monthly display.",
-          "Overtime follows the U.S. Fair Labor Standards Act (FLSA) default of 1.5× regular pay above 40 hours per workweek for non-exempt workers.",
+          "The calculator uses a single hourly rate. The separate overtime example assumes eligible hours paid at 1.5 times that rate.",
         ],
         excludes: [
           "Federal and state income tax, Social Security (6.2%), Medicare (1.45%), and local payroll taxes.",
@@ -1443,12 +1443,12 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       sources: [
         {
-          title: "CDC — About adult BMI",
-          url: "https://www.cdc.gov/bmi/adult-bmi/about/index.html",
+          title: "CDC — Adult BMI Categories",
+          url: "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
         },
         {
-          title: "CDC — Child and teen BMI",
-          url: "https://www.cdc.gov/bmi/child-bmi/about/index.html",
+          title: "CDC — Child and Teen BMI Categories",
+          url: "https://www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html",
         },
         {
           title: "WHO — BMI classification",
@@ -1903,12 +1903,12 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["conception", "pregnancy"],
     seo: {
       definition:
-        "A pregnancy conception calculator estimates the date your baby was likely conceived based on your due date, last menstrual period, or birth date. Because ovulation usually happens about 14 days before the next period, conception is estimated around that window.",
+        "This calculator estimates a possible conception date from a due date or birth date. The actual date can vary.",
       formula:
-        "Conception date ≈ LMP + 14 days (for a 28-day cycle). If you only know the due date: Conception ≈ Due Date − 38 weeks (because the due date is LMP + 40 weeks, and conception is ~LMP + 2 weeks). For cycles shorter or longer than 28 days, adjust by (cycle length − 28) days.",
+        "Estimated conception date ≈ due date or birth date minus 266 days (38 weeks). A birth date can give a less precise estimate because pregnancy length varies.",
       howToUse: [
-        "Enter either your due date, the first day of your last period, or your baby's birth date.",
-        "Optionally enter your average menstrual cycle length.",
+        "Choose Due date or Birth date.",
+        "Enter the selected date. If you know your last period and cycle length, use the Due Date Calculator first.",
         "Results update as you type to show the estimated conception date and fertile window.",
       ],
       example:
@@ -2602,7 +2602,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Use the result to plan deadlines, leases, project milestones or countdowns.",
       ],
       example:
-        "Adding 90 days to 2026-01-01 gives 2026-04-01 (not a leap year, so February has 28 days). The duration between 2025-03-14 and 2026-11-17 is 1 year, 8 months and 6 days, equal to 617 days or approximately 88 weeks.",
+        "Adding 90 days to 2026-01-01 gives 2026-04-01. From 2025-03-14 to 2026-11-17, excluding the start date, the duration is 613 days, or 87 weeks and 4 days. That is 1 year, 8 months and 3 days.",
       faqs: [
         {
           q: "How do I add days to a date?",
@@ -2844,7 +2844,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "To find cumulative GPA, combine every course across all terms in one list.",
       ],
       example:
-        "With a 2.85 cumulative GPA across 60 credits (171 quality points), reaching a 3.20 GPA after 30 additional credits (90 total, requiring 288 quality points) needs 288 − 171 = 117 quality points ÷ 30 credits = 3.90 future GPA on a 4.0 scale.",
+        "A 2.85 GPA over 60 credits gives 171 quality points. To reach 3.20 after 30 more credits, you need 288 points in total. The remaining 117 points require a 3.90 average. At 4.0 throughout, the minimum is 26.25 credits, or 27 whole credits.",
       faqs: [
         {
           q: "How is GPA calculated on a 4.0 scale?",
@@ -3192,14 +3192,14 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["conversion", "units", "convert"],
     seo: {
       definition:
-        "A unit conversion calculator instantly converts between units of length, weight, temperature, volume, area, speed and more — including metric ↔ imperial conversions for everyday tasks and engineering work.",
+        "Convert units of length, weight, temperature, volume and speed, including metric and imperial units.",
       formula:
         "Most conversions use a multiplicative factor: result = input × conversion_factor (e.g. 1 inch = 2.54 cm exactly). Temperature uses an offset: °F = °C × 9/5 + 32, °C = (°F − 32) × 5/9, K = °C + 273.15.",
       howToUse: [
-        "Pick the measurement type: length, weight, temperature, volume, area or speed.",
+        "Pick a category from Length, Weight, Temperature, Volume and Speed.",
         "Choose the unit you are converting from and enter the value.",
         "Choose the unit you are converting to.",
-        "Click Convert to see the result with full precision.",
+        "Read the result in To value (read-only). It updates automatically.",
         "Swap the units with one click to convert back.",
       ],
       example:

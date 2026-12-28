@@ -2,6 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { CALCULATOR_MAP } from "@/lib/calculators/registry";
 import { EDITORIAL_GUIDES } from "@/lib/calculators/editorial";
+import { parseRetirementAgeInput, computeRetirementDate } from "@/components/calculator/other/age";
+import { format, parse } from "date-fns";
 
 describe("Ticket 1 — remove nested footer buttons and hydration mismatch", () => {
   test("Logo renders a single Next.js Link home anchor with shrink-0 and focus styling", () => {
@@ -82,5 +84,32 @@ describe("Ticket 3 — Age calculator leap-day wording and FAQ parity", () => {
     );
     expect(faq).toBeDefined();
     expect(faq?.a).toBe(expectedFaqAnswer);
+  });
+});
+
+describe("Ticket 4 — retirement target age accepts positive whole years only", () => {
+  test("parseRetirementAgeInput rejects decimals, zero, negatives, blank, and non-numeric values", () => {
+    for (const invalid of ["65.5", "65.0", "0", "-5", "", "   ", "abc", "1e2", "65."]) {
+      const parsed = parseRetirementAgeInput(invalid);
+      expect(parsed.value).toBeNull();
+      expect(parsed.error).toBeTruthy();
+    }
+  });
+
+  test("parseRetirementAgeInput accepts positive whole years", () => {
+    expect(parseRetirementAgeInput("1")).toEqual({ value: 1, error: null });
+    expect(parseRetirementAgeInput("64")).toEqual({ value: 64, error: null });
+    expect(parseRetirementAgeInput(" 65 ")).toEqual({ value: 65, error: null });
+  });
+
+  test("computeRetirementDate preserves leap-day and normal whole-year dates and refuses decimals", () => {
+    const feb29 = parse("1964-02-29", "yyyy-MM-dd", new Date());
+    const nov14 = parse("1967-11-14", "yyyy-MM-dd", new Date());
+    expect(format(computeRetirementDate(feb29, 64)!, "yyyy-MM-dd")).toBe("2028-02-29");
+    expect(format(computeRetirementDate(feb29, 65)!, "yyyy-MM-dd")).toBe("2029-03-01");
+    expect(format(computeRetirementDate(nov14, 65)!, "yyyy-MM-dd")).toBe("2032-11-14");
+    expect(computeRetirementDate(feb29, 65.5)).toBeNull();
+    expect(computeRetirementDate(feb29, 0)).toBeNull();
+    expect(computeRetirementDate(feb29, -2)).toBeNull();
   });
 });

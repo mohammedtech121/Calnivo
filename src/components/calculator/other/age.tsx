@@ -15,7 +15,7 @@ import {
   ResultCard,
   TextInput,
 } from "@/components/calculator/CalculatorShell";
-import { fmtNum, parseNum } from "@/lib/format";
+import { fmtNum } from "@/lib/format";
 import { ResultActions } from "@/components/calculator/ResultActions";
 import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
@@ -30,6 +30,48 @@ const DOW = [
   "Friday",
   "Saturday",
 ];
+
+export function parseRetirementAgeInput(raw: string): {
+  value: number | null;
+  error: string | null;
+} {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return {
+      value: null,
+      error: "Enter a positive whole number of years (for example, 65).",
+    };
+  }
+  if (!/^\d+$/.test(trimmed)) {
+    return {
+      value: null,
+      error: "Enter a positive whole number of years only (decimals are not supported).",
+    };
+  }
+  const n = Number(trimmed);
+  if (!Number.isSafeInteger(n) || n < 1) {
+    return {
+      value: null,
+      error: "Enter a positive whole number of years (1 or greater).",
+    };
+  }
+  return { value: n, error: null };
+}
+
+export function computeRetirementDate(
+  birthDate: Date,
+  targetAgeYears: number,
+): Date | null {
+  if (!isValid(birthDate) || !Number.isSafeInteger(targetAgeYears) || targetAgeYears < 1) {
+    return null;
+  }
+  // In JavaScript, new Date(nonLeapYear, 1, 29) overflows to March 1.
+  return new Date(
+    birthDate.getFullYear() + targetAgeYears,
+    birthDate.getMonth(),
+    birthDate.getDate(),
+  );
+}
 
 function todayStr(): string {
   return format(new Date(), "yyyy-MM-dd");
@@ -122,20 +164,21 @@ export default function AgeCalculator() {
   }, [birth, ageAt]);
 
   // ── Retirement date computation ──
+  const retirementAgeValidation = useMemo(
+    () => parseRetirementAgeInput(retirementAge),
+    [retirementAge],
+  );
+
   const retireResult = useMemo(() => {
     if (!birth) return null;
     const b = parse(birth, "yyyy-MM-dd", new Date());
     if (!isValid(b)) return null;
-    const targetAge = parseNum(retirementAge);
-    if (targetAge <= 0) return null;
+    const targetAge = retirementAgeValidation.value;
+    if (targetAge === null) return null;
 
-    // Retirement date = DOB + targetAge calendar years.
-    // In JavaScript, new Date(nonLeapYear, 1, 29) overflows to March 1.
-    const retireDate = new Date(
-      b.getFullYear() + targetAge,
-      b.getMonth(),
-      b.getDate(),
-    );
+    // Retirement date = DOB + targetAge whole calendar years.
+    const retireDate = computeRetirementDate(b, targetAge);
+    if (!retireDate) return null;
 
     const today = ageAt ? parse(ageAt, "yyyy-MM-dd", new Date()) : new Date();
     if (!isValid(today)) return null;
@@ -167,7 +210,7 @@ export default function AgeCalculator() {
       alreadyReached,
       isLeapDayDob: b.getMonth() === 1 && b.getDate() === 29,
     };
-  }, [birth, retirementAge, ageAt]);
+  }, [birth, retirementAgeValidation.value, ageAt]);
 
   return (
     <div className="space-y-6">
@@ -301,15 +344,28 @@ export default function AgeCalculator() {
                   onChange={(e) => setBirth(e.target.value)}
                 />
               </Field>
-              <Field label="Target Retirement Age" hint="e.g. 65 for standard retirement">
+              <Field label="Target Retirement Age" hint="Whole years only (e.g. 65)">
                 <TextInput
                   type="number"
-                  inputMode="decimal"
+                  inputMode="numeric"
+                  min={1}
+                  step={1}
                   value={retirementAge}
                   onChange={(e) => setRetirementAge(e.target.value)}
                   placeholder="65"
+                  aria-invalid={Boolean(retirementAgeValidation.error)}
+                  aria-describedby={retirementAgeValidation.error ? "retirement-age-error" : undefined}
                   className="tabular-nums"
                 />
+                {retirementAgeValidation.error && (
+                  <p
+                    id="retirement-age-error"
+                    role="alert"
+                    className="mt-1.5 text-xs font-medium text-red-600"
+                  >
+                    {retirementAgeValidation.error}
+                  </p>
+                )}
               </Field>
             </div>
             <p className="mt-3 text-xs text-brand-muted">
@@ -358,7 +414,7 @@ export default function AgeCalculator() {
             </CalcCard>
           )}
 
-          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+          <ResultActions summaryText="Calnivo calculation result" disabled={!retireResult} />
         </>
       )}
 

@@ -35,3 +35,21 @@ describe("Ticket 1 — remove nested footer buttons and hydration mismatch", () 
     expect(header).not.toContain("[&>button]:shrink-0");
   });
 });
+
+describe("Ticket 2 — calculator search uses Next.js links with container focus management", () => {
+  test("Header search results render Link href=/calculators/<id> and clear/close on select", () => {
+    const header = readFileSync("src/components/layout/Header.tsx", "utf8");
+    expect(header).not.toContain("go(r.id)");
+    expect(header).not.toContain("setTimeout(() => setFocused(false), 150)");
+    expect(header).toContain("e.currentTarget.contains(e.relatedTarget");
+    expect(header).toContain("href={\`/calculators/\${r.id}\`}");
+    expect(header).toContain("setQuery(\"\");");
+    expect(header).toContain("setFocused(false);");
+  });
+
+  test("Header search keeps responsive dropdown alignment classes intact", () => {
+    const header = readFileSync("src/components/layout/Header.tsx", "utf8");
+    const matches = header.match(/max-\[481px\]:left-auto max-\[481px\]:w-\[calc\(100vw-2rem\)\]/g) || [];
+    expect(matches.length).toBe(2);
+  });
+});

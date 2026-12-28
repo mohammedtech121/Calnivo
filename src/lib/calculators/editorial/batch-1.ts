@@ -36,12 +36,12 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
         heading: "The tax-year and region selector changes the answer",
         paragraphs: [
           "For 2026/27, the standard Personal Allowance is £12,570 and it tapers by £1 for every £2 of adjusted net income above £100,000, reaching zero at £125,140. In England, Wales and Northern Ireland, the main income-tax bands differ from Scotland’s. Scottish taxpayers have six rate bands above the Personal Allowance: Starter, Basic, Intermediate, Higher, Advanced and Top. The 2026/27 Scottish rates are 19%, 20%, 21%, 42%, 45% and 48%, with thresholds published by HMRC. A page that lists only a 45% top rate is incomplete for the current Scottish table.",
-          "A transparent calculator makes tax residence and tax year visible in the result summary. Someone who moved between UK regions during a year, has non-savings income and savings income, or receives dividends may not fit a simplified “region” dropdown perfectly. The page can still be useful by explaining what it models and where the boundary lies. It should not imply that the region selection alone resolves residence, split-year treatment or every category of income.",
+          "You select the tax year and UK region (England, Scotland, Wales, or Northern Ireland) directly in the calculator inputs. Someone who moved between UK regions during a year, has non-savings income and savings income, or receives dividends may not fit a simplified “region” dropdown perfectly. The page can still be useful by explaining what it models and where the boundary lies. It should not imply that the region selection alone resolves residence, split-year treatment or every category of income.",
           "From 6 April 2027, the announced increase to £3,000 creates a useful forward-looking scenario, but a future-year amount should be tagged as announced or proposed according to the legislation status at the date the page is reviewed. Store effective dates with tax parameters, and show the source link next to the year. Do not use “2027/28 rate” as a timeless fact in prose that will remain live after legislation or guidance changes.",
         ],
       },
       {
-        heading: "Real-world cases the calculator should explain",
+        heading: "Real-world scenarios and edge cases",
         paragraphs: [
           "A delivery rider may have employment income from one job and separate app-based delivery receipts. Platform summaries can show gross fares, tips, bonuses and deductions in different fields. The person should not enter the net bank payout as gross trading receipts without checking what the payout represents. A useful explanation explains that the calculator cannot classify every payment stream and that platform statements, invoices and bank records should be reconciled before a tax return is prepared.",
           "A person who sells unwanted personal possessions is not automatically running a trade. A repeated activity with an intention to make profit may be different from occasional disposal of personal items, and capital-gains rules can be relevant to some disposals. Not every resale is trading income. Before entering proceeds from personal possessions, distinguish an occasional disposal from a repeated activity carried on with an intention to make profit. A concise explanation of this distinction is more useful than treating every resale receipt as side-business revenue.",
@@ -52,9 +52,9 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
       {
         heading: "A transparent result is more valuable than a single “tax owed” number",
         paragraphs: [
-          "A transparent result breakdown presents gross qualifying receipts, selected route, allowance or expense amount, taxable trading profit, baseline income-tax estimate, income-tax estimate with trading profit, incremental Income Tax and any modeled National Insurance as separate lines. If the tool calculates a cash remainder, the label should say whether it subtracts actual expenses, modeled tax or both. A user should be able to reproduce the result with a calculator and see which assumption changed it.",
-          "Include an “outside this estimate” list that is genuinely tailored: Class 2 NI if not modeled, student loan repayments, VAT registration and VAT accounting, pension contributions, benefits and childcare interactions, capital gains, partnership allocation, loss relief, other income and Self Assessment filing rules. Do not present this list as legal advice; use it to show the limits of the model. Link directly to the relevant HMRC guidance so users can investigate the issue that applies to them.",
-          "A transparent calculator distinguishes a numerical comparison from a recommendation. If a route appears to create lower taxable profit, say “the arithmetic is lower under this simplified comparison; check whether the route is available and whether the expenses are allowable”. This is a more responsible result than “we automatically choose the lower tax option”. It also makes the article more useful because it explains what a user should verify before acting.",
+          "The result breakdown shows trading receipts, the selected deduction route, taxable trading profit, total taxable income, tax with and without trading profit, marginal rate, Class 4 National Insurance, combined tax and NI on trading profit, taxable profit less tax and NI, and cash left before actual operating costs. A user should be able to reproduce the result with a calculator and see which assumption changed it.",
+          "Outside this simplified estimate are Class 2 NI, student loan repayments, VAT registration and accounting, pension contributions, benefits and childcare interactions, capital gains, partnership allocation, loss relief, other income, and Self Assessment filing rules. This list highlights model boundaries rather than legal advice, so check the linked HMRC guidance for rules that apply to your situation.",
+          "Auto mode compares the allowance and actual-expenses routes mathematically, but a lower simplified figure is not a tax recommendation. Check whether you qualify for the trading allowance and whether each claimed expense is allowable under HMRC rules before choosing a route.",
         ],
       },
     ],
@@ -299,7 +299,7 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
         heading: "Read each loan contribution before trusting the final percentage",
         paragraphs: [
           "A strong result breakdown lists each balance, rate, weight percentage, balance-times-rate contribution and included/excluded status. For a $25,000 portfolio, the $12,000 loan represents 48% of the balance, the $8,000 loan 32% and the $5,000 loan 20%. The 12.4% loan contributes the largest share of the annualized interest estimate. This breakdown tells users which balance has the greatest effect on the blended rate and helps catch an incorrectly entered value.",
-          "If a rate or balance is missing, do not silently treat it as zero. A blank rate is not the same as a confirmed 0% promotional loan. Ask the user to enter a rate or exclude that loan intentionally. If the total included balance is zero, the calculation is undefined; a transparent calculator explains why no weighted percentage can be returned rather than showing 0%.",
+          "Enter a positive balance and the actual interest rate for every loan you include—do not leave an unknown rate blank or assume it is 0% unless it is a confirmed promotional rate. Remove unused rows rather than keeping empty placeholders, because when total included balance is zero no weighted percentage is meaningful.",
           "Rounding should happen after the full weighted calculation. Rounding every loan contribution early can create small differences, especially when a portfolio has many small accounts. Preserve adequate precision internally and show a sensible number of decimal places. If comparing with a government consolidation program that rounds to a specified increment, show the raw weighted rate and the program’s rounded rate separately.",
         ],
       },
@@ -490,7 +490,7 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
       },
       {
         q: "Should the start date be included?",
-        a: "It depends on the contract. A standard date difference counts elapsed days between dates, but a lender may define the accrual start and posting dates differently. A transparent calculator displays its rule.",
+        a: "It depends on the contract. A standard date difference counts elapsed days between dates, but a lender may define the accrual start and posting dates differently. The calculator displays the active convention (Actual/365 Fixed, Actual/360, Actual/Actual ISDA, or 30/360) alongside the day count.",
       },
       {
         q: "Why is my payoff quote higher?",

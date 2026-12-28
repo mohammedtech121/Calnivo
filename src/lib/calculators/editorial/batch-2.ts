@@ -344,7 +344,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "Naming and source transparency",
         paragraphs: [
           "A page title is a methodological claim: visitors searching for one named formula should immediately see which method runs by default and which inputs it expects. Because the calculator defaults to the U.S. Navy circumference method, this guide focuses on the Navy equations, measurement landmarks, unit conversions, rounding behavior and limitations. Whenever you switch to the optional Covert Bailey tab, use its own circumference landmarks (in inches) and interpret the two estimates separately rather than treating them as the same formula.",
-          "Include the equation or a source link and name the author or organisation behind the method. If Calnivo uses a legacy formula while current service standards have changed, say so directly. This is more trustworthy than presenting an old circumference estimate as a current official military test.",
+          "This guide cites the source equations used by the calculator and notes that consumer circumference formulas are estimates rather than current official military body-composition assessments.",
         ],
       },
     ],
@@ -451,7 +451,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         paragraphs: [
           "After a race, compare planned and actual splits. Did the first half exceed the planned time? Did the second half become faster, or did fatigue slow the runner? A split table can reveal pacing drift that the final time alone does not show. If the first few kilometres were much quicker than planned, the runner can adjust training to practice restraint and even effort. If the second half was much faster and felt controlled, the next goal may involve a smaller pacing gap or a slightly faster target.",
           "Pacing strategy should be supported by training. Long runs, race-pace segments, tempo work and recovery sessions each have different purposes. A calculator cannot determine whether a runner has completed the necessary preparation or whether a target is safe. New pain, dizziness, chest symptoms or severe heat stress should not be pushed through to preserve a split target. Health and safety take precedence over an arbitrary pace plan.",
-          "The page can be made distinctive by showing a “plan vs actual” table where runners compare their race splits after finishing. That is more helpful than repeating a generic list of “start slow, finish fast”. A suitable tool lets a runner copy or print the planned splits, label every checkpoint clearly and state whether the second-half difference is in total time, pace seconds or percentage pace.",
+          "In the Negative Split Planner, the entered percentage defines how much longer the first half takes than the second half, and the results show first-half time and pace, second-half time and pace, total time, and the split difference. You can record your actual race splits alongside the planned targets using your watch or training log.",
         ],
       },
       {
@@ -507,7 +507,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       },
       {
         q: "Should I enter a time difference or a pace difference?",
-        a: "Use the input definition shown by the calculator. A 30-second difference between half-race times is not the same as a 2% faster pace. The result should show both split times and pace.",
+        a: "Use the input definition shown by the calculator. A 30-second difference between half-race times is not the same as a 2% faster pace. The Negative Split Planner displays both split times and pace per unit for each half.",
       },
       {
         q: "Can I use the calculator for miles and kilometres?",

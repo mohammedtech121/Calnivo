@@ -28,7 +28,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "The 1991 Cunningham REE equation is not the same calculation",
         paragraphs: [
           "The 1991 equation is REE = 370 + 21.6 × FFM, where FFM is fat-free mass in kilograms. At 62 kg FFM, the estimate is 370 + (21.6 × 62) = 1,709.2 kcal/day. This is not the same as the 1,864 kcal/day result produced by the 1980 BMR equation for the same lean-mass input. The difference is a direct result of different constants and the intended outcome label.",
-          "If Calnivo offers both equations, present them as separate options with full names and references. The result heading should say “Cunningham 1980 BMR estimate” or “Cunningham 1991 REE estimate”. Do not label both simply “Cunningham BMR”. If the calculator supports one equation only, state which one and remove copy that implies the other is available.",
+          "The calculator lists both equations separately in its comparison table: “Katch-McArdle / 1991 REE” and “Cunningham 1980 BMR”, alongside Mifflin-St Jeor and Harris-Benedict so you can compare the outputs directly.",
           "The word “lean body mass” and “fat-free mass” are sometimes used similarly in general nutrition explanations, but technical definitions can differ by context. A transparent calculator uses the term in the cited equation and define the value it expects. Do not imply that a user can enter muscle mass alone. Fat-free mass includes water, bone, organs and other non-fat tissue, not merely skeletal muscle.",
         ],
       },
@@ -68,8 +68,8 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "BMR, resting energy expenditure and total daily needs are different",
         paragraphs: [
           "Basal metabolic rate refers to energy use under tightly controlled basal conditions. Resting energy expenditure is measured under less restrictive resting conditions and can be somewhat different. Total daily energy expenditure adds movement, planned exercise, digestion and other energy expenditure. A Cunningham BMR or REE estimate is not automatically the number of calories a person should eat each day.",
-          "If Calnivo applies an activity multiplier, it should be shown as a separate modelling step: estimated resting or basal expenditure multiplied by an activity factor. The multiplier is a simplification, not a direct measurement of daily movement. Someone with a physically demanding job and structured training may not fit a generic label such as “moderately active” in the same way as a desk worker who exercises three evenings a week.",
-          "A useful explanation states what the live tool returns. If it calculates only Cunningham REE, do not add a “daily calorie target” label unless the application also performs the activity adjustment. If it calculates BMR and then TDEE, show each value separately. This naming precision is more important to visitors than adding another broad paragraph on metabolism.",
+          "The calculator displays estimated TDEE in a separate table by multiplying the selected resting or basal estimate by an activity factor. The multiplier is a simplification, not a direct measurement of daily movement. Someone with a physically demanding job and structured training may not fit a generic label such as “moderately active” in the same way as a desk worker who exercises three evenings a week.",
+          "This calculator returns the selected BMR/REE value as its primary result and displays estimated TDEE for each activity multiplier separately below it. Keeping those labels distinct helps avoid confusing basal energy expenditure with daily maintenance calories.",
         ],
       },
       {
@@ -313,7 +313,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       {
         heading: "Physical fit, kerf and tolerance are separate from the conversion",
         paragraphs: [
-          "A saw blade removes material; that removed width is called kerf. If a board must finish at a specific length, marking the line and cutting on the wrong side can shorten the piece by the blade width. The tape fraction calculator does not account for saw kerf unless a separate input and operation are implemented. A cut-list article should explain that the measurement to mark and the finished piece length may differ depending on the cutting setup.",
+          "A saw blade removes material; that removed width is called kerf. If a board must finish at a specific length, marking the line and cutting on the wrong side can shorten the piece by the blade width. This calculator does not include a saw-kerf input, so the measurement you mark and the finished piece length can differ by the blade width depending on which side of the line you cut.",
           "Wood can move with humidity, temperature and grain direction. A nominal measurement may not remain identical after milling, storage or finishing. Fitting clearance may be intentional for drawers, cabinet doors, flooring or joinery. Rounding a decimal to the nearest sixteenth should not be mistaken for a professional tolerance specification. The user must still verify the project’s drawing, material, tool calibration and fit requirements.",
           "For repeated parts, make a test cut or test assembly before processing every component. If a batch of ten pieces is each 1/32 inch too long, the error is repeated ten times. The calculator can standardize arithmetic, but it cannot detect a misaligned fence, bent tape hook, uneven reference edge or a layout mark drawn from the wrong datum. A useful content page makes this boundary explicit.",
         ],
@@ -502,7 +502,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         title: "A group with one sample",
-        body: "A group with n=1 does not have a conventional sample standard deviation because n − 1 is zero. A transparent calculator rejects this input for a sample-SD combination or ask for the appropriate population statistic if the data represent a full population.",
+        body: "A group with n=1 does not have a conventional sample standard deviation because n − 1 is zero. Choose Population SD when a group represents an entire population, or check that each sample group has at least two observations so the n − 1 denominator is defined.",
       },
     ],
     faqs: [
@@ -520,7 +520,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         q: "Should I use sample or population standard deviation?",
-        a: "Use the convention that matches the original group statistics and your data. A trustworthy calculation must identify whether group SD inputs are sample or population values.",
+        a: "Use the convention that matches the original group statistics and your data. Each group row in the Combined Groups tab lets you label its SD as Sample or Population, and the calculator flags a warning if you mix both types.",
       },
       {
         q: "Can I combine groups measured in different units?",

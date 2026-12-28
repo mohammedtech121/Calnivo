@@ -157,6 +157,85 @@ export function computeCalendarAge(birthRaw: string, ageAtRaw: string):
   };
 }
 
+function formatPartsIso(parts: CalendarDateParts): string {
+  return `${String(parts.year).padStart(4, "0")}-${String(parts.month).padStart(2, "0")}-${String(parts.day).padStart(2, "0")}`;
+}
+
+export function computeRetirementCountdown(
+  birthRaw: string,
+  targetAgeYears: number,
+  referenceDateRaw: string,
+): {
+  retireDateIso: string;
+  retireDate: string;
+  retireDow: string;
+  rYears: number;
+  rMonths: number;
+  rDays: number;
+  totalDaysRemaining: number;
+  alreadyReached: boolean;
+  isLeapDayDob: boolean;
+} | null {
+  const birthParts = parseCalendarDateParts(birthRaw);
+  const refParts = parseCalendarDateParts(referenceDateRaw);
+  if (
+    !birthParts ||
+    !refParts ||
+    !Number.isSafeInteger(targetAgeYears) ||
+    targetAgeYears < 1
+  ) {
+    return null;
+  }
+
+  const targetYear = birthParts.year + targetAgeYears;
+  const isLeapDayDob = birthParts.month === 2 && birthParts.day === 29;
+  const targetMonthMaxDay = new Date(
+    Date.UTC(targetYear, birthParts.month, 0),
+  ).getUTCDate();
+  const retireParts: CalendarDateParts =
+    birthParts.day > targetMonthMaxDay
+      ? { year: targetYear, month: 3, day: 1 }
+      : { year: targetYear, month: birthParts.month, day: birthParts.day };
+
+  const retireDateIso = formatPartsIso(retireParts);
+  const retireUtc = new Date(toUtcMs(retireParts));
+  const retireDow = DOW[retireUtc.getUTCDay()];
+  const MONTHS = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+  const retireDate = `${MONTHS[retireParts.month - 1]} ${retireParts.day}, ${retireParts.year}`;
+
+  const MS_PER_DAY = 86_400_000;
+  const totalDaysRemaining = Math.round(
+    (toUtcMs(retireParts) - toUtcMs(refParts)) / MS_PER_DAY,
+  );
+  const alreadyReached = totalDaysRemaining <= 0;
+
+  let rYears = 0;
+  let rMonths = 0;
+  let rDays = 0;
+  if (!alreadyReached) {
+    const remaining = computeCalendarAge(referenceDateRaw, retireDateIso);
+    if (!remaining || "error" in remaining) return null;
+    rYears = remaining.years;
+    rMonths = remaining.months;
+    rDays = remaining.days;
+  }
+
+  return {
+    retireDateIso,
+    retireDate,
+    retireDow,
+    rYears,
+    rMonths,
+    rDays,
+    totalDaysRemaining,
+    alreadyReached,
+    isLeapDayDob,
+  };
+}
+
 function todayStr(): string {
   return format(new Date(), "yyyy-MM-dd");
 }
@@ -213,46 +292,10 @@ export default function AgeCalculator() {
   );
 
   const retireResult = useMemo(() => {
-    if (!birth) return null;
-    const b = parse(birth, "yyyy-MM-dd", new Date());
-    if (!isValid(b)) return null;
+    if (!birth || !ageAt) return null;
     const targetAge = retirementAgeValidation.value;
     if (targetAge === null) return null;
-
-    // Retirement date = DOB + targetAge whole calendar years.
-    const retireDate = computeRetirementDate(b, targetAge);
-    if (!retireDate) return null;
-
-    const today = ageAt ? parse(ageAt, "yyyy-MM-dd", new Date()) : new Date();
-    if (!isValid(today)) return null;
-
-    // Time remaining until retirement
-    let rYears = retireDate.getFullYear() - today.getFullYear();
-    let rMonths = retireDate.getMonth() - today.getMonth();
-    let rDays = retireDate.getDate() - today.getDate();
-    if (rDays < 0) {
-      rMonths -= 1;
-      const prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-      rDays += prevMonthLastDay;
-    }
-    if (rMonths < 0) {
-      rYears -= 1;
-      rMonths += 12;
-    }
-
-    const totalDaysRemaining = differenceInCalendarDays(retireDate, today);
-    const alreadyReached = totalDaysRemaining <= 0;
-
-    return {
-      retireDate: format(retireDate, "MMM d, yyyy"),
-      retireDow: DOW[retireDate.getDay()],
-      rYears: Math.max(0, rYears),
-      rMonths: Math.max(0, rMonths),
-      rDays: Math.max(0, rDays),
-      totalDaysRemaining,
-      alreadyReached,
-      isLeapDayDob: b.getMonth() === 1 && b.getDate() === 29,
-    };
+    return computeRetirementCountdown(birth, targetAge, ageAt);
   }, [birth, retirementAgeValidation.value, ageAt]);
 
   return (

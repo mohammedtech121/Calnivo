@@ -213,7 +213,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       {
         heading: "How to verify a policy-based date",
         paragraphs: [
-          "When a user selects a country-specific public pension rule, link the rule to the official authority and show the source date. Record which birth-year cohort the rule applies to and whether the output represents earliest eligibility, normal pension age, full retirement age or an employer scheme date. These labels must not be shortened into one “retirement age” number.",
+          "The Retirement Age tab shows the date you reach your chosen age. To check when you can claim a pension, find the rule for your birth year on the pension authority’s website. Compare the earliest claim date with the date you qualify for full benefits. Your employer’s plan may use a different date.",
           "Because legislation and government guidance change over time, a calendar calculation stays valid even when statutory pension rules change. Always confirm eligibility dates and benefit rules directly with the relevant pension authority’s latest published guidance.",
         ],
       },
@@ -259,10 +259,14 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       },
       {
         q: "Can I calculate a target age of 62 or 65?",
-        a: "Yes, as a personal target if the calculator allows those values. Do not assume that the selected age is the statutory pension age for your country or scheme.",
+        a: "Yes. Enter 62 or 65 as your target age in the Retirement Age tab. The result is a personal milestone. Your pension scheme determines when you qualify for benefits.",
       },
     ],
     sources: [
+      {
+        title: "U.S. Naval Observatory — Leap Years",
+        url: "https://aa.usno.navy.mil/faq/leap_years",
+      },
       {
         title: "U.S. Social Security Administration - Retirement Age Calculator",
         url: "https://www.ssa.gov/benefits/retirement/planner/ageincrease.html",

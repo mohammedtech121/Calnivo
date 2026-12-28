@@ -2498,7 +2498,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       definition:
         "An age calculator is a free online tool that calculates your exact age in years, months, and days from your date of birth. It also shows total days, weeks, and hours lived, plus a countdown to your next birthday.",
       formula:
-        "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
+        "Add the target age in whole years to the date of birth. For a February 29 birthday, this calculator uses March 1 in non-leap years. Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
       howToUse: [
         "Enter your date of birth in the 'Birth Date' field.",
         "Optionally change the 'Age At Date' to calculate age as of a past or future date (defaults to today).",
@@ -2547,7 +2547,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
+          "Add the target age in whole years to the date of birth. For a February 29 birthday, this calculator uses March 1 in non-leap years. Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
         assumptions: [
           "The Gregorian calendar is used throughout, including for dates before its 1582 introduction (proleptic Gregorian).",
           "Birth date and age-at date are both valid calendar dates (Feb 29 only exists in leap years).",

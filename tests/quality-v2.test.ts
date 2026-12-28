@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { CALCULATOR_MAP } from "@/lib/calculators/registry";
+import { EDITORIAL_GUIDES } from "@/lib/calculators/editorial";
 
 describe("Ticket 1 — remove nested footer buttons and hydration mismatch", () => {
   test("Logo renders a single Next.js Link home anchor with shrink-0 and focus styling", () => {
@@ -51,5 +53,34 @@ describe("Ticket 2 — calculator search uses Next.js links with container focus
     const header = readFileSync("src/components/layout/Header.tsx", "utf8");
     const matches = header.match(/max-\[481px\]:left-auto max-\[481px\]:w-\[calc\(100vw-2rem\)\]/g) || [];
     expect(matches.length).toBe(2);
+  });
+});
+
+describe("Ticket 3 — Age calculator leap-day wording and FAQ parity", () => {
+  const expectedFormula =
+    "Add the target age in whole years to the date of birth. For a February 29 birthday, this calculator uses March 1 in non-leap years. Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).";
+  const expectedFaqAnswer =
+    "This calculator uses February 29 in leap years and March 1 in other years. Your pension provider may use a different rule.";
+
+  test("age.tsx result note matches March 1 rule and preserves statutory disclaimer", () => {
+    const ageSrc = readFileSync("src/components/calculator/other/age.tsx", "utf8");
+    expect(ageSrc).not.toContain("Feb 29 birthdays in non-leap target years roll to Feb 28.");
+    expect(ageSrc).toContain("For a February 29 birthday, the calculator uses March 1 in a non-leap target year.");
+    expect(ageSrc).toContain("It does not\n              determine pension or Social Security eligibility");
+  });
+
+  test("registry formula, method.formula, and editorial answerFirstFormula stay synchronized", () => {
+    expect(CALCULATOR_MAP.age.seo?.formula).toBe(expectedFormula);
+    expect(CALCULATOR_MAP.age.seo?.method?.formula).toBe(expectedFormula);
+    expect(EDITORIAL_GUIDES.age.answerFirstFormula).toBe(expectedFormula);
+    expect(CALCULATOR_MAP.age.seo?.formula).not.toContain("optional months");
+  });
+
+  test("February 29 FAQ uses approved March 1 wording from shared editorial source", () => {
+    const faq = EDITORIAL_GUIDES.age.faqs.find(
+      (f) => f.q === "What happens if I was born on February 29?",
+    );
+    expect(faq).toBeDefined();
+    expect(faq?.a).toBe(expectedFaqAnswer);
   });
 });

@@ -142,7 +142,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
   age: {
     seoTitle: "Retirement Age Calculator by Date of Birth: Find Your Target Date",
     metaDescription: "Calculate the calendar date you reach a chosen retirement age from your date of birth. Separate a personal target date from government pension eligibility and benefit rules.",
-    answerFirstFormula: "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
+    answerFirstFormula: "Add the target age in whole years to the date of birth. For a February 29 birthday, this calculator uses March 1 in non-leap years. Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
     answerFirstExample: "A person born on 14 November 1967 who selects a personal target retirement age of 65 reaches that calendar milestone on 14 November 2032. By contrast, under current U.S. Social Security rules, someone born in 1965 has a statutory full retirement age of 67 (in 2032).",
     lastReviewed: "2026-12-26",
     sections: [
@@ -243,7 +243,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       },
       {
         q: "What happens if I was born on February 29?",
-        a: "A non-leap target year has no February 29. The date returned depends on whether the calculation maps the anniversary to February 28 or March 1; legal and pension rules may specify their own convention.",
+        a: "This calculator uses February 29 in leap years and March 1 in other years. Your pension provider may use a different rule.",
       },
       {
         q: "What is the retirement age in the United States?",

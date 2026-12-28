@@ -353,7 +353,7 @@ export default function AgeCalculator() {
               )}
               <p className="mt-3 text-xs text-brand-muted">
                 Retirement date = Date of Birth + target age in calendar years.
-                Feb 29 birthdays in non-leap target years roll to Feb 28.
+                For a February 29 birthday, the calculator uses March 1 in a non-leap target year.
               </p>
             </CalcCard>
           )}

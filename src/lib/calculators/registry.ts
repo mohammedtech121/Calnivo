@@ -796,14 +796,12 @@ export const CALCULATORS: CalculatorMeta[] = [
       formula:
         "Future value adjusted for inflation = P × (1 + i)^t, where P is the original amount, i is the annual inflation rate, and t is the number of years. To find today's purchasing power of a future amount, divide by (1 + i)^t.",
       howToUse: [
-        "Enter the original dollar amount.",
-        "Enter the annual inflation rate (the long-term U.S. average is about 3%).",
-        "Enter the number of years.",
-        "Choose whether to compute future cost or present value.",
+        "Enter the amount, the number of years and an assumed annual inflation rate.",
+        "Compare Future Cost and Purchasing Power. Both results update as you change the inputs.",
         "Review the adjusted amount and the loss of purchasing power.",
       ],
       example:
-        "$100 in 2000 has the same buying power as about $181 in 2024, reflecting an average annual inflation rate of roughly 2.5%. Conversely, $100 today at 3% inflation will have the buying power of only about $74 in 10 years.",
+        "At a constant 3% annual inflation rate, a basket costing $100 today would cost $134.39 in 10 years. After the same 10 years, $100 in cash would buy what $74.41 buys today. These are projections using the rate you entered.",
       faqs: [
         {
           q: "How is inflation calculated?",
@@ -850,12 +848,12 @@ export const CALCULATORS: CalculatorMeta[] = [
       howToUse: [
         "Choose which variable to solve for: PV, FV, PMT, rate, or number of periods.",
         "Enter the known values for the other four variables.",
-        "Set the periodic interest rate and number of periods.",
-        "Optionally toggle beginning-of-period vs end-of-period payments.",
-        "Review the solved variable and the full TVM breakdown.",
+        "Use the same period for the rate, payments and number of periods. For monthly payments, divide the nominal annual percentage by 12.",
+        "Payments occur at the end of each period. Use a negative amount for cash you pay out.",
+        "Read the result for the selected variable and check the sign of each cash flow.",
       ],
       example:
-        "To save $50,000 over 10 years with a 7% annual return compounded monthly, you need to deposit about $289 per month. The $50,000 breaks down as roughly $34,685 in total contributions and $15,315 in investment growth.",
+        "To save $50,000 in 10 years, solve for PMT with PV = 0, FV = 50,000 and N = 120. For a 7% nominal annual return, enter 0.5833333333 as the monthly percentage. The result is −$288.88 per month. The minus sign represents money you deposit. Using the unrounded payment, deposits total $34,665.09 and growth accounts for $15,334.91.",
       faqs: [
         {
           q: "What is the time value of money?",
@@ -1672,14 +1670,14 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["ideal weight", "healthy weight"],
     seo: {
       definition:
-        "An ideal weight calculator estimates your healthy target body weight using several established formulas based on height and sex. It returns multiple reference values — Devine, Robinson, Miller, and Hamwi — so you can compare ranges rather than rely on a single number.",
+        "This calculator compares four adult weight estimates based on height and sex. The Devine, Robinson, Miller and Hamwi formulas use different assumptions. They cannot determine a healthy weight for an individual and are unsuitable for assessing children or teens.",
       formula:
         "Devine (most cited): Men = 50 kg + 2.3 kg per inch over 5 ft; Women = 45.5 kg + 2.3 kg per inch over 5 ft. Robinson: Men = 52 kg + 1.9 kg/in; Women = 49 kg + 1.7 kg/in. Miller: Men = 56.2 kg + 1.41 kg/in; Women = 53.1 kg + 1.36 kg/in. Hamwi: Men = 48 kg + 2.7 kg/in; Women = 45.5 kg + 2.2 kg/in.",
       howToUse: [
         "Select your biological sex.",
         "Enter your height in feet and inches or in centimeters.",
         "Results update as you type to show ideal weights from four formulas.",
-        "Compare the values and use the range as a healthy target zone.",
+        "Treat the results as reference values. A clinician can help interpret them in the context of your health.",
         "Adjust expectations for muscle mass, bone structure, and age.",
       ],
       example:
@@ -3044,7 +3042,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       definition:
         "A subnet calculator takes an IP address with CIDR notation (e.g. 192.168.1.1/24) and instantly returns the network address, broadcast address, subnet mask, wildcard mask and the range of usable host IPs.",
       formula:
-        "Subnet mask = 32-bit mask with the first `prefix` bits set to 1 (e.g. /24 → 255.255.255.0). Network address = IP AND mask. Broadcast address = network OR NOT(mask). Total hosts = 2^(32 − prefix); usable hosts = total − 2 (network and broadcast are reserved).",
+        "The prefix gives the number of leading ones in the IPv4 mask. A /24 mask is 255.255.255.0. The network address is the IP address AND the mask. The last address is the network address OR the inverse mask. The block contains 2^(32 − prefix) addresses. Through /30, subtract two for the network and broadcast addresses. A /31 point-to-point link uses both addresses. A /32 identifies one host.",
       howToUse: [
         "Enter the IPv4 address (e.g. 192.168.1.1).",
         "Enter the CIDR prefix length (0–32) after the slash, or pick from common presets (/24, /16, /8).",
@@ -3065,7 +3063,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "How many usable hosts are in a subnet?",
-          a: "Calculate 2^(32 − prefix) and subtract 2 (for the reserved network and broadcast addresses). A /24 has 254 usable hosts; a /26 has 62; a /30 has 2 (commonly used for point-to-point links).",
+          a: "A /24 has 254 usable addresses, a /26 has 62 and a /30 has 2. For a /31 point-to-point link, both addresses are usable. A /32 represents one address.",
         },
         {
           q: "What is CIDR notation?",

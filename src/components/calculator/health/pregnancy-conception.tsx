@@ -105,7 +105,12 @@ export default function PregnancyConceptionCalculator() {
             sub={`LMP ≈ ${formatCalendarDateIso(result.lmpIso)}`}
           />
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div
+            className={
+              "mt-4 grid gap-3 " +
+              (mode === "due" ? "sm:grid-cols-3" : "sm:grid-cols-2")
+            }
+          >
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
               <div className="text-xs font-medium text-brand-muted">
                 Estimated LMP
@@ -129,38 +134,42 @@ export default function PregnancyConceptionCalculator() {
                 5 days before ovulation + ovulation day (6 days)
               </div>
             </div>
-            <div className="rounded-lg border border-brand bg-brand-canvas p-3">
-              <div className="text-xs font-medium text-brand-muted">
-                Current gestational age
+            {mode === "due" && (
+              <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                <div className="text-xs font-medium text-brand-muted">
+                  Current gestational age
+                </div>
+                <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                  {result.gestWeeks > 0
+                    ? `${result.gestWeeks}w ${result.gestDayOfWeek}d`
+                    : "Pre-conception"}
+                </div>
+                <div className="mt-0.5 text-xs text-brand-muted">
+                  Day {result.gestDays} of 280
+                </div>
               </div>
-              <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
-                {result.gestWeeks > 0
-                  ? `${result.gestWeeks}w ${result.gestDayOfWeek}d`
-                  : "Pre-conception"}
-              </div>
-              <div className="mt-0.5 text-xs text-brand-muted">
-                Day {result.gestDays} of 280
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Progress bar */}
-          <div className="mt-5">
-            <div className="mb-2 flex items-baseline justify-between">
-              <div className="text-xs font-medium text-brand-muted">
-                Pregnancy progress
+          {/* Progress bar — only applicable when estimating a current pregnancy from a due date */}
+          {mode === "due" && (
+            <div className="mt-5">
+              <div className="mb-2 flex items-baseline justify-between">
+                <div className="text-xs font-medium text-brand-muted">
+                  Pregnancy progress
+                </div>
+                <div className="text-xs text-brand-muted tabular-nums">
+                  {fmtNum(result.progressPct, 1)}%
+                </div>
               </div>
-              <div className="text-xs text-brand-muted tabular-nums">
-                {fmtNum(result.progressPct, 1)}%
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-muted/60">
+                <div
+                  className="h-full bg-brand-accent-gradient"
+                  style={{ width: `${result.progressPct}%` }}
+                />
               </div>
             </div>
-            <div className="relative h-3 w-full overflow-hidden rounded-full bg-muted/60">
-              <div
-                className="h-full bg-brand-accent-gradient"
-                style={{ width: `${result.progressPct}%` }}
-              />
-            </div>
-          </div>
+          )}
 
           {/* Timeline */}
           <div className="mt-6">

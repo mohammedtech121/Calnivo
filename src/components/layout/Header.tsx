@@ -22,14 +22,14 @@ const CATEGORY_LINKS = [
 
 export function Header() {
   const [focused, setFocused] = useState(false);
-  const { query, setQuery, go, setHome } = useCalcNav();
+  const { query, setQuery, go } = useCalcNav();
 
   const results: CalculatorMeta[] = focused && query ? searchCalculators(query).slice(0, 8) : [];
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-brand bg-brand-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6 [&>button]:shrink-0">
-        <Logo onClick={setHome} />
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
+        <Logo />
 
         {/* Desktop category nav */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Calculator categories">

@@ -2552,7 +2552,7 @@ export const CALCULATORS: CalculatorMeta[] = [
           "The Gregorian calendar is used throughout, including for dates before its 1582 introduction (proleptic Gregorian).",
           "Birth date and age-at date are both valid calendar dates (Feb 29 only exists in leap years).",
           "Time of day is not considered — age changes at midnight, not at the exact hour of birth.",
-          "A Feb 29 birthday in a non-leap age-at year is treated as Feb 28 for the 'has the birthday passed' check (JavaScript Date behavior).",
+          "A Feb 29 birthday in a non-leap year rolls over to Mar 1 in both the next-birthday check and the retirement-date calculation (JavaScript Date behavior).",
         ],
         excludes: [
           "Time of birth (some cultures count age from the hour of birth).",
@@ -2562,8 +2562,8 @@ export const CALCULATORS: CalculatorMeta[] = [
         ],
       },
       limits: [
-        "Feb 29 birthdays roll to Feb 28 (or Mar 1, depending on jurisdiction) in non-leap years — legal age still increments on March 1 in most countries.",
-        "The total-days count includes the start date by convention (differenceInCalendarDays), so 'today' reads as 1 day, not 0. Adjust if your use case needs exclusive counting.",
+        "For a Feb 29 birthday, this calculator uses Mar 1 in non-leap years in both tabs; legal and pension rules may use Feb 28 or another date depending on jurisdiction.",
+        "The total-days count measures elapsed calendar days (differenceInCalendarDays), excluding the start date, so identical birth and age-at dates read as 0 days, not 1.",
         "Years/months/days breakdown is a human-friendly approximation; the total-days figure is the exact one.",
         "Dates before 1582 use the proleptic Gregorian calendar and may not match historical records kept under the Julian calendar.",
       ],

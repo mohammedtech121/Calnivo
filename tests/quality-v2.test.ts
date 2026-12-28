@@ -140,3 +140,41 @@ describe("Ticket 5 — ScientificCalculator keyboard handler respects controls a
     expect(src).not.toContain("/[0-9.]/");
   });
 });
+
+describe("Ticket 6 — remaining Age editorial, leap-day, and elapsed-days corrections", () => {
+  test("batch-4.ts removes optional-month wording and specifies whole years & March 1 rule", () => {
+    const ageGuide = EDITORIAL_GUIDES.age;
+    const allText = [
+      ageGuide.answerFirstFormula,
+      ...ageGuide.sections.flatMap((s) => s.paragraphs),
+      ...ageGuide.cases.map((c) => c.body),
+      ...ageGuide.faqs.map((f) => f.a),
+    ].join(" ");
+    expect(allText).not.toContain("optionally months");
+    expect(allText).not.toContain("optional months");
+    expect(allText).not.toContain("65 years and 6 months");
+    expect(allText).toContain("positive whole years only");
+    expect(allText).toContain("maps the anniversary in a non-leap year to March 1");
+    expect(allText).toContain("maps non-leap anniversaries to 1 March in both tabs");
+  });
+
+  test("registry.ts accurately describes March 1 leap-day behavior and exclusive elapsed days", () => {
+    const ageMeta = CALCULATOR_MAP.age;
+    const assumptions = ageMeta.seo?.method?.assumptions?.join(" ") ?? "";
+    const limits = ageMeta.seo?.limits?.join(" ") ?? "";
+    expect(assumptions).toContain("rolls over to Mar 1");
+    expect(assumptions).not.toContain("treated as Feb 28");
+    expect(limits).toContain("uses Mar 1 in non-leap years in both tabs");
+    expect(limits).not.toContain("reads as 1 day, not 0");
+    expect(limits).toContain("excluding the start date, so identical birth and age-at dates read as 0 days");
+  });
+
+  test("visible FAQ answer matches shared editorial source", () => {
+    const faq = EDITORIAL_GUIDES.age.faqs.find(
+      (f) => f.q === "What happens if I was born on February 29?",
+    );
+    expect(faq?.a).toBe(
+      "This calculator uses February 29 in leap years and March 1 in other years. Your pension provider may use a different rule.",
+    );
+  });
+});

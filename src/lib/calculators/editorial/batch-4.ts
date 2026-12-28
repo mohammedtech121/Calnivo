@@ -151,14 +151,14 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         paragraphs: [
           "A retirement age calculator by date of birth can answer a narrow question: on what calendar date will someone reach a chosen age? If a person was born on 14 November 1967 and chooses age 65, the target date is 14 November 2032. This is a calendar calculation. It does not establish whether the person can claim a public pension, qualify for an employer plan, receive an unreduced benefit or afford to stop working.",
           "The word “retirement age” is used for several different ideas. A person may choose to stop working at 58, 60, 62 or 65. A government may set an eligibility age for a state pension or Social Security benefit. An employer plan may use a normal retirement age for vesting or benefit calculations. A health or occupational scheme can have separate rules. A transparent calculator labels the user-selected age as a personal target unless it has a specific, current, country-based statutory module.",
-          "The main input is a complete date of birth, including day, month and year. The user then selects a target age in years, and optionally months if the calculator supports that precision. The result should show the target date and the time remaining from a clearly identified “as of” date. If the tool displays months and days remaining, explain how it counts partial months; calendar months are not all the same length.",
+          "The main input is a complete date of birth, including day, month and year. The user then enters a target age in whole years (this calculator accepts positive whole years only). The result shows the target date and the time remaining from today’s local date. Because calendar months vary in length, the breakdown follows calendar-month rules.",
         ],
       },
       {
         heading: "Calendar arithmetic and birthdays at month-end",
         paragraphs: [
           "Adding a whole number of years to a birth date is not always as simple as adding 365 days repeatedly. Leap years mean calendar years can contain 365 or 366 days. The correct target is usually the corresponding calendar date in the target year, subject to a rule for birthdays that fall on February 29. Date libraries can differ in how they normalize a leap-day date when the target year is not a leap year. The date rule must be explicit rather than left to an unlabelled browser default.",
-          "For someone born on February 29, the chosen convention may treat the anniversary in a non-leap year as February 28 or March 1, depending on the purpose and governing rule. For a general planning estimate, check whether a February 29 birthday maps to February 28 or March 1 in a non-leap year. It should not claim that one leap-day rule controls every pension scheme, legal age threshold or employer policy.",
+          "For someone born on February 29, this calculator maps the anniversary in a non-leap year to March 1 in both the Age tab (next birthday) and the Retirement Age tab. Other tools, pension schemes, legal age thresholds or employer policies may use February 28 or a different rule, so no single leap-day convention controls every official purpose.",
           "Date input order also creates avoidable errors. In the United States, a form may expect month/day/year; in many other countries it may expect day/month/year. A clear input form uses a calendar picker or unambiguous format such as 14 Nov 1967. The result should repeat the date of birth and the selected age so the user can confirm that the correct values were entered.",
         ],
       },
@@ -197,8 +197,8 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       {
         heading: "Calendar anniversaries need a clear month-end rule",
         paragraphs: [
-          "Adding 65 years to a birthday is simple for most dates, but leap-day births and month-end dates require a convention. A person born on 29 February does not have that date in non-leap years. A calculator may use 28 February or 1 March for a non-leap-year anniversary, depending on the purpose and jurisdiction. Check how the calculation handles this case; the resulting date is not universally correct for every legal purpose.",
-          "Month arithmetic can also differ from adding a fixed number of days. A target age of 65 years and 6 months should normally be calculated by calendar month rules, not by multiplying years by 365 days and months by 30 days. Months vary in length, leap years affect dates, and local legal rules may define age attainment differently for a specific benefit. A suitable tool states whether it performs ordinary calendar anniversary arithmetic.",
+          "Adding 65 years to a birthday is simple for most dates, but leap-day births and month-end dates require a convention. A person born on 29 February does not have that date in non-leap years. This calculator uses 1 March in non-leap years for both next-birthday and retirement-date estimates; legal and pension rules may use 28 February or a different convention.",
+          "This calculator accepts whole target ages in years only, rather than years and months. Because months vary in length and leap years affect calendar dates, it adds calendar years directly rather than multiplying by 365 days. Local legal or pension rules may define age attainment differently, including partial-year targets.",
           "Time zones can affect a birthday near midnight if the person’s birth date was recorded in a different location. Most personal retirement planning uses the civil birth date, not the exact birth timestamp. Avoid implying that hour and minute of birth matter unless the tool has a specialised legal use case.",
         ],
       },
@@ -225,7 +225,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       },
       {
         title: "February 29 birthday",
-        body: "A person born on 29 February may have a target-age anniversary in a non-leap year. A trustworthy calculation must disclose whether it maps the target to 28 February or 1 March. A pension scheme or law may use a different interpretation.",
+        body: "A person born on 29 February may have a target-age anniversary in a non-leap year. This calculator maps non-leap anniversaries to 1 March in both tabs. A pension scheme or law may use 28 February or a different interpretation.",
       },
       {
         title: "Personal age versus U.S. Social Security FRA",

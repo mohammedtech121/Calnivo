@@ -102,7 +102,7 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-modal="false"
-      aria-label="Cookie consent — analytics choice"
+      aria-label="Cookie consent — analytics and advertising choice"
       className="no-print fixed bottom-0 left-0 right-0 z-[200] border-t border-brand bg-white/95 backdrop-blur-md shadow-brand-lg"
     >
       <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -123,14 +123,14 @@ export function ConsentBanner() {
           <button
             onClick={() => decide("rejected")}
             className="rounded-lg border border-brand bg-white px-4 py-2 text-xs font-semibold text-brand-ink transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/40"
-            aria-label="Reject optional analytics"
+            aria-label="Reject optional analytics and advertising"
           >
             Reject
           </button>
           <button
             onClick={() => decide("accepted")}
             className="rounded-lg border border-brand bg-white px-4 py-2 text-xs font-semibold text-brand-ink transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/40"
-            aria-label="Accept analytics"
+            aria-label="Accept analytics and advertising"
           >
             Accept
           </button>

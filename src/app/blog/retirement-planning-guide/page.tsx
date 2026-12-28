@@ -155,11 +155,11 @@ export default function Article() {
             <li>Annual return: 7% (0.583% monthly)</li>
             <li>Time: 35 years (420 months)</li>
             <li>Total contributions: $50,000 + ($500 × 420) = $260,000</li>
-            <li><strong className="text-brand-ink">Projected future value: approximately $1,015,776</strong></li>
+            <li><strong className="text-brand-ink">Projected future value: $1,475,834.89</strong></li>
           </ul>
           <p>
-            Of that $1,015,776, about $755,776 is compound interest — money your investments earned
-            on your behalf. This demonstrates the power of starting early and being consistent.
+            With deposits at the end of each month, the projection includes $1,215,834.89 in growth.
+            It assumes a constant return and excludes fees, taxes and inflation.
           </p>
 
           <h2 className="text-xl font-semibold text-brand-ink">The Impact of Inflation</h2>

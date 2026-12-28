@@ -601,14 +601,13 @@ export const CALCULATORS: CalculatorMeta[] = [
       formula:
         "Future value combines a present-value amount and a series of contributions: FV = P × (1+r)^t + PMT × [((1+r)^t − 1) / r], where P is current savings, PMT is the monthly contribution, r is the monthly return (annual return ÷ 12), and t is the number of months until retirement.",
       howToUse: [
-        "Enter your current retirement savings balance.",
-        "Enter your total monthly contribution from all sources (your contribution plus any employer 401(k) match).",
-        "Enter the expected annual return (6–7% is a common pre-retirement assumption).",
-        "Enter the number of years until you retire.",
-        "Review the projected balance, total contributions, and total growth.",
+        "Enter your current age and the age when you plan to retire.",
+        "Enter your current savings and monthly contribution, including any employer match.",
+        "Enter the annual return you want to model. The calculator divides this rate by 12.",
+        "Compare the projected balance with your total contributions and investment growth.",
       ],
       example:
-        "A 35-year-old with $50,000 saved, contributing $500 per month at a 7% annual return until age 65 (30 years), would retire with about $1,015,776 — $230,000 from contributions ($50K starting balance + $180K monthly) and $785,776 from investment growth.",
+        "At age 35, you have $50,000 saved and add $500 at the end of each month. At a constant 7% annual rate compounded monthly, the projected balance at age 65 is $1,015,810.37. Over 30 years, you deposit $180,000. Including your starting balance, that’s $230,000 in contributions and $785,810.37 in projected growth.",
       faqs: [
         {
           q: "How much money do I need to retire?",

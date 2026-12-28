@@ -226,6 +226,16 @@ export default function Article() {
             </Link>{" "}
             can also reverse-engineer the true APR from a monthly payment.
           </p>
+          <p>
+            If you&apos;re comparing car offers, use the{" "}
+            <Link
+              href="/calculators/auto-loan"
+              className="font-medium text-brand-accent-deep hover:underline"
+            >
+              vehicle loan calculator
+            </Link>{" "}
+            to include a down payment, trade-in and sales tax before you compare terms.
+          </p>
 
           <h2 className="text-xl font-semibold text-brand-ink">Important disclaimer</h2>
           <p>

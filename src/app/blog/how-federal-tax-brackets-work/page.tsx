@@ -260,6 +260,16 @@ export default function Article() {
             How to compute your own federal tax
           </h2>
           <p>
+            If your offer lists an hourly rate, use the{" "}
+            <Link
+              href="/calculators/salary"
+              className="font-medium text-brand-accent-deep hover:underline"
+            >
+              salary calculator
+            </Link>{" "}
+            to estimate annual gross wages. Taxable income can differ after deductions.
+          </p>
+          <p>
             The simplest path is to use Calnivo&apos;s{" "}
             <Link
               href="/calculators/income-tax"

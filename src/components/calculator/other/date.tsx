@@ -72,18 +72,56 @@ export default function DateCalculator() {
   );
 }
 
+export function parseDateAmountInput(raw: string): {
+  value: number | null;
+  error: string | null;
+} {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return {
+      value: null,
+      error: "Enter a whole number (for example, 0 or 30).",
+    };
+  }
+  if (/^-\d+$/.test(trimmed)) {
+    return {
+      value: null,
+      error: "Enter 0 or a positive whole number; use Direction to add or subtract.",
+    };
+  }
+  if (!/^\d+$/.test(trimmed)) {
+    return {
+      value: null,
+      error: "Enter a whole number only (decimals and letters are not supported).",
+    };
+  }
+  const n = Number(trimmed);
+  if (!Number.isSafeInteger(n) || n < 0) {
+    return {
+      value: null,
+      error: "Enter a valid whole number within range.",
+    };
+  }
+  return { value: n, error: null };
+}
+
 function AddMode() {
   const [start, setStart] = useState<string>("2024-01-01");
   const [amount, setAmount] = useState<string>("30");
   const [unit, setUnit] = useState<Unit>("days");
   const [dir, setDir] = useState<"add" | "sub">("add");
 
+  const amountValidation = useMemo(
+    () => parseDateAmountInput(amount),
+    [amount],
+  );
+
   const result = useMemo(() => {
     if (!start) return null;
     const d = parse(start, "yyyy-MM-dd", new Date());
     if (!isValid(d)) return null;
-    const n = parseInt(amount || "0", 10);
-    if (!isFinite(n)) return null;
+    const n = amountValidation.value;
+    if (n === null) return null;
     const signed = dir === "add" ? n : -n;
     let r = d;
     if (unit === "days") r = addDays(d, signed);
@@ -92,7 +130,7 @@ function AddMode() {
     else r = addYears(d, signed);
     if (!isValid(r)) return null;
     return { date: r, dow: DOW[r.getDay()] };
-  }, [start, amount, unit, dir]);
+  }, [start, amountValidation.value, unit, dir]);
 
   return (
     <>
@@ -114,13 +152,27 @@ function AddMode() {
               <option value="sub">Subtract (−)</option>
             </SelectInput>
           </Field>
-          <Field label="Amount">
+          <Field label="Amount" hint="Whole numbers only">
             <TextInput
               type="number"
               inputMode="numeric"
+              min={0}
+              step={1}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
+              aria-invalid={Boolean(amountValidation.error)}
+              aria-describedby={amountValidation.error ? "date-amount-error" : undefined}
+              className="tabular-nums"
             />
+            {amountValidation.error && (
+              <p
+                id="date-amount-error"
+                role="alert"
+                className="mt-1.5 text-xs font-medium text-red-600"
+              >
+                {amountValidation.error}
+              </p>
+            )}
           </Field>
           <Field label="Unit">
             <SelectInput
@@ -137,8 +189,10 @@ function AddMode() {
       </CalcCard>
 
       <CalcCard title="Result">
-        {!result ? (
-          <p className="text-sm text-brand-muted">Enter a valid start date.</p>
+        {amountValidation.error ? (
+          <p className="text-sm text-red-600">{amountValidation.error}</p>
+        ) : !result ? (
+          <p className="text-sm text-brand-muted">Enter a valid start date and amount.</p>
         ) : (
           <ResultCard
             label="Resulting date"

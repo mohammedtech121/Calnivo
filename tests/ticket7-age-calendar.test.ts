@@ -84,10 +84,10 @@ describe("Ticket 7: Age Calculator calendar arithmetic", () => {
     const cases: Array<[string, string, { years: number; months: number; days: number; totalDays: number }]> = [
       ["2024-01-31", "2024-02-29", { years: 0, months: 1, days: 0, totalDays: 29 }],
       ["2024-01-31", "2024-03-01", { years: 0, months: 1, days: 1, totalDays: 30 }],
-      ["2024-02-29", "2025-02-28", { years: 1, months: 0, days: 0, totalDays: 365 }],
-      ["2024-02-29", "2025-03-01", { years: 1, months: 0, days: 1, totalDays: 366 }],
+      ["2024-02-29", "2025-02-28", { years: 0, months: 11, days: 30, totalDays: 365 }],
+      ["2024-02-29", "2025-03-01", { years: 1, months: 0, days: 0, totalDays: 366 }],
       ["2024-02-29", "2028-02-29", { years: 4, months: 0, days: 0, totalDays: 1461 }],
-      ["2000-02-29", "2001-03-01", { years: 1, months: 0, days: 1, totalDays: 366 }],
+      ["2000-02-29", "2001-03-01", { years: 1, months: 0, days: 0, totalDays: 366 }],
       ["1999-02-28", "2000-02-29", { years: 1, months: 0, days: 1, totalDays: 366 }],
     ];
 
@@ -246,7 +246,7 @@ describe("Ticket 7: Age Calculator calendar arithmetic", () => {
       expect(out.janMar).toMatchObject({ years: 0, months: 1, days: 1, totalDays: 29 });
       expect(out.springDst).toMatchObject({ years: 0, months: 0, days: 2, totalDays: 2 });
       expect(out.fallDst).toMatchObject({ years: 0, months: 0, days: 2, totalDays: 2 });
-      expect(out.leap).toMatchObject({ years: 1, months: 0, days: 1, totalDays: 366 });
+      expect(out.leap).toMatchObject({ years: 1, months: 0, days: 0, totalDays: 366 });
     }
   });
 });

@@ -2,10 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  differenceInCalendarDays,
   format,
   isValid,
-  parse,
   addDays as fnsAddDays,
 } from "date-fns";
 import {
@@ -65,12 +63,16 @@ export function computeRetirementDate(
   if (!isValid(birthDate) || !Number.isSafeInteger(targetAgeYears) || targetAgeYears < 1) {
     return null;
   }
-  // In JavaScript, new Date(nonLeapYear, 1, 29) overflows to March 1.
-  return new Date(
+  // Use setFullYear so years 0001-0099 are not shifted to 1901-1999.
+  // Non-leap Feb 29 overflows to March 1, matching the site-wide rule.
+  const result = new Date(0);
+  result.setFullYear(
     birthDate.getFullYear() + targetAgeYears,
     birthDate.getMonth(),
     birthDate.getDate(),
   );
+  result.setHours(0, 0, 0, 0);
+  return result;
 }
 
 export type CalendarDateParts = {
@@ -86,13 +88,35 @@ export function parseCalendarDateParts(raw: string): CalendarDateParts | null {
   const month = Number(match[2]);
   const day = Number(match[3]);
   if (month < 1 || month > 12 || day < 1) return null;
-  const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const maxDay = daysInMonthUtc(year, month);
   if (day > maxDay) return null;
   return { year, month, day };
 }
 
+function daysInMonthUtc(year: number, month: number): number {
+  const d = new Date(0);
+  // Day 0 of next month resolves to the last day of `month`, preserving years 0001-0099.
+  d.setUTCFullYear(year, month, 0);
+  return d.getUTCDate();
+}
+
 function toUtcMs(parts: CalendarDateParts): number {
-  return Date.UTC(parts.year, parts.month - 1, parts.day);
+  const d = new Date(0);
+  // Avoid Date.UTC() mapping years 0-99 to 1900-1999.
+  d.setUTCFullYear(parts.year, parts.month - 1, parts.day);
+  return d.getTime();
+}
+
+function birthdayInYear(
+  birthParts: CalendarDateParts,
+  targetYear: number,
+): CalendarDateParts {
+  const maxDay = daysInMonthUtc(targetYear, birthParts.month);
+  // Feb 29 birthday rolls over to March 1 in non-leap years.
+  if (birthParts.month === 2 && birthParts.day === 29 && maxDay === 28) {
+    return { year: targetYear, month: 3, day: 1 };
+  }
+  return { year: targetYear, month: birthParts.month, day: birthParts.day };
 }
 
 export function addCalendarMonthsClamped(
@@ -102,8 +126,57 @@ export function addCalendarMonthsClamped(
   const total = parts.year * 12 + (parts.month - 1) + monthsToAdd;
   const year = Math.floor(total / 12);
   const month = (((total % 12) + 12) % 12) + 1;
-  const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const maxDay = daysInMonthUtc(year, month);
+  // On whole-year anniversaries of a Feb 29 birth date, roll non-leap years to March 1
+  // so age, next birthday, and retirement date all share one convention.
+  if (
+    parts.month === 2 &&
+    parts.day === 29 &&
+    monthsToAdd % 12 === 0 &&
+    month === 2 &&
+    maxDay === 28
+  ) {
+    return { year, month: 3, day: 1 };
+  }
   return { year, month, day: Math.min(parts.day, maxDay) };
+}
+
+export function computeNextBirthday(
+  birthRaw: string,
+  referenceDateRaw: string,
+): {
+  nextBdayIso: string;
+  nextBday: string;
+  bdayDow: string;
+  daysToBday: number;
+  bornDow: string;
+} | null {
+  const birthParts = parseCalendarDateParts(birthRaw);
+  const refParts = parseCalendarDateParts(referenceDateRaw);
+  if (!birthParts || !refParts) return null;
+
+  const refMs = toUtcMs(refParts);
+  let nextParts = birthdayInYear(birthParts, refParts.year);
+  if (toUtcMs(nextParts) <= refMs) {
+    nextParts = birthdayInYear(birthParts, refParts.year + 1);
+  }
+
+  const MS_PER_DAY = 86_400_000;
+  const MONTHS = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+  const bornDow = DOW[new Date(toUtcMs(birthParts)).getUTCDay()];
+  const bdayDow = DOW[new Date(toUtcMs(nextParts)).getUTCDay()];
+  const daysToBday = Math.round((toUtcMs(nextParts) - refMs) / MS_PER_DAY);
+
+  return {
+    nextBdayIso: formatPartsIso(nextParts),
+    nextBday: `${MONTHS[nextParts.month - 1]} ${nextParts.day}, ${nextParts.year}`,
+    bdayDow,
+    daysToBday,
+    bornDow,
+  };
 }
 
 export function computeCalendarAge(birthRaw: string, ageAtRaw: string):
@@ -189,13 +262,7 @@ export function computeRetirementCountdown(
 
   const targetYear = birthParts.year + targetAgeYears;
   const isLeapDayDob = birthParts.month === 2 && birthParts.day === 29;
-  const targetMonthMaxDay = new Date(
-    Date.UTC(targetYear, birthParts.month, 0),
-  ).getUTCDate();
-  const retireParts: CalendarDateParts =
-    birthParts.day > targetMonthMaxDay
-      ? { year: targetYear, month: 3, day: 1 }
-      : { year: targetYear, month: birthParts.month, day: birthParts.day };
+  const retireParts = birthdayInYear(birthParts, targetYear);
 
   const retireDateIso = formatPartsIso(retireParts);
   const retireUtc = new Date(toUtcMs(retireParts));
@@ -262,26 +329,15 @@ export default function AgeCalculator() {
     if (!age) return null;
     if ("error" in age) return age;
 
-    const b = parse(birth, "yyyy-MM-dd", new Date());
-    const a = parse(ageAt, "yyyy-MM-dd", new Date());
-    if (!isValid(b) || !isValid(a)) return null;
-
-    const bornDow = DOW[b.getDay()];
-
-    // Next birthday: same month/day as birth, but in the year after `a` (or this year if not yet passed)
-    let nextBday = new Date(a.getFullYear(), b.getMonth(), b.getDate());
-    if (nextBday <= a) {
-      nextBday = new Date(a.getFullYear() + 1, b.getMonth(), b.getDate());
-    }
-    const daysToBday = differenceInCalendarDays(nextBday, a);
-    const bdayDow = DOW[nextBday.getDay()];
+    const next = computeNextBirthday(birth, ageAt);
+    if (!next) return null;
 
     return {
       ...age,
-      bornDow,
-      daysToBday,
-      bdayDow,
-      nextBday: format(nextBday, "MMM d, yyyy"),
+      bornDow: next.bornDow,
+      daysToBday: next.daysToBday,
+      bdayDow: next.bdayDow,
+      nextBday: next.nextBday,
     };
   }, [birth, ageAt]);
 

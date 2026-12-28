@@ -4,6 +4,7 @@ import { CALCULATOR_MAP } from "@/lib/calculators/registry";
 import { EDITORIAL_GUIDES } from "@/lib/calculators/editorial";
 import { parseRetirementAgeInput, computeRetirementDate } from "@/components/calculator/other/age";
 import { format, parse } from "date-fns";
+import { shouldIgnoreCalculatorKey } from "@/components/home/ScientificCalculator";
 
 describe("Ticket 1 — remove nested footer buttons and hydration mismatch", () => {
   test("Logo renders a single Next.js Link home anchor with shrink-0 and focus styling", () => {
@@ -111,5 +112,31 @@ describe("Ticket 4 — retirement target age accepts positive whole years only",
     expect(computeRetirementDate(feb29, 65.5)).toBeNull();
     expect(computeRetirementDate(feb29, 0)).toBeNull();
     expect(computeRetirementDate(feb29, -2)).toBeNull();
+  });
+});
+
+describe("Ticket 5 — ScientificCalculator keyboard handler respects controls and modifiers", () => {
+  test("ignores modifier keys and defaultPrevented events", () => {
+    const body = { tagName: "BODY" } as unknown as EventTarget;
+    expect(shouldIgnoreCalculatorKey({ ctrlKey: true, target: body })).toBe(true);
+    expect(shouldIgnoreCalculatorKey({ metaKey: true, target: body })).toBe(true);
+    expect(shouldIgnoreCalculatorKey({ altKey: true, target: body })).toBe(true);
+    expect(shouldIgnoreCalculatorKey({ defaultPrevented: true, target: body })).toBe(true);
+  });
+
+  test("ignores interactive, form, link, button, and contenteditable targets", () => {
+    for (const tagName of ["INPUT", "TEXTAREA", "SELECT", "A", "BUTTON", "SUMMARY"]) {
+      expect(shouldIgnoreCalculatorKey({ target: { tagName } as unknown as EventTarget })).toBe(true);
+    }
+    expect(shouldIgnoreCalculatorKey({ target: { tagName: "DIV", isContentEditable: true } as unknown as EventTarget })).toBe(true);
+    expect(shouldIgnoreCalculatorKey({ target: { tagName: "SPAN", closest: () => ({}) } as unknown as EventTarget })).toBe(true);
+  });
+
+  test("allows unmodified keys on non-interactive targets and uses exact digit regex", () => {
+    expect(shouldIgnoreCalculatorKey({ target: { tagName: "BODY" } as unknown as EventTarget })).toBe(false);
+    expect(shouldIgnoreCalculatorKey({ target: { tagName: "DIV", closest: () => null } as unknown as EventTarget })).toBe(false);
+    const src = readFileSync("src/components/home/ScientificCalculator.tsx", "utf8");
+    expect(src).toContain("/^[0-9.]$/");
+    expect(src).not.toContain("/[0-9.]/");
   });
 });

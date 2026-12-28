@@ -316,7 +316,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         heading: "A 10-point CGPA scale is not automatically a 4.0 GPA",
         paragraphs: [
           "International and institutional grading systems use different scales. A 7.6 CGPA out of 10 cannot be converted to 3.04 out of 4.0 merely by multiplying by 0.4 unless the receiving institution explicitly uses that conversion. Grade distributions, pass marks, credit weightings and transcript rules vary. Admissions offices may use their own conversion process or require credential evaluation. Do not treat a simple linear conversion as an official equivalence between grading systems.",
-          "If the calculator supports several numerical scales, the user should select the scale used by the awarding institution and enter grade points on that scale. A cumulative target of 8.0 on a 10-point system means something different from 3.2 on a 4-point system. The tool can perform the arithmetic within the same scale, but it cannot decide how an admissions office will convert the transcript.",
+          "In the Raise GPA Planner, choose the maximum used by your school, such as 4.0, 5.0 or 10.0. Enter your current and target GPAs on that same scale. For instance, if your transcript reports grade points out of 10, select 10.0. Ask the receiving school how it converts grades before comparing the result with an admissions cutoff on another scale.",
           "For a target calculation, all current and future inputs must use the same grade-point scale. Do not combine a 3.1 GPA on a 4.0 scale with future course grades entered on a 10-point scale. The result should identify the scale in the heading and use a precision that reflects the institution’s transcript display.",
         ],
       },

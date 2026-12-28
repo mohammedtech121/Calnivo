@@ -73,6 +73,90 @@ export function computeRetirementDate(
   );
 }
 
+export type CalendarDateParts = {
+  year: number;
+  month: number; // 1-12
+  day: number; // 1-31
+};
+
+export function parseCalendarDateParts(raw: string): CalendarDateParts | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1) return null;
+  const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  if (day > maxDay) return null;
+  return { year, month, day };
+}
+
+function toUtcMs(parts: CalendarDateParts): number {
+  return Date.UTC(parts.year, parts.month - 1, parts.day);
+}
+
+export function addCalendarMonthsClamped(
+  parts: CalendarDateParts,
+  monthsToAdd: number,
+): CalendarDateParts {
+  const total = parts.year * 12 + (parts.month - 1) + monthsToAdd;
+  const year = Math.floor(total / 12);
+  const month = (((total % 12) + 12) % 12) + 1;
+  const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return { year, month, day: Math.min(parts.day, maxDay) };
+}
+
+export function computeCalendarAge(birthRaw: string, ageAtRaw: string):
+  | {
+      years: number;
+      months: number;
+      days: number;
+      totalMonths: number;
+      totalDays: number;
+      totalWeeks: number;
+      totalHours: number;
+      totalMinutes: number;
+    }
+  | { error: string }
+  | null {
+  const start = parseCalendarDateParts(birthRaw);
+  const end = parseCalendarDateParts(ageAtRaw);
+  if (!start || !end) return null;
+
+  const startMs = toUtcMs(start);
+  const endMs = toUtcMs(end);
+  if (endMs < startMs) {
+    return { error: "Age-at date must be on or after birth date." };
+  }
+
+  let totalMonths = (end.year - start.year) * 12 + (end.month - start.month);
+  let anchor = addCalendarMonthsClamped(start, totalMonths);
+  if (toUtcMs(anchor) > endMs) {
+    totalMonths -= 1;
+    anchor = addCalendarMonthsClamped(start, totalMonths);
+  }
+
+  const MS_PER_DAY = 86_400_000;
+  const days = Math.round((endMs - toUtcMs(anchor)) / MS_PER_DAY);
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const totalDays = Math.round((endMs - startMs) / MS_PER_DAY);
+  const totalWeeks = Math.floor(totalDays / 7);
+  const totalHours = totalDays * 24;
+  const totalMinutes = totalHours * 60;
+
+  return {
+    years,
+    months,
+    days,
+    totalMonths,
+    totalDays,
+    totalWeeks,
+    totalHours,
+    totalMinutes,
+  };
+}
+
 function todayStr(): string {
   return format(new Date(), "yyyy-MM-dd");
 }
@@ -95,47 +179,13 @@ export default function AgeCalculator() {
 
   const result = useMemo(() => {
     if (!birth || !ageAt) return null;
+    const age = computeCalendarAge(birth, ageAt);
+    if (!age) return null;
+    if ("error" in age) return age;
+
     const b = parse(birth, "yyyy-MM-dd", new Date());
     const a = parse(ageAt, "yyyy-MM-dd", new Date());
     if (!isValid(b) || !isValid(a)) return null;
-    if (a < b) return { error: "Age-at date must be on or after birth date." } as const;
-
-    // Calendar-math approach for years/months/days using borrow logic to
-    // normalize negative deltas against the preceding month's day count.
-    let years = a.getFullYear() - b.getFullYear();
-    let months = a.getMonth() - b.getMonth();
-    let days = a.getDate() - b.getDate();
-    if (days < 0) {
-      months -= 1;
-      // Last day of the month preceding `a`
-      const prevMonthLastDay = new Date(a.getFullYear(), a.getMonth(), 0).getDate();
-      days += prevMonthLastDay;
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-    // Defensive normalization (should already be in [0,11]; guard against any
-    // unexpected negative or >= 12 values caused by DST/leap quirks).
-    if (months >= 12) {
-      years += Math.floor(months / 12);
-      months = months % 12;
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-    if (years < 0) {
-      years = 0;
-      months = 0;
-      days = 0;
-    }
-
-    const totalMonths = years * 12 + months;
-    const totalDays = differenceInCalendarDays(a, b);
-    const totalWeeks = Math.floor(totalDays / 7);
-    const totalHours = totalDays * 24;
-    const totalMinutes = totalHours * 60;
 
     const bornDow = DOW[b.getDay()];
 
@@ -148,14 +198,7 @@ export default function AgeCalculator() {
     const bdayDow = DOW[nextBday.getDay()];
 
     return {
-      years,
-      months,
-      days,
-      totalMonths,
-      totalDays,
-      totalWeeks,
-      totalHours,
-      totalMinutes,
+      ...age,
       bornDow,
       daysToBday,
       bdayDow,

@@ -2569,8 +2569,8 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       sources: [
         {
-          title: "NIST — The Gregorian calendar and leap-year rules",
-          url: "https://www.nist.gov/pml/owm/metric-si/time",
+          title: "U.S. Naval Observatory — Leap Years",
+          url: "https://aa.usno.navy.mil/faq/leap_years",
         },
         {
           title: "ISO 8601 — Date and time format standard",

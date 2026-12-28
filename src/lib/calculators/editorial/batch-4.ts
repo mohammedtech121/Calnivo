@@ -296,7 +296,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         heading: "A worked target-GPA example",
         paragraphs: [
           "Suppose a student has a 2.85 cumulative GPA after 60 GPA credits and wants a 3.20 after completing another 30 credits. Current quality points are 2.85 × 60 = 171. The final credit total would be 90. To finish at 3.20, the student needs 3.20 × 90 = 288 quality points. The remaining courses must therefore contribute 288 − 171 = 117 quality points. Dividing 117 by 30 future credits gives a required future GPA of 3.90.",
-          "This result is demanding but mathematically possible on a 4.0 scale. If the required average were 4.25, the target would be unreachable under a 4.0 maximum unless the institution’s policy permits grade replacement or some other adjustment to the historical record. A transparent calculator shows a feasibility message based on the maximum grade-point value and the planned future credits. It should not display an impossible number as though it were a normal target.",
+          "This result is demanding but mathematically possible on a 4.0 scale. If the required average were 4.25, the target would be unreachable under a 4.0 maximum unless the institution’s policy permits grade replacement or some other adjustment to the historical record. The planner compares the required average with the maximum grade on your scale. If it exceeds that maximum, the target is marked “Not achievable” for the planned credits.",
           "The number of credits remaining changes the difficulty. A student with a low GPA and many credits left has more future coursework over which to raise the average. A student close to graduation has fewer credits available to change the cumulative result. A suitable tool shows required future average and compare it with the institution’s maximum possible GPA. It may also show the projected final GPA if the student enters an expected future average.",
         ],
       },
@@ -320,7 +320,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         heading: "Turn the required average into a course plan",
         paragraphs: [
           "The required future GPA is an average across the remaining GPA credits. It does not mean every course must receive the same letter grade if the institution uses credit weighting. A student can model different course credit values and planned grade outcomes to see how they contribute to quality points. This is more useful than a single “study harder” message because it lets the student understand how a 4-credit course affects the total compared with a 1-credit course.",
-          "If the target appears unreachable, change one assumption at a time. Add more future GPA credits if the student has another term available, adjust the target to a realistic milestone or model the effect of a repeat policy if the registrar confirms one. Do not fabricate credits that the student will not earn. A transparent calculator labels planned credits as assumptions and invite the student to compare the projection with an academic adviser or degree audit.",
+          "If the target appears unreachable, change one assumption at a time. Add more future GPA credits if the student has another term available, adjust the target to a realistic milestone or model the effect of a repeat policy if the registrar confirms one. Do not fabricate credits that the student will not earn. Planned credits are assumptions. Check them against your degree audit or confirm them with an academic adviser.",
           "GPA is only one aspect of academic progress. Course prerequisites, major-specific grades, satisfactory academic progress, scholarship conditions and graduation requirements may use different thresholds. A cumulative GPA target calculation cannot determine whether a student meets every program requirement. Add a concise note that the student should check their current academic catalog and transcript for the rules that apply to their program.",
         ],
       },
@@ -343,7 +343,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       {
         heading: "Use the target as a planning tool, not a prediction",
         paragraphs: [
-          "The required future GPA assumes that the planned credits will be completed and graded on the selected scale. It does not predict what grades the student will earn. Course difficulty, prerequisites, workload, health, work commitments and available support can affect outcomes. A transparent calculator presents a mathematical requirement, not say that a particular study schedule guarantees it.",
+          "The required future GPA assumes that the planned credits will be completed and graded on the selected scale. It does not predict what grades the student will earn. Course difficulty, prerequisites, workload, health, work commitments and available support can affect outcomes. The required average describes the grades needed to reach your target. It cannot predict the grades you will earn.",
           "If the target is feasible, the student can model course-by-course plans by multiplying each expected course grade point by its GPA credits and summing the quality points. This reveals how a 4-credit course affects the cumulative result compared with a 1-credit course. If the institution supports grade replacement, model that only after confirming the rule with the registrar. The target average can be a useful conversation starter with an academic adviser.",
           "If the target is impossible before graduation, there may be other relevant goals: raising a major GPA, meeting a prerequisite minimum, qualifying for a scholarship, improving recent-term performance or completing a repeat course. Those are not substitutes for the original cumulative GPA target, but they show why a clear explanation avoids treating one number as the only measure of academic success.",
         ],
@@ -363,7 +363,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       },
       {
         title: "Near graduation",
-        body: "A student with a 2.70 GPA over 110 credits has only 10 credits remaining and wants a 3.00 over 120. The required future average is [3.00×120 − 2.70×110] ÷ 10 = 6.30, which is impossible on a 4.0 scale. A transparent calculator explains the math and not imply effort alone can achieve an impossible target.",
+        body: "A student with a 2.70 GPA over 110 credits has only 10 credits remaining and wants a 3.00 over 120. The required future average is [3.00×120 − 2.70×110] ÷ 10 = 6.30, which is impossible on a 4.0 scale. With only 10 credits left, even a 4.00 average would bring the cumulative GPA to about 2.81, below the 3.00 target.",
       },
       {
         title: "A repeat-course policy",

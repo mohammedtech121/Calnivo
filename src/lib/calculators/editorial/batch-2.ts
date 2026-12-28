@@ -101,7 +101,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       },
       {
         q: "Can a fixed-dollar coupon make the item price negative?",
-        a: "A normal checkout cannot generally turn an item into a negative sale price. A transparent calculator caps the discounted base at zero or reject an excess coupon, while noting that retailer rules may restrict coupon use.",
+        a: "The discounted price cannot fall below zero. If you select tax before discounts, the calculator still computes tax on the original price. Check the retailer’s coupon limits.",
       },
       {
         q: "Is shipping taxable?",
@@ -109,7 +109,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       },
       {
         q: "Can this calculate tax for every U.S. location?",
-        a: "Only if the tool has an accurate, maintained rate and product-taxability database. A user-entered-rate calculator estimates arithmetic and does not determine all jurisdictional rules.",
+        a: "No. The calculator uses the rate you enter. Check your state or local revenue authority for the applicable rate and exemptions.",
       },
       {
         q: "Why is my receipt a few cents different?",
@@ -165,7 +165,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       {
         heading: "Why the activity level selection can change the answer substantially",
         paragraphs: [
-          "Activity multipliers compress a complicated week into a short label. “Lightly active” might describe someone who walks regularly but trains once or twice; “very active” might describe a person with a physical job and frequent training. Two users may select the same label while having very different daily energy expenditure. A transparent calculator provides examples of typical routines and explain that the multiplier is an approximation, not a measured metabolic rate.",
+          "Activity multipliers compress a complicated week into a short label. “Lightly active” might describe someone who walks regularly but trains once or twice; “very active” might describe a person with a physical job and frequent training. Two users may select the same label while having very different daily energy expenditure. Choose the description closest to your typical week. The activity multiplier is an estimate, not a measurement of energy expenditure.",
           "Non-exercise activity can be a major source of difference. Walking to work, standing for a shift, carrying equipment, climbing stairs and household chores all contribute to energy use. Someone who performs a 45-minute workout but sits for the remainder of the day may have a different overall expenditure from someone whose job involves constant movement. A simple activity dropdown cannot capture every detail. A complete explanation suggests using observed weight and intake trends to personalize the estimate over time.",
           "Changes in body weight also change energy needs. A target calculated at 65 kg may not remain appropriate after several months of gaining weight or changing training volume. Recalculate when inputs change meaningfully, but do not recalculate every day because the scale moved. Stable routines produce more interpretable data than frequent large changes to calorie targets.",
         ],
@@ -174,7 +174,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "Health context and boundaries",
         paragraphs: [
           "Calorie targets are not appropriate for every person or every goal. Users under 18 are still growing and should not use an adult lean-bulk calculator as a substitute for individualized guidance from a qualified healthcare professional. People with eating-disorder history, unexplained weight change, pregnancy, chronic conditions or medications that affect appetite or metabolism should not rely on a generic equation for a dietary decision. A clear explanation must keep this warning visible near the result, not hide it under a distant disclaimer.",
-          "The calorie estimate should not be marketed as clinically accurate. Predictive equations are population estimates and can differ from measured resting energy expenditure. Activity multipliers introduce additional uncertainty. If the tool uses Mifflin-St Jeor for BMR or another named equation, cite that method and state the population and assumptions that underpin it. Do not mix one equation’s result with another equation’s labels without explaining the change.",
+          "The calorie estimate should not be marketed as clinically accurate. Predictive equations are population estimates and can differ from measured resting energy expenditure. Activity multipliers introduce additional uncertainty. Calnivo uses the Mifflin–St Jeor equation to estimate basal metabolic rate from age, height, weight and sex. The selected activity factor then scales that estimate to approximate daily energy expenditure.",
           "Food logging itself has error. Serving sizes, cooking oils, sauces, drinks, restaurant portions and nutrition-label rounding can all affect the true intake. A person may believe they are eating a 250-kcal surplus while measurement uncertainty is of similar size. The calculator can help structure a plan, but it cannot remove that uncertainty. Explain the difference between estimated target, recorded intake and actual energy balance.",
         ],
       },
@@ -280,7 +280,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "Why the page name must match the method actually calculated",
         paragraphs: [
           "The U.S. Navy circumference method and the Covert Bailey method use different body landmarks, different input measurements and completely different equations, so they are not interchangeable labels. This page focuses on the U.S. Navy circumference method as its default calculation because it uses the standardized sex-specific logarithmic equations based on height, neck, waist and (for women) hip measurements. An optional Covert Bailey tab is also available separately inside the calculator tool using the equations from Covert Bailey’s Smart Exercise (1994), so readers should confirm which tab is selected before comparing results.",
-          "The U.S. Navy circumference equations estimate body-fat percentage from height and selected body circumferences. The commonly reproduced equations differ by sex-specific measurement sets. For the male equation, waist circumference and neck circumference are used with height; for the female equation, waist, hip and neck measurements are used with height. The calculation uses base-10 logarithms and is sensitive to unit consistency. A transparent calculator displays whether measurements are entered in inches or centimetres and convert them before applying the equation.",
+          "The U.S. Navy circumference equations estimate body-fat percentage from height and selected body circumferences. The commonly reproduced equations differ by sex-specific measurement sets. For the male equation, waist circumference and neck circumference are used with height; for the female equation, waist, hip and neck measurements are used with height. The calculation uses base-10 logarithms and is sensitive to unit consistency. Check the height and circumference units separately. Use the same unit for all circumference measurements.",
           "An estimate is not a direct measurement of fat tissue. It is a prediction from body dimensions and a model. It can be useful for repeatable personal tracking when the same method and technique are used over time, but it may differ from DEXA, air-displacement plethysmography, hydrostatic weighing or a trained skinfold assessment. Do not interpret the result as an exact measurement of body fat or treat a small numerical change as definite fat loss.",
         ],
       },
@@ -296,7 +296,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "Understanding what the equation does",
         paragraphs: [
           "The male Navy equation is commonly expressed as 495 divided by a denominator containing a constant, a logarithm of waist minus neck and a logarithm of height, followed by minus 450. The female equation uses a different denominator based on waist plus hip minus neck and height. The exact constants and units matter. Check which equation is selected and whether all dimensions are converted to centimetres or inches before calculation. Do not mix constants from one unit system with inputs in another.",
-          "Because logarithms are involved, the difference in circumferences must be positive and valid. A male waist input that is equal to or smaller than neck measurement would make the logarithmic term invalid or physiologically implausible for this equation. A female combined waist-plus-hip-minus-neck term must also be positive. A transparent calculator rejects invalid values and explain which input relationship caused the problem. It should not display “0%” as a fallback for a mathematically invalid input.",
+          "Because logarithms are involved, the difference in circumferences must be positive and valid. A male waist input that is equal to or smaller than neck measurement would make the logarithmic term invalid or physiologically implausible for this equation. A female combined waist-plus-hip-minus-neck term must also be positive. For the male Navy equation, waist circumference must exceed neck circumference. For the female equation, the sum of waist and hip measurements must exceed neck circumference.",
           "The equation maps dimensions to a percentage estimate; it does not measure muscle quality, visceral fat separately or overall metabolic health. A body-fat estimate is one data point. Waist-to-height ratio, blood pressure, blood markers, fitness, strength, symptoms and a clinician’s assessment answer different questions. Avoid making a diagnostic or risk classification from the body-fat result alone.",
           "For metric inputs, the commonly used U.S. Navy circumference equations are: men: body-fat % = 495 / [1.0324 - 0.19077 × log10(waist - neck) + 0.15456 × log10(height)] - 450; women: body-fat % = 495 / [1.29579 - 0.35004 × log10(waist + hip - neck) + 0.22100 × log10(height)] - 450. These equations use centimetres. Use waist and neck for the male equation, and waist, hip and neck for the female equation. Do not combine these constants with inch inputs unless all measurements are converted first. Keep the units consistent throughout the calculation.",
         ],
@@ -355,7 +355,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       },
       {
         title: "Female example: hip input has a separate role",
-        body: "The female circumference equation uses waist plus hip minus neck. If hip circumference is omitted, the equation is incomplete. A trustworthy calculation must not substitute waist alone or display a plausible output from the male equation. It should make the required measurement set clear before calculation.",
+        body: "The female circumference equation uses waist plus hip minus neck. If hip circumference is omitted, the equation is incomplete. The female Navy equation needs hip circumference as well as waist and neck measurements.",
       },
       {
         title: "A small week-to-week shift",
@@ -457,7 +457,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       {
         heading: "Convert a target finish into a split plan you can run",
         paragraphs: [
-          "A negative-split plan is easiest to check when the target finish time is converted into a table of segment times. First decide whether the race is divided into two equal-distance halves or into a different pattern such as four quarters. Then decide whether “negative split amount” means a time difference between the halves, a pace difference per mile or a percentage difference. These are not interchangeable. A transparent calculator labels the input exactly so a runner can reproduce the split schedule.",
+          "A negative-split plan is easiest to check when the target finish time is converted into a table of segment times. First decide whether the race is divided into two equal-distance halves or into a different pattern such as four quarters. Then decide whether “negative split amount” means a time difference between the halves, a pace difference per mile or a percentage difference. These are not interchangeable. The percentage compares first-half time with second-half time. At 2%, the first half takes 1.02 times as long as the second.",
           "For a half marathon target of 1:50:00 split evenly by distance into two halves with a 2:00 negative split, the first half is 56:00 and the second is 54:00. The average pace of the second half is faster because the same distance is completed in less time. If the user instead enters a 2-second-per-mile change, the total difference across a half marathon is much smaller. A page that leaves “split difference” undefined will generate confident-looking but misunderstood plans.",
           "Race courses are rarely perfectly uniform. Hills, turns, crowding, wind, temperature and surface can change pace even when effort is steady. A runner may intentionally slow on an early climb and gain time on a later descent without changing the overall strategy. Treat the split schedule as a mathematical plan, then adapt pace to terrain, weather and perceived effort. Do not tell a runner to force a faster second half if the conditions or physical state make it unsafe.",
         ],
@@ -466,7 +466,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "Use training data to choose a realistic opening pace",
         paragraphs: [
           "A target finish should be grounded in recent training or race performance, not only aspiration. Useful signals include a recent race over a comparable distance, threshold sessions, long-run completion, weekly volume and how consistently the runner has trained. A person whose recent 10K performance suggests a 2-hour half marathon should be cautious about building a schedule around 1:45 merely because the calculator can divide the numbers.",
-          "For a first attempt at a negative split, a conservative opening segment can reduce the risk of starting too fast. The exact pace gap should reflect the runner’s experience and course. A small difference between halves is often easier to execute than a dramatic early slow-down followed by a large speed increase. A transparent calculator makes the target adjustable and show the pace per mile or kilometre after each split so that a runner can decide whether the plan feels achievable.",
+          "For a first attempt at a negative split, a conservative opening segment can reduce the risk of starting too fast. The exact pace gap should reflect the runner’s experience and course. A small difference between halves is often easier to execute than a dramatic early slow-down followed by a large speed increase. Adjust the finish time and split percentage, then compare the pace required for each half.",
           "Check the distance convention. A half marathon is 21.0975 kilometres, not exactly 21.0; a marathon is 42.195 kilometres. A short race course, GPS measurement variation and course certification can make the distance shown on a watch differ from the official event distance. If the calculation is intended to match an official finish time, use the event distance and state whether mile or kilometre splits are rounded.",
         ],
       },

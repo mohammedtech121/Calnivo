@@ -28,14 +28,14 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "The 1991 Cunningham REE equation is not the same calculation",
         paragraphs: [
           "The 1991 equation is REE = 370 + 21.6 × FFM, where FFM is fat-free mass in kilograms. At 62 kg FFM, the estimate is 370 + (21.6 × 62) = 1,709.2 kcal/day. This is not the same as the 1,864 kcal/day result produced by the 1980 BMR equation for the same lean-mass input. The difference is a direct result of different constants and the intended outcome label.",
-          "If Calnivo offers both equations, present them as separate options with full names and references. The result heading should say “Cunningham 1980 BMR estimate” or “Cunningham 1991 REE estimate”. Do not label both simply “Cunningham BMR”. If the calculator supports one equation only, state which one and remove copy that implies the other is available.",
-          "The word “lean body mass” and “fat-free mass” are sometimes used similarly in general nutrition explanations, but technical definitions can differ by context. A transparent calculator uses the term in the cited equation and define the value it expects. Do not imply that a user can enter muscle mass alone. Fat-free mass includes water, bone, organs and other non-fat tissue, not merely skeletal muscle.",
+          "The calculator lists both equations separately in its comparison table: “Katch-McArdle / 1991 REE” and “Cunningham 1980 BMR”, alongside Mifflin-St Jeor and Harris-Benedict so you can compare the outputs directly.",
+          "The word “lean body mass” and “fat-free mass” are sometimes used similarly in general nutrition explanations, but technical definitions can differ by context. For these equations, the calculator derives lean mass from body weight and body-fat percentage. There is no separate skeletal muscle mass input. Fat-free mass includes water, bone, organs and other non-fat tissue, not merely skeletal muscle.",
         ],
       },
       {
         heading: "Where does the lean-mass number come from?",
         paragraphs: [
-          "A user may have lean body mass from a body-composition assessment, but many people do not. If it is calculated from weight and body-fat percentage, a clear explanation shows the formula: lean mass = body weight × (1 − body-fat fraction). For a 75 kg user at an estimated 18% body fat, lean mass is 75 × 0.82 = 61.5 kg. A transparent calculator displays the source of this value and avoid silently assuming a body-fat percentage.",
+          "A user may have lean body mass from a body-composition assessment, but many people do not. If it is calculated from weight and body-fat percentage, a clear explanation shows the formula: lean mass = body weight × (1 − body-fat fraction). For a 75 kg user at an estimated 18% body fat, lean mass is 75 × 0.82 = 61.5 kg. Check the body-fat percentage used for the estimate. A different percentage changes the calculated lean mass even when body weight stays the same.",
           "Different body-composition methods can produce different fat-free-mass estimates. DEXA, skinfolds, bioelectrical impedance and tape-based equations have different protocols and error ranges. Hydration, meals, exercise and measurement conditions can affect some results. If a person uses a smart scale, the app’s fat-free-mass figure is itself an estimate. The BMR result should be interpreted with that uncertainty in mind.",
           "If lean mass is not known, users should not be forced to invent a precise number. The page can provide an optional route to estimate lean mass from body weight and a separately sourced body-fat estimate, or tell users to choose another BMR equation that does not require lean mass. A tool that accepts an unverified guess without explaining the consequences may produce a false impression of scientific precision.",
         ],
@@ -43,7 +43,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       {
         heading: "BMR is not the same as daily calorie needs",
         paragraphs: [
-          "BMR estimates energy used under basal conditions; it is not the number of calories a person should automatically eat in a day. Total daily energy expenditure includes movement, exercise, the thermic effect of food and other daily activity. Some calculators multiply a resting estimate by an activity factor to produce a TDEE estimate. If Calnivo uses that next step, show it as a separate calculation and make the multiplier visible.",
+          "BMR estimates energy used under basal conditions; it is not the number of calories a person should automatically eat in a day. Total daily energy expenditure includes movement, exercise, the thermic effect of food and other daily activity. Some calculators multiply a resting estimate by an activity factor to produce a TDEE estimate. The estimated TDEE table shows how each activity multiplier changes the daily energy estimate.",
           "For example, a BMR estimate of 1,864 kcal/day multiplied by an illustrative activity factor of 1.45 produces an estimated TDEE of about 2,703 kcal/day. The activity factor is a simplifying model, not a measured constant. A person’s actual maintenance intake can be higher or lower depending on the type of work, movement, exercise, body composition and time period.",
           "Users should not use a BMR number alone to set a restrictive diet. Individual medical conditions, medications, pregnancy, age, growth and eating-disorder history can make generic calorie calculations inappropriate. A clear explanation identifies that it is for educational estimation and direct people who need clinical nutrition guidance to an appropriately qualified professional.",
         ],
@@ -52,7 +52,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "Choose the Cunningham equation that matches the intended measure",
         paragraphs: [
           "The Cunningham name is attached to more than one equation, so “Cunningham BMR” is not precise enough by itself. The 1980 equation is commonly written as BMR = 500 + 22 × lean body mass in kilograms. The 1991 equation is commonly presented as resting energy expenditure = 370 + 21.6 × fat-free mass in kilograms. These are related approaches but not identical equations or labels. Identify the equation year, variable name and unit whenever you compare the two versions; this is how readers can tell which estimate they are viewing.",
-          "Lean body mass and fat-free mass are often used similarly in practical calculators, but definitions and measurement methods may differ in research and clinical contexts. The result should not imply that a consumer scale’s “muscle mass” reading is automatically the correct input. If the tool accepts a percentage of body fat, it can derive fat-free mass from body weight; if it accepts a measured lean-mass figure, it should explain how that figure was obtained.",
+          "Lean body mass and fat-free mass are often used similarly in practical calculators, but definitions and measurement methods may differ in research and clinical contexts. The result should not imply that a consumer scale’s “muscle mass” reading is automatically the correct input. For the lean-mass equations, enter weight and body-fat percentage. The calculator derives the mass used in the equation from those two values.",
           "For a 70 kg person with 62 kg lean mass, the 1980 equation gives 500 + (22 × 62) = 1,864 kcal per day. The 1991 REE equation gives 370 + (21.6 × 62) = 1,709.2 kcal per day. The difference is not a rounding error; the equations estimate different constructs using different coefficients. Do not put both on one page as interchangeable “Cunningham result” options without naming them.",
         ],
       },
@@ -68,8 +68,8 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "BMR, resting energy expenditure and total daily needs are different",
         paragraphs: [
           "Basal metabolic rate refers to energy use under tightly controlled basal conditions. Resting energy expenditure is measured under less restrictive resting conditions and can be somewhat different. Total daily energy expenditure adds movement, planned exercise, digestion and other energy expenditure. A Cunningham BMR or REE estimate is not automatically the number of calories a person should eat each day.",
-          "If Calnivo applies an activity multiplier, it should be shown as a separate modelling step: estimated resting or basal expenditure multiplied by an activity factor. The multiplier is a simplification, not a direct measurement of daily movement. Someone with a physically demanding job and structured training may not fit a generic label such as “moderately active” in the same way as a desk worker who exercises three evenings a week.",
-          "A useful explanation states what the live tool returns. If it calculates only Cunningham REE, do not add a “daily calorie target” label unless the application also performs the activity adjustment. If it calculates BMR and then TDEE, show each value separately. This naming precision is more important to visitors than adding another broad paragraph on metabolism.",
+          "The calculator displays estimated TDEE in a separate table by multiplying the selected resting or basal estimate by an activity factor. The multiplier is a simplification, not a direct measurement of daily movement. Someone with a physically demanding job and structured training may not fit a generic label such as “moderately active” in the same way as a desk worker who exercises three evenings a week.",
+          "This calculator returns the selected BMR/REE value as its primary result and displays estimated TDEE for each activity multiplier separately below it. Keeping those labels distinct helps avoid confusing basal energy expenditure with daily maintenance calories.",
         ],
       },
       {
@@ -177,9 +177,9 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       {
         heading: "How to interpret extreme or invalid changes",
         paragraphs: [
-          "A decrease of 100% multiplies a value by zero. A decrease greater than 100% produces a negative multiplier, which may not make sense for a price or non-negative quantity. A transparent calculator decides whether negative values are allowed for the intended domain and explain the validation. It should not silently accept a 150% discount as though all real-world prices can become negative.",
+          "A decrease of 100% multiplies a value by zero. A decrease greater than 100% produces a negative multiplier, which may not make sense for a price or non-negative quantity. A 150% decrease multiplies the starting value by −0.5. That arithmetic can produce a negative result, which would not represent an ordinary retail discount.",
           "An increase of 100% doubles the value. A 300% increase makes the new amount four times the original, because the original amount remains and three additional original amounts are added. The phrase “increased by 300%” is different from “increased to 300% of the original”. The interface and article should use “by” and “to” carefully, especially when users compare business growth and price changes.",
-          "When the starting value is zero, percentage change is undefined because the formula divides by the original value. The final value can still be calculated by applying multipliers to zero, but there is no finite relative percentage change from zero under the ordinary formula. A transparent calculator displays “not defined” for net percentage change instead of 0% or infinity.",
+          "When the starting value is zero, percentage change is undefined because the formula divides by the original value. The final value can still be calculated by applying multipliers to zero, but there is no finite relative percentage change from zero under the ordinary formula. In Successive mode, the net rate comes from the combined multiplier. Starting at zero keeps the final value at zero. The ordinary percentage change between those two values is undefined.",
         ],
       },
       {
@@ -209,7 +209,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "A practical audit for business spreadsheets",
         paragraphs: [
           "When reviewing a spreadsheet with multiple increases and decreases, list every step in the order it was applied. Convert each percentage to a multiplier, calculate the next base and retain enough decimal precision. Compare the final figure with the business system’s output. Differences often come from a different discount base, rounding after each line, a tax calculation inserted between discounts or a percentage that is actually a margin rather than a markup.",
-          "For margin and markup, use the correct denominator. A 25% markup on a $100 cost produces a $125 selling price. A 25% gross margin means cost is 75% of selling price, so the selling price is $133.33. These are not successive percentage changes, even though both use percentages. A clear explanation links to a margin or markup explanation if Calnivo offers that separate tool, instead of trying to make one calculator cover every business-pricing formula.",
+          "For margin and markup, use the correct denominator. A 25% markup on a $100 cost produces a $125 selling price. A 25% gross margin means cost is 75% of selling price, so the selling price is $133.33. These are not successive percentage changes, even though both use percentages. For markup, divide the difference between selling price and cost by cost. For margin, divide that difference by selling price.",
         ],
       },
       {
@@ -299,7 +299,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         paragraphs: [
           "A measurement such as 5 feet 14 inches should normally be normalized to 6 feet 2 inches, because 12 inches make one foot. A tape fraction tool should keep feet and inches separate when that helps a user, while ensuring that the total value can also be represented in inches. For arithmetic across multiple lengths, convert all inputs into a consistent base unit before combining them, then convert back for display.",
           "For a long cut list, users may enter 2 feet 9 1/2 inches and 1 foot 8 3/4 inches. Convert the first to 33.5 inches and the second to 20.75 inches; the total is 54.25 inches, or 4 feet 6 1/4 inches. This example shows why a “total inches” calculation can make the math reliable, while the feet-and-inches output makes the result practical to read on a tape.",
-          "Unit conversions should be explicit. One inch is 25.4 millimetres exactly by definition. A result of 3 1/2 inches equals 88.9 mm. If the tool rounds the millimetre display to a whole millimetre, keep the unrounded value internally and label the displayed precision. Users who work from metric plans should not assume that a rounded inch fraction is an exact metric specification.",
+          "Unit conversions should be explicit. One inch is 25.4 millimetres exactly by definition. A result of 3 1/2 inches equals 88.9 mm. Tape measure mode rounds the result to the selected fraction of an inch, then multiplies that rounded length by 25.4 to display millimeters. Users who work from metric plans should not assume that a rounded inch fraction is an exact metric specification.",
         ],
       },
       {
@@ -313,7 +313,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       {
         heading: "Physical fit, kerf and tolerance are separate from the conversion",
         paragraphs: [
-          "A saw blade removes material; that removed width is called kerf. If a board must finish at a specific length, marking the line and cutting on the wrong side can shorten the piece by the blade width. The tape fraction calculator does not account for saw kerf unless a separate input and operation are implemented. A cut-list article should explain that the measurement to mark and the finished piece length may differ depending on the cutting setup.",
+          "A saw blade removes material; that removed width is called kerf. If a board must finish at a specific length, marking the line and cutting on the wrong side can shorten the piece by the blade width. This calculator does not include a saw-kerf input, so the measurement you mark and the finished piece length can differ by the blade width depending on which side of the line you cut.",
           "Wood can move with humidity, temperature and grain direction. A nominal measurement may not remain identical after milling, storage or finishing. Fitting clearance may be intentional for drawers, cabinet doors, flooring or joinery. Rounding a decimal to the nearest sixteenth should not be mistaken for a professional tolerance specification. The user must still verify the project’s drawing, material, tool calibration and fit requirements.",
           "For repeated parts, make a test cut or test assembly before processing every component. If a batch of ten pieces is each 1/32 inch too long, the error is repeated ten times. The calculator can standardize arithmetic, but it cannot detect a misaligned fence, bent tape hook, uneven reference edge or a layout mark drawn from the wrong datum. A useful content page makes this boundary explicit.",
         ],
@@ -502,7 +502,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         title: "A group with one sample",
-        body: "A group with n=1 does not have a conventional sample standard deviation because n − 1 is zero. A transparent calculator rejects this input for a sample-SD combination or ask for the appropriate population statistic if the data represent a full population.",
+        body: "A group with n=1 does not have a conventional sample standard deviation because n − 1 is zero. Choose Population SD when a group represents an entire population, or check that each sample group has at least two observations so the n − 1 denominator is defined.",
       },
     ],
     faqs: [
@@ -520,7 +520,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         q: "Should I use sample or population standard deviation?",
-        a: "Use the convention that matches the original group statistics and your data. A trustworthy calculation must identify whether group SD inputs are sample or population values.",
+        a: "Use the convention that matches the original group statistics and your data. Each group row in the Combined Groups tab lets you label its SD as Sample or Population, and the calculator flags a warning if you mix both types.",
       },
       {
         q: "Can I combine groups measured in different units?",

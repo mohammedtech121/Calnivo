@@ -121,6 +121,18 @@ export default function SalaryCalculator() {
           {r.weeks} working weeks and {fmtNum(r.hpw, 0)} hours per week.
         </p>
       </CalcCard>
+
+      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+
+      <ExpandableSection
+        title="Compare scenarios"
+        subtitle="See how different inputs affect your result"
+        badge="A/B"
+      >
+        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
+      </ExpandableSection>
+
+      <LocalHistory calculatorId="salary" />
     </div>
   );
 }
@@ -134,18 +146,6 @@ function Stat({ label, value }: { label: string; value: string }) {
       <div className="mt-1 text-lg font-semibold tabular-nums text-brand-ink">
         {value}
       </div>
-
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
-
-      <ExpandableSection
-        title="Compare scenarios"
-        subtitle="See how different inputs affect your result"
-        badge="A/B"
-      >
-        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
-      </ExpandableSection>
-
-      <LocalHistory calculatorId="salary" />
     </div>
   );
 }

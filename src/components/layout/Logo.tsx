@@ -1,13 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCalcNav } from "@/store/calculator-nav";
 
-export function Logo({ onClick }: { onClick?: () => void }) {
+export function Logo() {
+  const setHome = useCalcNav((s) => s.setHome);
+
   return (
-    <button
-      onClick={onClick}
-      className="group flex items-center gap-2.5 select-none"
+    <Link
+      href="/"
+      onClick={setHome}
+      className="group flex shrink-0 items-center gap-2.5 select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
       aria-label="Calnivo home"
     >
       <Image
@@ -21,11 +25,10 @@ export function Logo({ onClick }: { onClick?: () => void }) {
       <span className="text-[22px] font-bold tracking-tight text-brand-ink">
         Calnivo
       </span>
-    </button>
+    </Link>
   );
 }
 
 export function LogoInFooter() {
-  const setHome = useCalcNav((s) => s.setHome);
-  return <Logo onClick={setHome} />;
+  return <Logo />;
 }

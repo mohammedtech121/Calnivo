@@ -177,8 +177,9 @@ export function ScientificCalculator() {
   // Keyboard support (legitimate external-system subscription)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (shouldIgnoreCalculatorKey(e)) return;
       const k = e.key;
-      if (/[0-9.]/.test(k)) { setExpr((p) => p + k); e.preventDefault(); return; }
+      if (/^[0-9.]$/.test(k)) { setExpr((p) => p + k); e.preventDefault(); return; }
       if (["+", "-", "*", "/", "(", ")", "^", "%"].includes(k)) {
         setExpr((p) => p + k); e.preventDefault(); return;
       }
@@ -263,4 +264,40 @@ function formatResult(v: number): string {
   // limit floating noise
   const r = parseFloat(v.toPrecision(12));
   return String(r);
+}
+
+export function shouldIgnoreCalculatorKey(e: {
+  ctrlKey?: boolean;
+  metaKey?: boolean;
+  altKey?: boolean;
+  defaultPrevented?: boolean;
+  target: EventTarget | null;
+}): boolean {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return true;
+  const target = e.target as {
+    tagName?: string;
+    isContentEditable?: boolean;
+    getAttribute?: (name: string) => string | null;
+    closest?: (selector: string) => unknown;
+  } | null;
+  if (!target) return false;
+  const tag = target.tagName?.toUpperCase();
+  if (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    tag === "A" ||
+    tag === "BUTTON" ||
+    tag === "SUMMARY"
+  ) {
+    return true;
+  }
+  const ce = target.getAttribute?.("contenteditable");
+  if (target.isContentEditable || ce === "" || ce === "true") {
+    return true;
+  }
+  if (typeof target.closest === "function" && target.closest(`input, textarea, select, a, button, summary, [contenteditable=""], [contenteditable="true"], [role="button"], [role="link"], [role="textbox"], [role="combobox"], [role="searchbox"]`)) {
+    return true;
+  }
+  return false;
 }

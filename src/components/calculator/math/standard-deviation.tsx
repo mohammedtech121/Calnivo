@@ -515,8 +515,6 @@ export default function StandardDeviationCalculator() {
               </p>
             </CalcCard>
           )}
-
-          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
         </>
       )}
 

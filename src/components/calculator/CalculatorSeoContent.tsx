@@ -310,6 +310,18 @@ export function CalculatorSeoContent({ meta }: Props) {
           <p className="mt-3 text-[15px] leading-relaxed text-brand-muted">
             {seo.example}
           </p>
+          {meta.id === "salary" && (
+            <p className="mt-3 text-[15px] leading-relaxed text-brand-muted">
+              For weeks with changing shifts, total your paid time in the{" "}
+              <Link
+                href="/calculators/hours"
+                className="font-medium text-brand-accent-deep hover:underline"
+              >
+                work hours calculator
+              </Link>{" "}
+              before estimating gross pay.
+            </p>
+          )}
         </article>
       )}
 

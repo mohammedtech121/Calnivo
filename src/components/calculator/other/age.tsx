@@ -2,10 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  differenceInCalendarDays,
   format,
   isValid,
-  parse,
   addDays as fnsAddDays,
 } from "date-fns";
 import {
@@ -15,7 +13,7 @@ import {
   ResultCard,
   TextInput,
 } from "@/components/calculator/CalculatorShell";
-import { fmtNum, parseNum } from "@/lib/format";
+import { fmtNum } from "@/lib/format";
 import { ResultActions } from "@/components/calculator/ResultActions";
 import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
@@ -30,6 +28,280 @@ const DOW = [
   "Friday",
   "Saturday",
 ];
+
+export function parseRetirementAgeInput(raw: string): {
+  value: number | null;
+  error: string | null;
+} {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return {
+      value: null,
+      error: "Enter a positive whole number of years (for example, 65).",
+    };
+  }
+  if (!/^\d+$/.test(trimmed)) {
+    return {
+      value: null,
+      error: "Enter a positive whole number of years only (decimals are not supported).",
+    };
+  }
+  const n = Number(trimmed);
+  if (!Number.isSafeInteger(n) || n < 1) {
+    return {
+      value: null,
+      error: "Enter a positive whole number of years (1 or greater).",
+    };
+  }
+  return { value: n, error: null };
+}
+
+export function computeRetirementDate(
+  birthDate: Date,
+  targetAgeYears: number,
+): Date | null {
+  if (!isValid(birthDate) || !Number.isSafeInteger(targetAgeYears) || targetAgeYears < 1) {
+    return null;
+  }
+  // Use setFullYear so years 0001-0099 are not shifted to 1901-1999.
+  // Non-leap Feb 29 overflows to March 1, matching the site-wide rule.
+  const result = new Date(0);
+  result.setFullYear(
+    birthDate.getFullYear() + targetAgeYears,
+    birthDate.getMonth(),
+    birthDate.getDate(),
+  );
+  result.setHours(0, 0, 0, 0);
+  return result;
+}
+
+export type CalendarDateParts = {
+  year: number;
+  month: number; // 1-12
+  day: number; // 1-31
+};
+
+export function parseCalendarDateParts(raw: string): CalendarDateParts | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1) return null;
+  const maxDay = daysInMonthUtc(year, month);
+  if (day > maxDay) return null;
+  return { year, month, day };
+}
+
+function daysInMonthUtc(year: number, month: number): number {
+  const d = new Date(0);
+  // Day 0 of next month resolves to the last day of `month`, preserving years 0001-0099.
+  d.setUTCFullYear(year, month, 0);
+  return d.getUTCDate();
+}
+
+function toUtcMs(parts: CalendarDateParts): number {
+  const d = new Date(0);
+  // Avoid Date.UTC() mapping years 0-99 to 1900-1999.
+  d.setUTCFullYear(parts.year, parts.month - 1, parts.day);
+  return d.getTime();
+}
+
+function birthdayInYear(
+  birthParts: CalendarDateParts,
+  targetYear: number,
+): CalendarDateParts {
+  const maxDay = daysInMonthUtc(targetYear, birthParts.month);
+  // Feb 29 birthday rolls over to March 1 in non-leap years.
+  if (birthParts.month === 2 && birthParts.day === 29 && maxDay === 28) {
+    return { year: targetYear, month: 3, day: 1 };
+  }
+  return { year: targetYear, month: birthParts.month, day: birthParts.day };
+}
+
+export function addCalendarMonthsClamped(
+  parts: CalendarDateParts,
+  monthsToAdd: number,
+): CalendarDateParts {
+  const total = parts.year * 12 + (parts.month - 1) + monthsToAdd;
+  const year = Math.floor(total / 12);
+  const month = (((total % 12) + 12) % 12) + 1;
+  const maxDay = daysInMonthUtc(year, month);
+  // On whole-year anniversaries of a Feb 29 birth date, roll non-leap years to March 1
+  // so age, next birthday, and retirement date all share one convention.
+  if (
+    parts.month === 2 &&
+    parts.day === 29 &&
+    monthsToAdd % 12 === 0 &&
+    month === 2 &&
+    maxDay === 28
+  ) {
+    return { year, month: 3, day: 1 };
+  }
+  return { year, month, day: Math.min(parts.day, maxDay) };
+}
+
+export function computeNextBirthday(
+  birthRaw: string,
+  referenceDateRaw: string,
+): {
+  nextBdayIso: string;
+  nextBday: string;
+  bdayDow: string;
+  daysToBday: number;
+  bornDow: string;
+} | null {
+  const birthParts = parseCalendarDateParts(birthRaw);
+  const refParts = parseCalendarDateParts(referenceDateRaw);
+  if (!birthParts || !refParts) return null;
+
+  const refMs = toUtcMs(refParts);
+  let nextParts = birthdayInYear(birthParts, refParts.year);
+  if (toUtcMs(nextParts) <= refMs) {
+    nextParts = birthdayInYear(birthParts, refParts.year + 1);
+  }
+
+  const MS_PER_DAY = 86_400_000;
+  const MONTHS = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+  const bornDow = DOW[new Date(toUtcMs(birthParts)).getUTCDay()];
+  const bdayDow = DOW[new Date(toUtcMs(nextParts)).getUTCDay()];
+  const daysToBday = Math.round((toUtcMs(nextParts) - refMs) / MS_PER_DAY);
+
+  return {
+    nextBdayIso: formatPartsIso(nextParts),
+    nextBday: `${MONTHS[nextParts.month - 1]} ${nextParts.day}, ${nextParts.year}`,
+    bdayDow,
+    daysToBday,
+    bornDow,
+  };
+}
+
+export function computeCalendarAge(birthRaw: string, ageAtRaw: string):
+  | {
+      years: number;
+      months: number;
+      days: number;
+      totalMonths: number;
+      totalDays: number;
+      totalWeeks: number;
+      totalHours: number;
+      totalMinutes: number;
+    }
+  | { error: string }
+  | null {
+  const start = parseCalendarDateParts(birthRaw);
+  const end = parseCalendarDateParts(ageAtRaw);
+  if (!start || !end) return null;
+
+  const startMs = toUtcMs(start);
+  const endMs = toUtcMs(end);
+  if (endMs < startMs) {
+    return { error: "Age-at date must be on or after birth date." };
+  }
+
+  let totalMonths = (end.year - start.year) * 12 + (end.month - start.month);
+  let anchor = addCalendarMonthsClamped(start, totalMonths);
+  if (toUtcMs(anchor) > endMs) {
+    totalMonths -= 1;
+    anchor = addCalendarMonthsClamped(start, totalMonths);
+  }
+
+  const MS_PER_DAY = 86_400_000;
+  const days = Math.round((endMs - toUtcMs(anchor)) / MS_PER_DAY);
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const totalDays = Math.round((endMs - startMs) / MS_PER_DAY);
+  const totalWeeks = Math.floor(totalDays / 7);
+  const totalHours = totalDays * 24;
+  const totalMinutes = totalHours * 60;
+
+  return {
+    years,
+    months,
+    days,
+    totalMonths,
+    totalDays,
+    totalWeeks,
+    totalHours,
+    totalMinutes,
+  };
+}
+
+function formatPartsIso(parts: CalendarDateParts): string {
+  return `${String(parts.year).padStart(4, "0")}-${String(parts.month).padStart(2, "0")}-${String(parts.day).padStart(2, "0")}`;
+}
+
+export function computeRetirementCountdown(
+  birthRaw: string,
+  targetAgeYears: number,
+  referenceDateRaw: string,
+): {
+  retireDateIso: string;
+  retireDate: string;
+  retireDow: string;
+  rYears: number;
+  rMonths: number;
+  rDays: number;
+  totalDaysRemaining: number;
+  alreadyReached: boolean;
+  isLeapDayDob: boolean;
+} | null {
+  const birthParts = parseCalendarDateParts(birthRaw);
+  const refParts = parseCalendarDateParts(referenceDateRaw);
+  if (
+    !birthParts ||
+    !refParts ||
+    !Number.isSafeInteger(targetAgeYears) ||
+    targetAgeYears < 1
+  ) {
+    return null;
+  }
+
+  const targetYear = birthParts.year + targetAgeYears;
+  const isLeapDayDob = birthParts.month === 2 && birthParts.day === 29;
+  const retireParts = birthdayInYear(birthParts, targetYear);
+
+  const retireDateIso = formatPartsIso(retireParts);
+  const retireUtc = new Date(toUtcMs(retireParts));
+  const retireDow = DOW[retireUtc.getUTCDay()];
+  const MONTHS = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+  const retireDate = `${MONTHS[retireParts.month - 1]} ${retireParts.day}, ${retireParts.year}`;
+
+  const MS_PER_DAY = 86_400_000;
+  const totalDaysRemaining = Math.round(
+    (toUtcMs(retireParts) - toUtcMs(refParts)) / MS_PER_DAY,
+  );
+  const alreadyReached = totalDaysRemaining <= 0;
+
+  let rYears = 0;
+  let rMonths = 0;
+  let rDays = 0;
+  if (!alreadyReached) {
+    const remaining = computeCalendarAge(referenceDateRaw, retireDateIso);
+    if (!remaining || "error" in remaining) return null;
+    rYears = remaining.years;
+    rMonths = remaining.months;
+    rDays = remaining.days;
+  }
+
+  return {
+    retireDateIso,
+    retireDate,
+    retireDow,
+    rYears,
+    rMonths,
+    rDays,
+    totalDaysRemaining,
+    alreadyReached,
+    isLeapDayDob,
+  };
+}
 
 function todayStr(): string {
   return format(new Date(), "yyyy-MM-dd");
@@ -53,121 +325,34 @@ export default function AgeCalculator() {
 
   const result = useMemo(() => {
     if (!birth || !ageAt) return null;
-    const b = parse(birth, "yyyy-MM-dd", new Date());
-    const a = parse(ageAt, "yyyy-MM-dd", new Date());
-    if (!isValid(b) || !isValid(a)) return null;
-    if (a < b) return { error: "Age-at date must be on or after birth date." } as const;
+    const age = computeCalendarAge(birth, ageAt);
+    if (!age) return null;
+    if ("error" in age) return age;
 
-    // Calendar-math approach for years/months/days using borrow logic to
-    // normalize negative deltas against the preceding month's day count.
-    let years = a.getFullYear() - b.getFullYear();
-    let months = a.getMonth() - b.getMonth();
-    let days = a.getDate() - b.getDate();
-    if (days < 0) {
-      months -= 1;
-      // Last day of the month preceding `a`
-      const prevMonthLastDay = new Date(a.getFullYear(), a.getMonth(), 0).getDate();
-      days += prevMonthLastDay;
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-    // Defensive normalization (should already be in [0,11]; guard against any
-    // unexpected negative or >= 12 values caused by DST/leap quirks).
-    if (months >= 12) {
-      years += Math.floor(months / 12);
-      months = months % 12;
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-    if (years < 0) {
-      years = 0;
-      months = 0;
-      days = 0;
-    }
-
-    const totalMonths = years * 12 + months;
-    const totalDays = differenceInCalendarDays(a, b);
-    const totalWeeks = Math.floor(totalDays / 7);
-    const totalHours = totalDays * 24;
-    const totalMinutes = totalHours * 60;
-
-    const bornDow = DOW[b.getDay()];
-
-    // Next birthday: same month/day as birth, but in the year after `a` (or this year if not yet passed)
-    let nextBday = new Date(a.getFullYear(), b.getMonth(), b.getDate());
-    if (nextBday <= a) {
-      nextBday = new Date(a.getFullYear() + 1, b.getMonth(), b.getDate());
-    }
-    const daysToBday = differenceInCalendarDays(nextBday, a);
-    const bdayDow = DOW[nextBday.getDay()];
+    const next = computeNextBirthday(birth, ageAt);
+    if (!next) return null;
 
     return {
-      years,
-      months,
-      days,
-      totalMonths,
-      totalDays,
-      totalWeeks,
-      totalHours,
-      totalMinutes,
-      bornDow,
-      daysToBday,
-      bdayDow,
-      nextBday: format(nextBday, "MMM d, yyyy"),
+      ...age,
+      bornDow: next.bornDow,
+      daysToBday: next.daysToBday,
+      bdayDow: next.bdayDow,
+      nextBday: next.nextBday,
     };
   }, [birth, ageAt]);
 
   // ── Retirement date computation ──
+  const retirementAgeValidation = useMemo(
+    () => parseRetirementAgeInput(retirementAge),
+    [retirementAge],
+  );
+
   const retireResult = useMemo(() => {
-    if (!birth) return null;
-    const b = parse(birth, "yyyy-MM-dd", new Date());
-    if (!isValid(b)) return null;
-    const targetAge = parseNum(retirementAge);
-    if (targetAge <= 0) return null;
-
-    // Retirement date = DOB + targetAge calendar years.
-    // In JavaScript, new Date(nonLeapYear, 1, 29) overflows to March 1.
-    const retireDate = new Date(
-      b.getFullYear() + targetAge,
-      b.getMonth(),
-      b.getDate(),
-    );
-
-    const today = ageAt ? parse(ageAt, "yyyy-MM-dd", new Date()) : new Date();
-    if (!isValid(today)) return null;
-
-    // Time remaining until retirement
-    let rYears = retireDate.getFullYear() - today.getFullYear();
-    let rMonths = retireDate.getMonth() - today.getMonth();
-    let rDays = retireDate.getDate() - today.getDate();
-    if (rDays < 0) {
-      rMonths -= 1;
-      const prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-      rDays += prevMonthLastDay;
-    }
-    if (rMonths < 0) {
-      rYears -= 1;
-      rMonths += 12;
-    }
-
-    const totalDaysRemaining = differenceInCalendarDays(retireDate, today);
-    const alreadyReached = totalDaysRemaining <= 0;
-
-    return {
-      retireDate: format(retireDate, "MMM d, yyyy"),
-      retireDow: DOW[retireDate.getDay()],
-      rYears: Math.max(0, rYears),
-      rMonths: Math.max(0, rMonths),
-      rDays: Math.max(0, rDays),
-      totalDaysRemaining,
-      alreadyReached,
-      isLeapDayDob: b.getMonth() === 1 && b.getDate() === 29,
-    };
-  }, [birth, retirementAge, ageAt]);
+    if (!birth || !ageAt) return null;
+    const targetAge = retirementAgeValidation.value;
+    if (targetAge === null) return null;
+    return computeRetirementCountdown(birth, targetAge, ageAt);
+  }, [birth, retirementAgeValidation.value, ageAt]);
 
   return (
     <div className="space-y-6">
@@ -301,15 +486,28 @@ export default function AgeCalculator() {
                   onChange={(e) => setBirth(e.target.value)}
                 />
               </Field>
-              <Field label="Target Retirement Age" hint="e.g. 65 for standard retirement">
+              <Field label="Target Retirement Age" hint="Whole years only (e.g. 65)">
                 <TextInput
                   type="number"
-                  inputMode="decimal"
+                  inputMode="numeric"
+                  min={1}
+                  step={1}
                   value={retirementAge}
                   onChange={(e) => setRetirementAge(e.target.value)}
                   placeholder="65"
+                  aria-invalid={Boolean(retirementAgeValidation.error)}
+                  aria-describedby={retirementAgeValidation.error ? "retirement-age-error" : undefined}
                   className="tabular-nums"
                 />
+                {retirementAgeValidation.error && (
+                  <p
+                    id="retirement-age-error"
+                    role="alert"
+                    className="mt-1.5 text-xs font-medium text-red-600"
+                  >
+                    {retirementAgeValidation.error}
+                  </p>
+                )}
               </Field>
             </div>
             <p className="mt-3 text-xs text-brand-muted">
@@ -353,12 +551,12 @@ export default function AgeCalculator() {
               )}
               <p className="mt-3 text-xs text-brand-muted">
                 Retirement date = Date of Birth + target age in calendar years.
-                Feb 29 birthdays in non-leap target years roll to Feb 28.
+                For a February 29 birthday, the calculator uses March 1 in a non-leap target year.
               </p>
             </CalcCard>
           )}
 
-          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+          <ResultActions summaryText="Calnivo calculation result" disabled={!retireResult} />
         </>
       )}
 

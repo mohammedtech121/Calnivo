@@ -1,57 +1,50 @@
 "use client";
 
 import { useState } from "react";
-import { addDays, differenceInDays, format, parseISO, isValid } from "date-fns";
 import {
   CalcCard,
   Field,
   TextInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtNum, parseNum, clamp } from "@/lib/format";
+import { fmtNum } from "@/lib/format";
+import { useToday } from "@/hooks/use-today";
 import { ResultActions } from "@/components/calculator/ResultActions";
-import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
+import {
+  addCalendarDaysIso,
+  computeDueDateMetrics,
+  formatCalendarDateIso,
+} from "@/components/calculator/health/pregnancy-date";
 
 export default function DueDateCalculator() {
-  const defaultLmp = format(addDays(new Date(), -70), "yyyy-MM-dd");
-  const [lmpStr, setLmpStr] = useState(defaultLmp);
+  const todayIso = useToday();
+  const [lmpInput, setLmpInput] = useState<string | null>(null);
   const [cycleLen, setCycleLen] = useState("28");
 
-  const lmp = parseISO(lmpStr);
-  const cycle = parseNum(cycleLen);
-  const cycleAdj = cycle - 28;
+  const defaultLmp = todayIso ? addCalendarDaysIso(todayIso, -70) ?? "" : "";
+  const lmpStr = lmpInput !== null ? lmpInput : defaultLmp;
 
-  const valid = isValid(lmp) && cycle > 0;
+  const result = computeDueDateMetrics(lmpStr, cycleLen, todayIso);
+  const isOk = result.status === "ok";
 
-  const edd = valid ? addDays(lmp, 280 + cycleAdj) : null;
-  const today = new Date();
-  const gestDays = valid ? differenceInDays(today, lmp) : 0;
-  const gestWeeks = Math.floor(gestDays / 7);
-  const gestDayOfWeek = gestDays % 7;
+  const countdownSub =
+    result.status !== "ok"
+      ? ""
+      : result.dueStatus === "due_today"
+        ? "Due today · 0 days remaining"
+        : result.dueStatus === "upcoming"
+          ? `${result.weeksRemaining}w ${result.daysRemainder}d remaining`
+          : `${result.weeksRemaining}w ${result.daysRemainder}d past due`;
 
-  const daysRemaining = edd ? differenceInDays(edd, today) : 0;
-  const weeksRemaining = Math.floor(Math.abs(daysRemaining) / 7);
-  const daysRemainder = Math.abs(daysRemaining) % 7;
+  const absDays = result.status === "ok" ? Math.abs(result.daysRemaining) : 0;
+  const daysUnit = absDays === 1 ? "day" : "days";
 
-  const progressPct = clamp((gestDays / 280) * 100, 0, 100);
-
-  const trimester = !valid
-    ? "—"
-    : gestDays < 91
-      ? "First trimester"
-      : gestDays < 189
-        ? "Second trimester"
-        : "Third trimester";
-
-  // Trimester boundaries relative to LMP
-  const trimester1End = valid ? addDays(lmp, 91) : null;
-  const trimester2End = valid ? addDays(lmp, 189) : null;
-  const trimester3End = edd;
-
-  const fmtDate = (d: Date | null) =>
-    d && isValid(d) ? format(d, "MMM d, yyyy") : "—";
+  const summaryText =
+    result.status === "ok"
+      ? `Estimated due date: ${formatCalendarDateIso(result.eddIso)} (Day ${result.gestDays} of ${result.totalDays}, ${fmtNum(result.progressPct, 1)}%)`
+      : "Calnivo due date calculation";
 
   return (
     <div className="space-y-6">
@@ -61,7 +54,7 @@ export default function DueDateCalculator() {
             <TextInput
               type="date"
               value={lmpStr}
-              onChange={(e) => setLmpStr(e.target.value)}
+              onChange={(e) => setLmpInput(e.target.value)}
             />
           </Field>
           <Field
@@ -79,29 +72,69 @@ export default function DueDateCalculator() {
         </div>
       </CalcCard>
 
-      {valid && (
+      {result.status === "future_lmp" && (
+        <div
+          role="alert"
+          className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-brand-ink"
+        >
+          <p className="font-semibold">
+            Last menstrual period date is in the future
+          </p>
+          <p className="mt-1 text-brand-muted">
+            The entered LMP ({formatCalendarDateIso(result.lmpIso)}) is{" "}
+            {fmtNum(result.daysUntilLmp, 0)}{" "}
+            {result.daysUntilLmp === 1 ? "day" : "days"} after today (
+            {formatCalendarDateIso(result.todayIso)}). Gestational age and
+            progress cannot be calculated until the LMP date has passed.
+          </p>
+        </div>
+      )}
+
+      {result.status === "invalid_lmp" && (
+        <div
+          role="alert"
+          className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-brand-ink"
+        >
+          Enter a valid calendar date for the first day of your last menstrual
+          period.
+        </div>
+      )}
+
+      {result.status === "invalid_cycle" && (
+        <div
+          role="alert"
+          className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-brand-ink"
+        >
+          Enter a positive cycle length in days to calculate an estimated due
+          date.
+        </div>
+      )}
+
+      {result.status === "ok" && (
         <CalcCard title="Results">
           <ResultCard
             label="Estimated due date"
-            value={fmtDate(edd)}
-            sub={
-              daysRemaining >= 0
-                ? `${weeksRemaining}w ${daysRemainder}d remaining`
-                : `${weeksRemaining}w ${daysRemainder}d past due`
-            }
+            value={formatCalendarDateIso(result.eddIso)}
+            sub={countdownSub}
           />
 
           {/* Big countdown */}
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
               <div className="text-xs font-medium text-brand-muted">
-                Days until due
+                {result.dueStatus === "past_due"
+                  ? "Days past due"
+                  : "Days until due"}
               </div>
               <div className="mt-1 text-2xl font-bold text-brand-accent-deep tabular-nums">
-                {fmtNum(Math.abs(daysRemaining), 0)}
+                {fmtNum(absDays, 0)}
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
-                {daysRemaining >= 0 ? "days remaining" : "days past due"}
+                {result.dueStatus === "due_today"
+                  ? "due today"
+                  : result.dueStatus === "upcoming"
+                    ? `${daysUnit} remaining`
+                    : `${daysUnit} past due`}
               </div>
             </div>
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
@@ -109,11 +142,13 @@ export default function DueDateCalculator() {
                 Gestational age
               </div>
               <div className="mt-1 text-2xl font-bold text-brand-ink tabular-nums">
-                {gestWeeks}<span className="text-base font-semibold">w</span>{" "}
-                {gestDayOfWeek}<span className="text-base font-semibold">d</span>
+                {result.gestWeeks}
+                <span className="text-base font-semibold">w</span>{" "}
+                {result.gestDayOfWeek}
+                <span className="text-base font-semibold">d</span>
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
-                Day {gestDays} of 280
+                Day {result.gestDays} of {result.totalDays}
               </div>
             </div>
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
@@ -121,53 +156,65 @@ export default function DueDateCalculator() {
                 Current trimester
               </div>
               <div className="mt-1 text-lg font-bold text-brand-ink">
-                {trimester}
+                {result.trimester === 1
+                  ? "First trimester"
+                  : result.trimester === 2
+                    ? "Second trimester"
+                    : "Third trimester"}
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
-                {gestDays < 91
+                {result.trimester === 1
                   ? "Weeks 1–13"
-                  : gestDays < 189
+                  : result.trimester === 2
                     ? "Weeks 14–27"
-                    : "Weeks 28–40"}
+                    : `Weeks 28–${result.totalWeeksLabel}`}
               </div>
             </div>
           </div>
 
           {/* Progress bar */}
           <div className="mt-6">
-            <div className="mb-2 flex items-baseline justify-between">
+            <div className="mb-2 flex items-baseline justify-between gap-2">
               <div className="text-xs font-medium text-brand-muted">
-                Pregnancy progress (0–40 weeks)
+                Progress to estimated due date ({result.totalDays} days)
               </div>
               <div className="text-xs text-brand-muted tabular-nums">
-                {fmtNum(progressPct, 1)}% · week {gestWeeks} of 40
+                {fmtNum(result.progressPct, 1)}% · {result.gestWeeks}w{" "}
+                {result.gestDayOfWeek}d elapsed
               </div>
             </div>
             <div className="relative h-4 w-full overflow-hidden rounded-full bg-muted/60">
               <div
                 className="h-full bg-brand-accent-gradient"
-                style={{ width: `${progressPct}%` }}
+                style={{ width: `${result.progressPct}%` }}
               />
               {/* Trimester tick marks */}
               <div className="absolute inset-0 flex">
                 <div className="flex w-full">
-                  <div className="relative" style={{ width: `${(91 / 280) * 100}%` }}>
+                  <div
+                    className="relative"
+                    style={{ width: `${result.t1EndPct}%` }}
+                  >
                     <span className="absolute -top-1 right-0 h-6 w-px bg-brand-border" />
                   </div>
                   <div
                     className="relative"
-                    style={{ width: `${((189 - 91) / 280) * 100}%` }}
+                    style={{ width: `${result.t2SpanPct}%` }}
                   >
                     <span className="absolute -top-1 right-0 h-6 w-px bg-brand-border" />
                   </div>
                 </div>
               </div>
             </div>
-            <div className="mt-2 flex justify-between text-xs text-brand-muted">
+            <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-brand-muted">
               <span>LMP · Week 0</span>
-              <span>T1 end · {fmtDate(trimester1End)}</span>
-              <span>T2 end · {fmtDate(trimester2End)}</span>
-              <span>EDD · {fmtDate(trimester3End)}</span>
+              <span>
+                T1 end · {formatCalendarDateIso(result.trimester1EndIso)}
+              </span>
+              <span>
+                T2 end · {formatCalendarDateIso(result.trimester2EndIso)}
+              </span>
+              <span>EDD · {formatCalendarDateIso(result.eddIso)}</span>
             </div>
           </div>
 
@@ -176,7 +223,7 @@ export default function DueDateCalculator() {
             <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
               Trimester schedule
             </div>
-            <div className="overflow-hidden rounded-lg border border-brand">
+            <div className="overflow-x-auto rounded-lg border border-brand">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-muted/50 text-left text-brand-muted">
@@ -192,45 +239,47 @@ export default function DueDateCalculator() {
                     <td className="px-3 py-2 font-medium">First</td>
                     <td className="px-3 py-2 text-brand-muted">1 – 13</td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(lmp)}
+                      {formatCalendarDateIso(result.lmpIso)}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(trimester1End)}
+                      {formatCalendarDateIso(result.trimester1EndIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-xs">
-                      {gestDays < 91 ? "In progress" : "Complete"}
+                      {result.gestDays < 91 ? "In progress" : "Complete"}
                     </td>
                   </tr>
                   <tr>
                     <td className="px-3 py-2 font-medium">Second</td>
                     <td className="px-3 py-2 text-brand-muted">14 – 27</td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(addDays(lmp, 92))}
+                      {formatCalendarDateIso(result.trimester2StartIso)}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(trimester2End)}
+                      {formatCalendarDateIso(result.trimester2EndIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-xs">
-                      {gestDays < 91
+                      {result.gestDays < 91
                         ? "Upcoming"
-                        : gestDays < 189
+                        : result.gestDays < 189
                           ? "In progress"
                           : "Complete"}
                     </td>
                   </tr>
                   <tr>
                     <td className="px-3 py-2 font-medium">Third</td>
-                    <td className="px-3 py-2 text-brand-muted">28 – 40</td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(addDays(lmp, 190))}
+                    <td className="px-3 py-2 text-brand-muted">
+                      28 – {result.totalWeeksLabel}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(trimester3End)}
+                      {formatCalendarDateIso(result.trimester3StartIso)}
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      {formatCalendarDateIso(result.eddIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-xs">
-                      {gestDays < 189
+                      {result.gestDays < 189
                         ? "Upcoming"
-                        : gestDays < 280
+                        : result.gestDays < result.totalDays
                           ? "In progress"
                           : "Complete"}
                     </td>
@@ -249,14 +298,17 @@ export default function DueDateCalculator() {
         </CalcCard>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText={summaryText} disabled={!isOk} />
 
       <ExpandableSection
         title="Compare scenarios"
         subtitle="See how different inputs affect your result"
         badge="A/B"
       >
-        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
+        <p className="text-sm text-brand-muted">
+          Enter different values above to compare scenarios. Results update
+          automatically.
+        </p>
       </ExpandableSection>
 
       <LocalHistory calculatorId="due-date" />

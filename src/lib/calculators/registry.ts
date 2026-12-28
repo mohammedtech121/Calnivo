@@ -2498,7 +2498,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       definition:
         "An age calculator is a free online tool that calculates your exact age in years, months, and days from your date of birth. It also shows total days, weeks, and hours lived, plus a countdown to your next birthday.",
       formula:
-        "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
+        "Add the target age in whole years to the date of birth. For a February 29 birthday, this calculator uses March 1 in non-leap years. Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
       howToUse: [
         "Enter your date of birth in the 'Birth Date' field.",
         "Optionally change the 'Age At Date' to calculate age as of a past or future date (defaults to today).",
@@ -2547,12 +2547,12 @@ export const CALCULATORS: CalculatorMeta[] = [
       ],
       method: {
         formula:
-          "Target retirement date by DOB = birth date + chosen target age in calendar years (and optional months), using explicit month-end and leap-day handling (non-leap anniversaries of Feb 29 roll over to Mar 1 in this calculator). Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
+          "Add the target age in whole years to the date of birth. For a February 29 birthday, this calculator uses March 1 in non-leap years. Keep a personal target age distinct from country-specific statutory pension ages (e.g., U.S. SSA full retirement age is 67 for births in 1960 or later).",
         assumptions: [
           "The Gregorian calendar is used throughout, including for dates before its 1582 introduction (proleptic Gregorian).",
           "Birth date and age-at date are both valid calendar dates (Feb 29 only exists in leap years).",
           "Time of day is not considered — age changes at midnight, not at the exact hour of birth.",
-          "A Feb 29 birthday in a non-leap age-at year is treated as Feb 28 for the 'has the birthday passed' check (JavaScript Date behavior).",
+          "A Feb 29 birthday in a non-leap year rolls over to Mar 1 in both the next-birthday check and the retirement-date calculation (JavaScript Date behavior).",
         ],
         excludes: [
           "Time of birth (some cultures count age from the hour of birth).",
@@ -2562,15 +2562,15 @@ export const CALCULATORS: CalculatorMeta[] = [
         ],
       },
       limits: [
-        "Feb 29 birthdays roll to Feb 28 (or Mar 1, depending on jurisdiction) in non-leap years — legal age still increments on March 1 in most countries.",
-        "The total-days count includes the start date by convention (differenceInCalendarDays), so 'today' reads as 1 day, not 0. Adjust if your use case needs exclusive counting.",
+        "For a Feb 29 birthday, this calculator uses Mar 1 in non-leap years in both tabs; legal and pension rules may use Feb 28 or another date depending on jurisdiction.",
+        "The total-days count measures elapsed calendar days (differenceInCalendarDays), excluding the start date, so identical birth and age-at dates read as 0 days, not 1.",
         "Years/months/days breakdown is a human-friendly approximation; the total-days figure is the exact one.",
         "Dates before 1582 use the proleptic Gregorian calendar and may not match historical records kept under the Julian calendar.",
       ],
       sources: [
         {
-          title: "NIST — The Gregorian calendar and leap-year rules",
-          url: "https://www.nist.gov/pml/owm/metric-si/time",
+          title: "U.S. Naval Observatory — Leap Years",
+          url: "https://aa.usno.navy.mil/faq/leap_years",
         },
         {
           title: "ISO 8601 — Date and time format standard",

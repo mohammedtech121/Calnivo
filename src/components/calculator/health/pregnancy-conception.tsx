@@ -1,18 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { addDays, differenceInDays, format, parseISO, isValid } from "date-fns";
 import {
   CalcCard,
   Field,
   TextInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtNum, clamp } from "@/lib/format";
+import { fmtNum } from "@/lib/format";
+import { useToday } from "@/hooks/use-today";
 import { ResultActions } from "@/components/calculator/ResultActions";
-import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
+import {
+  addCalendarDaysIso,
+  computeConceptionMetrics,
+  formatCalendarDateIso,
+} from "@/components/calculator/health/pregnancy-date";
 
 type Mode = "due" | "birth";
 
@@ -49,45 +53,22 @@ function ModeToggle({
 }
 
 export default function PregnancyConceptionCalculator() {
+  const todayIso = useToday();
   const [mode, setMode] = useState<Mode>("due");
-  const [inputDate, setInputDate] = useState(
-    format(addDays(new Date(), 140), "yyyy-MM-dd"),
-  );
+  const [inputOverride, setInputOverride] = useState<string | null>(null);
 
-  const input = parseISO(inputDate);
-  const valid = isValid(input);
+  const defaultInputDate = todayIso
+    ? addCalendarDaysIso(todayIso, 140) ?? ""
+    : "";
+  const inputDate = inputOverride !== null ? inputOverride : defaultInputDate;
 
-  // EDD = LMP + 280 days; conception = LMP + 14 days = EDD - 266 days
-  // For birth date input, treat birth date as the actual delivery date —
-  // conception is still birthDate - 266 (gestation ~38 weeks from conception).
-  const conception = valid ? addDays(input, -266) : null;
-  const lmp = valid ? addDays(input, -280) : null;
+  const result = computeConceptionMetrics(inputDate, mode, todayIso);
+  const isOk = result.status === "ok";
 
-  // Fertile window — the standard medical definition is the 5 days before
-  // ovulation plus ovulation day (6 days total), because sperm can survive up
-  // to 5 days inside the body and the egg survives about 24 hours after
-  // ovulation. We label this "fertile window" and keep the ±2-day
-  // "ovulation window" as the narrower most-likely window around conception.
-  const fertileStart = valid ? addDays(conception!, -5) : null;
-  const fertileEnd = valid ? conception! : null;
-  const ovulationStart = valid ? addDays(conception!, -2) : null;
-  const ovulationEnd = valid ? addDays(conception!, 2) : null;
-
-  const today = new Date();
-  const daysSinceConception = valid
-    ? mode === "birth"
-      ? differenceInDays(today, conception!)
-      : differenceInDays(today, conception!)
-    : 0;
-  const gestWeeks = Math.floor(
-    (daysSinceConception + 14) / 7,
-  ); // gestational age = LMP-based, ~ conception + 2 weeks
-  const gestDayOfWeek = (daysSinceConception + 14) % 7;
-
-  const fmtDate = (d: Date | null) =>
-    d && isValid(d) ? format(d, "MMM d, yyyy") : "—";
-
-  const progressPct = clamp(((daysSinceConception + 14) / 280) * 100, 0, 100);
+  const summaryText =
+    result.status === "ok"
+      ? `Estimated conception date: ${formatCalendarDateIso(result.conceptionIso)} (LMP ≈ ${formatCalendarDateIso(result.lmpIso)})`
+      : "Calnivo conception estimate";
 
   return (
     <div className="space-y-6">
@@ -100,27 +81,42 @@ export default function PregnancyConceptionCalculator() {
             <TextInput
               type="date"
               value={inputDate}
-              onChange={(e) => setInputDate(e.target.value)}
+              onChange={(e) => setInputOverride(e.target.value)}
             />
           </Field>
         </div>
       </CalcCard>
 
-      {valid && (
+      {result.status === "invalid_date" && (
+        <div
+          role="alert"
+          className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-brand-ink"
+        >
+          Enter a valid calendar date for{" "}
+          {mode === "due" ? "the estimated due date" : "the date of birth"}.
+        </div>
+      )}
+
+      {result.status === "ok" && (
         <CalcCard title="Results">
           <ResultCard
             label="Estimated conception date"
-            value={fmtDate(conception)}
-            sub={`LMP ≈ ${fmtDate(lmp)}`}
+            value={formatCalendarDateIso(result.conceptionIso)}
+            sub={`LMP ≈ ${formatCalendarDateIso(result.lmpIso)}`}
           />
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div
+            className={
+              "mt-4 grid gap-3 " +
+              (mode === "due" ? "sm:grid-cols-3" : "sm:grid-cols-2")
+            }
+          >
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
               <div className="text-xs font-medium text-brand-muted">
                 Estimated LMP
               </div>
               <div className="mt-1 text-sm font-semibold text-brand-ink">
-                {fmtDate(lmp)}
+                {formatCalendarDateIso(result.lmpIso)}
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
                 Conception − 14 days
@@ -131,62 +127,73 @@ export default function PregnancyConceptionCalculator() {
                 Fertile window
               </div>
               <div className="mt-1 text-sm font-semibold text-brand-ink">
-                {fmtDate(fertileStart)} – {fmtDate(fertileEnd)}
+                {formatCalendarDateIso(result.fertileStartIso)} –{" "}
+                {formatCalendarDateIso(result.fertileEndIso)}
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
                 5 days before ovulation + ovulation day (6 days)
               </div>
             </div>
-            <div className="rounded-lg border border-brand bg-brand-canvas p-3">
-              <div className="text-xs font-medium text-brand-muted">
-                Current gestational age
+            {mode === "due" && (
+              <div className="rounded-lg border border-brand bg-brand-canvas p-3">
+                <div className="text-xs font-medium text-brand-muted">
+                  Current gestational age
+                </div>
+                <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
+                  {result.gestWeeks > 0
+                    ? `${result.gestWeeks}w ${result.gestDayOfWeek}d`
+                    : "Pre-conception"}
+                </div>
+                <div className="mt-0.5 text-xs text-brand-muted">
+                  Day {result.gestDays} of 280
+                </div>
               </div>
-              <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
-                {gestWeeks > 0 ? `${gestWeeks}w ${gestDayOfWeek}d` : "Pre-conception"}
-              </div>
-              <div className="mt-0.5 text-xs text-brand-muted">
-                Day {daysSinceConception + 14} of 280
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Progress bar */}
-          <div className="mt-5">
-            <div className="mb-2 flex items-baseline justify-between">
-              <div className="text-xs font-medium text-brand-muted">
-                Pregnancy progress
+          {/* Progress bar — only applicable when estimating a current pregnancy from a due date */}
+          {mode === "due" && (
+            <div className="mt-5">
+              <div className="mb-2 flex items-baseline justify-between">
+                <div className="text-xs font-medium text-brand-muted">
+                  Pregnancy progress
+                </div>
+                <div className="text-xs text-brand-muted tabular-nums">
+                  {fmtNum(result.progressPct, 1)}%
+                </div>
               </div>
-              <div className="text-xs text-brand-muted tabular-nums">
-                {fmtNum(progressPct, 1)}%
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-muted/60">
+                <div
+                  className="h-full bg-brand-accent-gradient"
+                  style={{ width: `${result.progressPct}%` }}
+                />
               </div>
             </div>
-            <div className="relative h-3 w-full overflow-hidden rounded-full bg-muted/60">
-              <div
-                className="h-full bg-brand-accent-gradient"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-          </div>
+          )}
 
           {/* Timeline */}
           <div className="mt-6">
             <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
               Timeline
             </div>
-            <div className="overflow-hidden rounded-lg border border-brand">
+            <div className="overflow-x-auto rounded-lg border border-brand">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-muted/50 text-left text-brand-muted">
                     <th className="px-3 py-2 font-medium">Event</th>
                     <th className="px-3 py-2 text-right font-medium">Date</th>
-                    <th className="px-3 py-2 text-right font-medium">Days from conception</th>
+                    <th className="px-3 py-2 text-right font-medium">
+                      Days from conception
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border text-brand-ink">
                   <tr>
-                    <td className="px-3 py-2 font-medium">Last menstrual period</td>
+                    <td className="px-3 py-2 font-medium">
+                      Last menstrual period
+                    </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(lmp)}
+                      {formatCalendarDateIso(result.lmpIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-brand-muted tabular-nums">
                       −14
@@ -197,16 +204,18 @@ export default function PregnancyConceptionCalculator() {
                       Fertile window starts
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(fertileStart)}
+                      {formatCalendarDateIso(result.fertileStartIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-brand-muted tabular-nums">
                       −5
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2 font-medium">Conception (estimate)</td>
+                    <td className="px-3 py-2 font-medium">
+                      Conception (estimate)
+                    </td>
                     <td className="px-3 py-2 text-right tabular-nums font-semibold">
-                      {fmtDate(conception)}
+                      {formatCalendarDateIso(result.conceptionIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-brand-muted tabular-nums">
                       0
@@ -217,7 +226,8 @@ export default function PregnancyConceptionCalculator() {
                       Ovulation window (most likely)
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {fmtDate(ovulationStart)} – {fmtDate(ovulationEnd)}
+                      {formatCalendarDateIso(result.ovulationStartIso)} –{" "}
+                      {formatCalendarDateIso(result.ovulationEndIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-brand-muted tabular-nums">
                       −2 to +2
@@ -228,7 +238,7 @@ export default function PregnancyConceptionCalculator() {
                       {mode === "birth" ? "Date of birth" : "Estimated due date"}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums font-semibold">
-                      {fmtDate(input)}
+                      {formatCalendarDateIso(result.inputIso)}
                     </td>
                     <td className="px-3 py-2 text-right text-brand-muted tabular-nums">
                       +266
@@ -240,27 +250,31 @@ export default function PregnancyConceptionCalculator() {
           </div>
 
           <div className="mt-5 rounded-lg border border-brand bg-brand-canvas p-3 text-xs leading-relaxed text-brand-muted">
-            Conception is back-calculated as <strong>due date − 266 days</strong>
-            (38 weeks gestation from conception). The <strong>fertile window</strong>{" "}
-            shown above is the five days before ovulation plus ovulation day — the
-            six days pregnancy is possible, because sperm can survive up to five
-            days inside the body and the egg survives about 24 hours after
-            ovulation. The narrower <strong>ovulation window</strong> (±2 days
-            around conception) is the most likely window for conception. Estimates
-            are approximate; irregular cycles and cycle-length variation can
-            shift the true date by several days.
+            Conception is back-calculated as{" "}
+            <strong>due date − 266 days</strong> (38 weeks gestation from
+            conception). The <strong>fertile window</strong> shown above is the
+            five days before ovulation plus ovulation day — the six days
+            pregnancy is possible, because sperm can survive up to five days
+            inside the body and the egg survives about 24 hours after ovulation.
+            The narrower <strong>ovulation window</strong> (±2 days around
+            conception) is the most likely window for conception. Estimates are
+            approximate; irregular cycles and cycle-length variation can shift
+            the true date by several days.
           </div>
         </CalcCard>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText={summaryText} disabled={!isOk} />
 
       <ExpandableSection
         title="Compare scenarios"
         subtitle="See how different inputs affect your result"
         badge="A/B"
       >
-        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
+        <p className="text-sm text-brand-muted">
+          Enter different values above to compare scenarios. Results update
+          automatically.
+        </p>
       </ExpandableSection>
 
       <LocalHistory calculatorId="pregnancy-conception" />

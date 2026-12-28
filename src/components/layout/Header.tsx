@@ -22,14 +22,14 @@ const CATEGORY_LINKS = [
 
 export function Header() {
   const [focused, setFocused] = useState(false);
-  const { query, setQuery, go, setHome } = useCalcNav();
+  const { query, setQuery } = useCalcNav();
 
   const results: CalculatorMeta[] = focused && query ? searchCalculators(query).slice(0, 8) : [];
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-brand bg-brand-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6 [&>button]:shrink-0">
-        <Logo onClick={setHome} />
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
+        <Logo />
 
         {/* Desktop category nav */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Calculator categories">
@@ -52,7 +52,15 @@ export function Header() {
         </nav>
 
         {/* Search */}
-        <div className="relative ml-auto min-w-0 flex-1 max-w-md">
+        <div
+          className="relative ml-auto min-w-0 flex-1 max-w-md"
+          onFocus={() => setFocused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setFocused(false);
+            }
+          }}
+        >
           <div
             className={cn(
               "flex items-center gap-2 rounded-xl border bg-white px-3 py-2 transition-all",
@@ -66,7 +74,6 @@ export function Header() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onFocus={() => setFocused(true)}
-              onBlur={() => setTimeout(() => setFocused(false), 150)}
               placeholder={`Search ${CALCULATORS.length} calculators…`}
               className="min-w-0 flex-1 text-ellipsis bg-transparent text-sm text-brand-ink placeholder:text-brand-muted/70 outline-none"
             />
@@ -90,10 +97,13 @@ export function Header() {
                   const Icon = r.icon;
                   return (
                     <li key={r.id}>
-                      <button
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => go(r.id)}
-                        className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-accent/60"
+                      <Link
+                        href={`/calculators/${r.id}`}
+                        onClick={() => {
+                          setQuery("");
+                          setFocused(false);
+                        }}
+                        className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent"
                       >
                         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/70 text-brand-accent-deep">
                           <Icon className="h-4 w-4" />
@@ -107,7 +117,7 @@ export function Header() {
                           </span>
                         </span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-brand-muted/60" />
-                      </button>
+                      </Link>
                     </li>
                   );
                 })}

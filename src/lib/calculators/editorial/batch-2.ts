@@ -13,7 +13,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         paragraphs: [
           "A price tag does not always tell a shopper what will appear at checkout. A percentage discount changes the selling price, a coupon may reduce it by a fixed amount, and sales tax may be calculated on a taxable base determined by local law. A transparent calculator makes those steps visible rather than displaying one unexplained “final total”. The order matters because tax applied before a discount can produce a different result from tax applied after a qualifying discount.",
           "The starting point is the original item price. Apply a percentage discount to the amount specified by the promotion, then apply any second discount according to the promotion’s terms. Next, identify the taxable amount. The final tax is the taxable amount multiplied by the entered rate. This is a mathematical model; it does not decide whether a coupon, shipping charge, service fee or product category is taxable in a particular state or locality.",
-          "A store coupon and a manufacturer coupon can have different sales-tax treatment. State revenue departments publish their own rules. California’s guidance, for example, distinguishes retailer discounts from manufacturer coupons and discusses how reimbursed coupons affect taxable sales. Kansas guidance has also described specific coupon treatment. Those examples demonstrate why a clear explanation must not state “sales tax is always charged after every discount” or “coupons always reduce tax”. Ask the user to enter a taxable base or provide a clearly labelled simplified assumption.",
+          "Look for who issued and funded the coupon. A store discount and a manufacturer coupon can leave you paying the same price before tax but different amounts at checkout. The California and Kansas guides below explain how those states treat discounts. For another state, check its revenue department before choosing the tax setting.",
         ],
       },
       {
@@ -28,8 +28,8 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "Taxable price can differ by place, product and coupon funding",
         paragraphs: [
           "For many ordinary retailer discounts, the amount paid for the item is relevant to the taxable selling price. However, a manufacturer coupon may be treated differently when the retailer receives reimbursement from a third party. Shipping may be taxable in some jurisdictions and exempt in others; mandatory charges, services, digital goods and bundled items can also have special rules. Because this calculator uses the tax rate and before-/after-discount setting you enter, verify local exemptions and shipping rules separately—it does not look up rates or taxability by ZIP code.",
-          "Consider a $100 item with a $10 retailer coupon and a $10 manufacturer coupon. Whether both coupons reduce the taxable amount can depend on who funds the coupon and how the transaction is treated by the jurisdiction. A one-line calculation that subtracts $20 from the price may not match a state’s tax guidance. An educational example should show the distinction and link to an official state department of revenue page. Users should be told to consult the local tax authority or retailer tax rules where the treatment matters.",
-          "A shopper may also encounter multiple tax rates on one receipt. A grocery item, prepared meal, clothing item and digital subscription may not share the same tax treatment. A single entered rate cannot model a basket that has different categories or local district rates. A complete explanation tells users to calculate separate groups or use the rate displayed by the merchant when appropriate. Avoid calling the output an official tax quote.",
+          "Minnesota provides a useful example. On a taxable item, Minnesota charges tax before applying a manufacturer coupon. A store coupon specific to the retailer and not reimbursed by a third party reduces the price first. To compare the two cases, enter $100 as the original price, a $10 fixed discount, zero percentage discounts and an illustrative 8% tax rate. The rate is hypothetical. Use the rate that applies at the place of sale for your own estimate.",
+          "Under Tax applies to, choose Original price for the manufacturer coupon. The tax is $8 and the checkout total is $98. Choose Discounted subtotal for the qualifying store coupon. Tax on $90 is $7.20, so the total is $97.20. If your receipt includes multiple tax rates, calculate each group separately. This example compares one coupon at a time. Other states can apply different rules.",
         ],
       },
       {
@@ -126,8 +126,8 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         url: "https://www.ksrevenue.gov/pub1510.html",
       },
       {
-        title: "Minnesota Department of Revenue - Coupons, Discounts, Rewards, Rebates and Other Forms of Payment",
-        url: "https://www.revenue.state.mn.us/sites/default/files/2025-12/FS167.pdf",
+        title: "Minnesota Department of Revenue — Coupons and Other Discounts",
+        url: "https://www.revenue.state.mn.us/guide/coupons-and-other-discounts",
       },
     ],
   },

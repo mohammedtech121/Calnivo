@@ -537,21 +537,20 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Loan Payment",
     description:
-      "Estimate loan payments with flexible compounding and compare grace-period options including interest-only, capitalized-interest, interest-free and term-extension scenarios.",
+      "Compare a payment holiday with interest-only payments. See how keeping or extending the loan term changes your monthly payment and total interest.",
     icon: Wallet,
     seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
     keywords: ["payment", "installment"],
     seo: {
       definition:
-        "A payment calculator is a free online tool that calculates the periodic payment for any loan based on principal, interest rate, number of periods, and compounding frequency. It handles flexible payment schedules — weekly, biweekly, monthly, quarterly, or annual — and any compounding convention.",
+        "The standard calculator uses the same schedule for payments and compounding. The grace period calculator uses monthly payments and lets you keep or extend the original term.",
       formula:
         "Standard amortizing payment: M = B × i ÷ [1 − (1 + i)^(−n)], where B is the balance when regular repayment starts, i is the periodic interest rate (annual nominal rate ÷ payments per year), and n is the remaining number of payments. During a capitalized-interest grace period of g months with no payments, B = P × (1 + i)^g. During an interest-only grace period, monthly interest is P × i and principal remains P.",
       howToUse: [
-        "Enter the loan principal amount.",
-        "Enter the annual interest rate.",
-        "Enter the total number of payments or the loan term.",
-        "Choose the payment and compounding frequency (weekly, monthly, quarterly, or annually).",
-        "Review the periodic payment, total interest, and total cost.",
+        "Enter the loan amount, term in months and annual interest rate.",
+        "In Standard Payment Calculator, choose Monthly, Quarterly, Semi-annual or Annual. Use a term that contains a whole number of payment periods.",
+        "In Grace Period Calculator, enter the number of grace months. Choose a full payment holiday to add interest to the balance, or make interest-only payments.",
+        "Keep the original maturity date or extend the term by the grace period. Compare the later monthly payment and total interest.",
       ],
       example:
         "An $18,000 loan at 7.2% nominal annual rate (i = 0.006/month) with a 6-month capitalized no-payment grace period grows to B = $18,657.80. Repaying over the remaining 54 months gives $405.53/mo; extending maturity so 60 full payments remain gives $371.21/mo. Paying interest-only during grace costs $108.00/mo and keeps principal at $18,000.",
@@ -562,11 +561,11 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "What is the formula for monthly payment with simple interest?",
-          a: "For a simple-interest installment loan, monthly payment = (P + P × r × t) / n, where P is principal, r is the annual rate, t is years, and n is the number of monthly payments. This is the standard formula used for many auto loans in the U.S.",
+          a: "With flat-rate interest, divide the original principal plus the interest charged on that principal for the entire term by the number of payments. This calculator models an amortizing loan where interest accrues on the outstanding balance. Check which method your lender uses.",
         },
         {
           q: "How does payment frequency affect total interest?",
-          a: "More frequent payments (e.g., biweekly instead of monthly) reduce total interest because principal is paid down sooner. Switching from monthly to biweekly on a 30-year mortgage typically cuts 5–7 years off the term.",
+          a: "The standard calculator sets the payment interval and compounding interval together. Compare total interest over the same term. A plan that includes extra payments also changes how quickly you repay principal.",
         },
         {
           q: "What is the difference between APR and interest rate?",
@@ -601,14 +600,13 @@ export const CALCULATORS: CalculatorMeta[] = [
       formula:
         "Future value combines a present-value amount and a series of contributions: FV = P × (1+r)^t + PMT × [((1+r)^t − 1) / r], where P is current savings, PMT is the monthly contribution, r is the monthly return (annual return ÷ 12), and t is the number of months until retirement.",
       howToUse: [
-        "Enter your current retirement savings balance.",
-        "Enter your total monthly contribution from all sources (your contribution plus any employer 401(k) match).",
-        "Enter the expected annual return (6–7% is a common pre-retirement assumption).",
-        "Enter the number of years until you retire.",
-        "Review the projected balance, total contributions, and total growth.",
+        "Enter your current age and the age when you plan to retire.",
+        "Enter your current savings and monthly contribution, including any employer match.",
+        "Enter the annual return you want to model. The calculator divides this rate by 12.",
+        "Compare the projected balance with your total contributions and investment growth.",
       ],
       example:
-        "A 35-year-old with $50,000 saved, contributing $500 per month at a 7% annual return until age 65 (30 years), would retire with about $1,015,776 — $230,000 from contributions ($50K starting balance + $180K monthly) and $785,776 from investment growth.",
+        "At age 35, you have $50,000 saved and add $500 at the end of each month. At a constant 7% annual rate compounded monthly, the projected balance at age 65 is $1,015,810.37. Over 30 years, you deposit $180,000. Including your starting balance, that’s $230,000 in contributions and $785,810.37 in projected growth.",
       faqs: [
         {
           q: "How much money do I need to retire?",
@@ -797,14 +795,12 @@ export const CALCULATORS: CalculatorMeta[] = [
       formula:
         "Future value adjusted for inflation = P × (1 + i)^t, where P is the original amount, i is the annual inflation rate, and t is the number of years. To find today's purchasing power of a future amount, divide by (1 + i)^t.",
       howToUse: [
-        "Enter the original dollar amount.",
-        "Enter the annual inflation rate (the long-term U.S. average is about 3%).",
-        "Enter the number of years.",
-        "Choose whether to compute future cost or present value.",
+        "Enter the amount, the number of years and an assumed annual inflation rate.",
+        "Compare Future Cost and Purchasing Power. Both results update as you change the inputs.",
         "Review the adjusted amount and the loss of purchasing power.",
       ],
       example:
-        "$100 in 2000 has the same buying power as about $181 in 2024, reflecting an average annual inflation rate of roughly 2.5%. Conversely, $100 today at 3% inflation will have the buying power of only about $74 in 10 years.",
+        "At a constant 3% annual inflation rate, a basket costing $100 today would cost $134.39 in 10 years. After the same 10 years, $100 in cash would buy what $74.41 buys today. These are projections using the rate you entered.",
       faqs: [
         {
           q: "How is inflation calculated?",
@@ -851,12 +847,12 @@ export const CALCULATORS: CalculatorMeta[] = [
       howToUse: [
         "Choose which variable to solve for: PV, FV, PMT, rate, or number of periods.",
         "Enter the known values for the other four variables.",
-        "Set the periodic interest rate and number of periods.",
-        "Optionally toggle beginning-of-period vs end-of-period payments.",
-        "Review the solved variable and the full TVM breakdown.",
+        "Use the same period for the rate, payments and number of periods. For monthly payments, divide the nominal annual percentage by 12.",
+        "Payments occur at the end of each period. Use a negative amount for cash you pay out.",
+        "Read the result for the selected variable and check the sign of each cash flow.",
       ],
       example:
-        "To save $50,000 over 10 years with a 7% annual return compounded monthly, you need to deposit about $289 per month. The $50,000 breaks down as roughly $34,685 in total contributions and $15,315 in investment growth.",
+        "To save $50,000 in 10 years, solve for PMT with PV = 0, FV = 50,000 and N = 120. For a 7% nominal annual return, enter 0.5833333333 as the monthly percentage. The result is −$288.88 per month. The minus sign represents money you deposit. Using the unrounded payment, deposits total $34,665.09 and growth accounts for $15,334.91.",
       faqs: [
         {
           q: "What is the time value of money?",
@@ -1673,14 +1669,14 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["ideal weight", "healthy weight"],
     seo: {
       definition:
-        "An ideal weight calculator estimates your healthy target body weight using several established formulas based on height and sex. It returns multiple reference values — Devine, Robinson, Miller, and Hamwi — so you can compare ranges rather than rely on a single number.",
+        "This calculator compares four adult weight estimates based on height and sex. The Devine, Robinson, Miller and Hamwi formulas use different assumptions. They cannot determine a healthy weight for an individual and are unsuitable for assessing children or teens.",
       formula:
         "Devine (most cited): Men = 50 kg + 2.3 kg per inch over 5 ft; Women = 45.5 kg + 2.3 kg per inch over 5 ft. Robinson: Men = 52 kg + 1.9 kg/in; Women = 49 kg + 1.7 kg/in. Miller: Men = 56.2 kg + 1.41 kg/in; Women = 53.1 kg + 1.36 kg/in. Hamwi: Men = 48 kg + 2.7 kg/in; Women = 45.5 kg + 2.2 kg/in.",
       howToUse: [
         "Select your biological sex.",
         "Enter your height in feet and inches or in centimeters.",
         "Results update as you type to show ideal weights from four formulas.",
-        "Compare the values and use the range as a healthy target zone.",
+        "Treat the results as reference values. A clinician can help interpret them in the context of your health.",
         "Adjust expectations for muscle mass, bone structure, and age.",
       ],
       example:
@@ -2292,20 +2288,20 @@ export const CALCULATORS: CalculatorMeta[] = [
       howToUse: [
         "Enter the minimum and maximum values that bound the range (both inclusive).",
         "Set how many numbers you want to generate.",
-        "Toggle 'No repeats' if every number must be unique — the count cannot exceed the range size.",
+        "Select No duplicates if each number must be unique. The count cannot exceed the range size.",
         "Optionally choose to sort the results ascending or descending.",
         "Click Generate to draw a fresh batch; each click produces a new independent set.",
       ],
       example:
-        "Generate 5 unique random numbers between 1 and 100. Set Min = 1, Max = 100, Count = 5, toggle 'No repeats' on, and click Generate. A typical result is [17, 42, 63, 84, 91] — five distinct integers, each uniformly distributed in [1, 100] with no repeats.",
+        "To pick five different practice questions from a set of 100, enter 1 for Minimum, 100 for Maximum and 5 for How many. Select No duplicates and press Generate. One possible sample is 17, 42, 63, 84 and 91.",
       faqs: [
         {
           q: "Can the random number generator avoid repeats?",
-          a: "Yes — turn on 'No repeats' before generating. The calculator then draws without replacement so every number in the batch is unique. If you ask for more unique numbers than the range can hold (e.g., 10 unique numbers from 1–5), it shows a clear error explaining the range is too small.",
+          a: "Yes. Select No duplicates before generating. If you ask for 10 distinct numbers from 1 to 5, the calculator asks you to increase the range or allow duplicates.",
         },
         {
           q: "How do I generate a random number between 1 and 100?",
-          a: "Set Min = 1, Max = 100, and Count = 1, then click Generate. Each click returns a fresh integer in [1, 100] inclusive. For a 'random number generator 1-100' with multiple draws, set Count to however many you need.",
+          a: "Enter 1 for Minimum, 100 for Maximum and 1 for How many, then press Generate. Both endpoints are included.",
         },
         {
           q: "Is the generator truly random?",
@@ -2595,22 +2591,20 @@ export const CALCULATORS: CalculatorMeta[] = [
       formula:
         "For date arithmetic, full calendar cycles are added or subtracted from the start date. Date difference = end date − start date, expressed in days; weeks = days ÷ 7, and years/months are derived from calendar-aware month-by-month counting so leap years and variable month lengths are handled correctly.",
       howToUse: [
-        "Pick a mode: 'Add/Subtract' to shift a date, or 'Duration' to measure between two dates.",
-        "Enter your start date (and end date, if in Duration mode).",
-        "Choose the units to add or subtract (days, weeks, months or years) and enter the amount.",
-        "Results update as you type to show the resulting date plus a breakdown of total days, weeks, months and years.",
-        "Use the result to plan deadlines, leases, project milestones or countdowns.",
+        "In Add / Subtract, choose a start date and direction. Enter a whole number and select days, weeks, months or years.",
+        "In Duration between, enter the two dates in either order. The results update automatically.",
+        "Total days measures the gap between dates. The weekday, weekend and hour counts include both dates.",
       ],
       example:
         "Adding 90 days to 2026-01-01 gives 2026-04-01. From 2025-03-14 to 2026-11-17, excluding the start date, the duration is 613 days, or 87 weeks and 4 days. That is 1 year, 8 months and 3 days.",
       faqs: [
         {
           q: "How do I add days to a date?",
-          a: "Enter the start date, choose 'Add', enter the number of days and click Calculate. Our calculator walks the calendar day-by-day so month lengths and leap years are handled correctly.",
+          a: "Select Add / Subtract, enter your start date, choose Add and set the unit to Days. The resulting date updates as you enter a whole number.",
         },
         {
           q: "How many days are between two dates?",
-          a: "Switch to Duration mode, enter both dates and click Calculate. The result shows the exact difference in days, plus the equivalent in weeks, months and years.",
+          a: "Select Duration between and enter both dates. Two identical dates give zero elapsed days. Monday to Tuesday gives one elapsed day.",
         },
         {
           q: "Does the date calculator handle leap years?",
@@ -2618,11 +2612,11 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "Can I subtract months from a date?",
-          a: "Yes. Pick 'Subtract', choose months, enter the amount and Calculate. The result rolls back the calendar month-by-month and adjusts the day if needed (e.g. March 31 − 1 month = February 28 or 29).",
+          a: "Yes. Select Subtract and choose Months. Subtracting one month from March 31 gives February 28 or February 29 in a leap year.",
         },
         {
           q: "What is a business day calculator?",
-          a: "A business-day calculator counts only Monday–Friday and optionally skips public holidays. This tool counts calendar days; for business-day math, exclude weekends manually from the total.",
+          a: "In Duration between, Business days counts Monday through Friday, including both dates when they are weekdays. Public holidays are not excluded. The Hours figure counts 24 hours for each included calendar date, regardless of daylight saving changes.",
         },
       ],
       relatedSearches: [
@@ -3045,7 +3039,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       definition:
         "A subnet calculator takes an IP address with CIDR notation (e.g. 192.168.1.1/24) and instantly returns the network address, broadcast address, subnet mask, wildcard mask and the range of usable host IPs.",
       formula:
-        "Subnet mask = 32-bit mask with the first `prefix` bits set to 1 (e.g. /24 → 255.255.255.0). Network address = IP AND mask. Broadcast address = network OR NOT(mask). Total hosts = 2^(32 − prefix); usable hosts = total − 2 (network and broadcast are reserved).",
+        "The prefix gives the number of leading ones in the IPv4 mask. A /24 mask is 255.255.255.0. The network address is the IP address AND the mask. The last address is the network address OR the inverse mask. The block contains 2^(32 − prefix) addresses. Through /30, subtract two for the network and broadcast addresses. A /31 point-to-point link uses both addresses. A /32 identifies one host.",
       howToUse: [
         "Enter the IPv4 address (e.g. 192.168.1.1).",
         "Enter the CIDR prefix length (0–32) after the slash, or pick from common presets (/24, /16, /8).",
@@ -3066,7 +3060,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "How many usable hosts are in a subnet?",
-          a: "Calculate 2^(32 − prefix) and subtract 2 (for the reserved network and broadcast addresses). A /24 has 254 usable hosts; a /26 has 62; a /30 has 2 (commonly used for point-to-point links).",
+          a: "A /24 has 254 usable addresses, a /26 has 62 and a /30 has 2. For a /31 point-to-point link, both addresses are usable. A /32 represents one address.",
         },
         {
           q: "What is CIDR notation?",

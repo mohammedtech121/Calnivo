@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "Nominal vs Effective Interest Rate: APR vs APY Explained",
   description:
     "A 12% nominal APR is not the same as 12% APY. Learn the difference between nominal APR and APY with a worked example.",

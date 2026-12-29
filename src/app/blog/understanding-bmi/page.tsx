@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "Understanding BMI: What It Means and How to Use It",
   description:
     "Learn what BMI is, how it's calculated, what the categories mean, and why it's a screening tool — not a diagnosis. Includes a free BMI calculator.",

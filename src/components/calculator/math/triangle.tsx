@@ -549,6 +549,22 @@ export default function TriangleCalculator() {
           </p>
         </CalcCard>
       )}
+
+      {result.triangle && (
+        <>
+          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+
+          <ExpandableSection
+            title="Compare scenarios"
+            subtitle="See how different inputs affect your result"
+            badge="A/B"
+          >
+            <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
+          </ExpandableSection>
+
+          <LocalHistory calculatorId="triangle" />
+        </>
+      )}
     </div>
   );
 }
@@ -592,18 +608,6 @@ function Stat({ label, value }: { label: string; value: string }) {
       <div className="mt-1 font-mono text-sm font-semibold text-brand-ink tabular-nums">
         {value}
       </div>
-
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
-
-      <ExpandableSection
-        title="Compare scenarios"
-        subtitle="See how different inputs affect your result"
-        badge="A/B"
-      >
-        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
-      </ExpandableSection>
-
-      <LocalHistory calculatorId="triangle" />
     </div>
   );
 }

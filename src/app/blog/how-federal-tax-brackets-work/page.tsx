@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "How Federal Tax Brackets Work in 2026 (With a Worked Example)",
   description:
     "The U.S. uses progressive tax brackets. Learn how marginal vs effective rates work on a $85,000 single filer in 2026, see the 2026 IRS brackets.",

@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "How Many Calories Should You Eat? A Guide to TDEE",
   description:
     "Learn how to calculate your Total Daily Energy Expenditure (TDEE), understand BMR, and use Calnivo's free calorie calculator to reach your fitness goals.",

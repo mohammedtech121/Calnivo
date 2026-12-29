@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "How Concrete Bag Counts Really Work (With a Verified Example)",
   description:
     "A 10×10 ft slab at 4 inches deep needs 33.3 cubic feet of concrete — about 56 bags of 80 lb, or 62 bags with 10% waste. Learn the exact formula.",
@@ -102,7 +103,8 @@ export default function Article() {
           <p>
             Bagged concrete is sold by weight, but what matters is the{" "}
             <strong className="text-brand-ink">yield</strong> — how much volume each bag produces
-            when mixed with water. The two common bag sizes:
+            when mixed with water. These approximate yields are for QUIKRETE Concrete Mix No.
+            1101. Check the label if you use a different mix.
           </p>
           <ul className="list-disc space-y-1 pl-6">
             <li>
@@ -148,18 +150,16 @@ export default function Article() {
 
           <h2 className="text-xl font-semibold text-brand-ink">Why the waste factor matters</h2>
           <p>
-            The exact calculation says 55.6 bags, so you might buy 56. But in practice you will
-            spill some, the subgrade is never perfectly flat, and the slab edges often need a
-            little extra to fill low spots. A{" "}
-            <strong className="text-brand-ink">10% waste factor</strong> is the industry standard
-            for bagged concrete — it pushes 56 bags to 62. Running out of concrete mid-pour is far
-            more expensive than buying 6 extra bags: a cold joint (where fresh concrete meets
-            partially-set concrete) creates a weak plane that can crack under load.
+            For this slab, the volume divided by the yield gives about 55.6 bags of 80 lb mix.
+            Without an allowance, round up to 56 bags. We chose 10% to illustrate
+            how uneven ground and spillage affect the order. Apply the allowance to
+            the unrounded quantity, then round up once to get 62 bags.
           </p>
           <p>
-            For larger pours (over 2 cubic yards, roughly 90 bags), ordering ready-mix delivered
-            by truck is usually cheaper than buying bags — and far less labor. The break-even is
-            around 1.5 cubic yards for most markets.
+            Before ordering, compare the price of those 62 bags plus any mixer rental with a
+            ready-mix quote for the same volume. Ask the supplier about delivery and
+            minimum-load fees. A small order can cost more per cubic yard than a
+            full truckload.
           </p>
 
           <h2 className="text-xl font-semibold text-brand-ink">
@@ -189,11 +189,10 @@ export default function Article() {
 
           <h2 className="text-xl font-semibold text-brand-ink">Water and mixing</h2>
           <p>
-            The bag yield (0.6 cu ft for an 80 lb bag) assumes you mix with the{" "}
-            <strong className="text-brand-ink">recommended amount of water</strong> — usually about
-            3 quarts per 80 lb bag. Too much water makes the concrete weaker and more prone to
-            cracking; too little makes it unworkable. Follow the water ratio on the bag exactly.
-            Adding a full gallon instead of 3 quarts can drop the strength by 20% or more.
+            Use the mixing directions on the bag for your exact product and bag size. Measure
+            the water for each batch. If your estimate comes up short, recalculate
+            the volume and bag count. Adding extra water to stretch the mix can
+            weaken the concrete.
           </p>
 
           <h2 className="text-xl font-semibold text-brand-ink">
@@ -207,9 +206,11 @@ export default function Article() {
             >
               Concrete Calculator
             </Link>{" "}
-            handles all the shape variants (slab, footing, column, round hole), converts between
-            cubic feet, yards and meters, and computes the exact bag count plus the 10% waste
-            rounded-up total. Enter your dimensions and it does the math instantly.
+            lets you reproduce the table. Choose Area, use inches as the measurement unit and
+            enter 100 square feet with a thickness of 4 inches. Set Extra waste % to
+            10. Choose the 80 lb bag for a total of 62 bags or the 60 lb bag for 82.
+            For a cylindrical pour, use Hole / Round column and enter the diameter
+            and height in the same unit.
           </p>
 
           <h2 className="text-xl font-semibold text-brand-ink">Important disclaimer</h2>
@@ -248,8 +249,8 @@ export default function Article() {
               url: "https://www.nist.gov/pml/special-publication-811",
             },
             {
-              name: "ACI — American Concrete Institute: guidelines for residential concrete",
-              url: "https://www.concrete.org/topics/concretetopics/topicdetail/concrete%20basics",
+              name: "QUIKRETE Concrete Mix No. 1101 — approximate bag yields (PDF)",
+              url: "https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf",
             },
           ]}
         />

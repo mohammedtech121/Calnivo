@@ -328,7 +328,7 @@ describe("C11 Conversion copy", () => {
 });
 
 
-describe("Approved L-ticket link replacements (23 placements)", () => {
+describe("Approved L-ticket link replacements and held citation checks", () => {
   const fileChecks: Array<[string, string, string, string, string]> = [
     ["L09a", "src/app/blog/15-year-vs-30-year-mortgage/page.tsx", "CFPB — Owning a home", "https://www.consumerfinance.gov/owning-a-home/", "https://www.consumerfinance.gov/owning-a-home/mortgage-basics/"],
     ["L13a", "src/app/blog/15-year-vs-30-year-mortgage/page.tsx", "CFPB — How loan term affects mortgage costs", "https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/", "https://www.freddiemac.com/education/homeownership/understanding-mortgages/15-vs-30-year-mortgage"],
@@ -412,13 +412,42 @@ describe("Approved L-ticket link replacements (23 placements)", () => {
     expect(retSources.some((s) => s.url === "https://www.investor.gov/introduction-investing/investing-basics")).toBe(false);
   });
 
-  test("HELD links remain untouched (L05a, L17a, interest registry.ts:528)", () => {
-    const concreteBlog = readFileSync("src/app/blog/how-concrete-bag-counts-work/page.tsx", "utf8");
-    expect(concreteBlog).toContain("https://www.concrete.org/topics/concretetopics/topicdetail/concrete%20basics");
+  test("L05a cites product-specific yields and keeps the extra allowance separate", () => {
+    const blog = readFileSync("src/app/blog/how-concrete-bag-counts-work/page.tsx", "utf8").replace(/\s+/g, " ");
+    expect(blog).not.toContain("https://www.concrete.org/topics/concretetopics/topicdetail/concrete%20basics");
+    expect(blog).toContain("https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf");
+    expect(blog).toContain("QUIKRETE Concrete Mix No. 1101 — approximate bag yields (PDF)");
+    expect(blog).not.toContain("is the industry standard");
+    expect(blog).toContain("when mixed with water. These approximate yields are for QUIKRETE Concrete Mix No. 1101. Check the label if you use a different mix.");
+    expect(blog).toContain("For this slab, the volume divided by the yield gives about 55.6 bags of 80 lb mix. Without an allowance, round up to 56 bags. We chose 10% to illustrate how uneven ground and spillage affect the order. Apply the allowance to the unrounded quantity, then round up once to get 62 bags.");
+    expect(blog).toContain("Before ordering, compare the price of those 62 bags plus any mixer rental with a ready-mix quote for the same volume. Ask the supplier about delivery and minimum-load fees. A small order can cost more per cubic yard than a full truckload.");
+    expect(blog).toContain("Use the mixing directions on the bag for your exact product and bag size. Measure the water for each batch. If your estimate comes up short, recalculate the volume and bag count. Adding extra water to stretch the mix can weaken the concrete.");
+    expect(blog).toContain("lets you reproduce the table. Choose Area, use inches as the measurement unit and enter 100 square feet with a thickness of 4 inches. Set Extra waste % to 10. Choose the 80 lb bag for a total of 62 bags or the 60 lb bag for 82. For a cylindrical pour, use Hole / Round column and enter the diameter and height in the same unit.");
+    const slab = { shape: "area" as const, length: "100", depth: "4", unit: "in",
+      quantity: "1", width: "", diameter: "", height: "", waste: "10" };
+    for (const [bagIdx, yieldFt, without, withWaste] of [[2, 0.60, 56, 62], [1, 0.45, 75, 82]]) {
+      const result = computeConcrete({ ...slab, bagIdx });
+      expect(result.bagYield).toBe(yieldFt);
+      expect(result.bagsRounded).toBe(withWaste);
+      expect(computeConcrete({ ...slab, bagIdx, waste: "0" }).bagsRounded).toBe(without);
+    }
+  });
 
-    const batch2 = readFileSync("src/lib/calculators/editorial/batch-2.ts", "utf8");
-    expect(batch2).toContain("https://www.revenue.state.mn.us/sites/default/files/2025-12/FS167.pdf");
+  test("L17a compares tax bases under the Minnesota guidance with a hypothetical rate", () => {
+    const guide = EDITORIAL_GUIDES["sales-tax"];
+    expect(guide.sources.some((s) => s.url.endsWith("/FS167.pdf"))).toBe(false);
+    expect(guide.sources).toContainEqual({
+      title: "Minnesota Department of Revenue — Coupons and Other Discounts",
+      url: "https://www.revenue.state.mn.us/guide/coupons-and-other-discounts",
+    });
+    const paragraphs = guide.sections.flatMap((section) => section.paragraphs);
+    expect(paragraphs).toContain("Look for who issued and funded the coupon. A store discount and a manufacturer coupon can leave you paying the same price before tax but different amounts at checkout. The California and Kansas guides below explain how those states treat discounts. For another state, check its revenue department before choosing the tax setting.");
+    expect(paragraphs).toContain("Minnesota provides a useful example. On a taxable item, Minnesota charges tax before applying a manufacturer coupon. A store coupon specific to the retailer and not reimbursed by a third party reduces the price first. To compare the two cases, enter $100 as the original price, a $10 fixed discount, zero percentage discounts and an illustrative 8% tax rate. The rate is hypothetical. Use the rate that applies at the place of sale for your own estimate.");
+    expect(paragraphs).toContain("Under Tax applies to, choose Original price for the manufacturer coupon. The tax is $8 and the checkout total is $98. Choose Discounted subtotal for the qualifying store coupon. Tax on $90 is $7.20, so the total is $97.20. If your receipt includes multiple tax rates, calculate each group separately. This example compares one coupon at a time. Other states can apply different rules.");
+    expect([100, 90].map((basis) => (100 - 10 + basis * 0.08).toFixed(2))).toEqual(["98.00", "97.20"]);
+  });
 
+  test("the held interest registry citation remains untouched", () => {
     const interestSources = CALCULATOR_MAP.interest.seo!.sources!;
     expect(interestSources).toContainEqual({
       title: "Federal Reserve — Saving and compound interest",

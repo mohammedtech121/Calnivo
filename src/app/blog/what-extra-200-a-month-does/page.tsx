@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "What an Extra $200 a Month Really Does to Your Mortgage",
   description:
     "See exactly what happens when you add $200 a month to your mortgage payment. On a $320,000 loan at 6.5%, extra payments cut 6 years off the term.",

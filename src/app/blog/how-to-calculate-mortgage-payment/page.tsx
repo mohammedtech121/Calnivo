@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "How to Calculate Your Mortgage Payment: A Complete Guide",
   description:
     "Learn the mortgage payment formula, understand what factors affect your monthly payment, and use Calnivo's free mortgage calculator to plan your home purchase.",

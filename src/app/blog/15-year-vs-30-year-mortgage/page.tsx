@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "15-Year vs 30-Year Mortgage: Which Costs Less?",
   description:
     "Compare a 15-year vs 30-year mortgage on the same $320,000 loan at 6.5%. See the monthly payment, total interest, and total cost side-by-side.",

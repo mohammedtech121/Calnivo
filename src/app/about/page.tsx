@@ -122,9 +122,8 @@ export default function AboutPage() {
               Meet the Founders
             </h2>
             <p className="mt-2">
-              Calnivo has two founders. Each is responsible for a distinct part
-              of the platform, and each calculator page and article is authored
-              and reviewed by one named founder.
+              Mohammed Khan writes our blog articles. Hammad Khan reviews them
+              for clarity and accuracy.
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {/* Mohammed Khan */}
@@ -139,11 +138,8 @@ export default function AboutPage() {
                   Co-founder · Engineering &amp; content
                 </p>
                 <p className="mt-2 text-sm text-brand-muted">
-                  Mohammed builds and maintains the calculators. He writes the
-                  step-by-step explanations and worked examples you see on each
-                  page, checks every formula against its primary source, and
-                  runs the automated tests in our repository before a calculator
-                  is published. He is the named author on the calculator pages.
+                  Mohammed builds and maintains the calculators and writes their
+                  explanations and worked examples.
                 </p>
               </div>
               {/* Hammad Khan */}
@@ -158,22 +154,14 @@ export default function AboutPage() {
                   Co-founder · Research &amp; editorial
                 </p>
                 <p className="mt-2 text-sm text-brand-muted">
-                  Hammad directs the calculator roadmap and reviews the
-                  long-form articles. He researches primary sources (IRS, CFPB,
-                  CDC, ACOG, NIST, WHO), confirms the figures against
-                  independent calculations, and edits every article for clarity
-                  and accuracy before it is published. He is the named author
-                  on the blog and legal pages.
+                  Hammad plans new calculators and reviews articles. He checks
+                  the sources, calculations and wording.
                 </p>
               </div>
             </div>
             <p className="mt-3 text-xs text-brand-muted">
-              We do not currently use an outside medical or financial reviewer.
-              Pages are labelled “authored” and “reviewed” by the two founders
-              rather than “medically reviewed” or “financially reviewed”,
-              because we cannot claim a credential we do not hold. When a page
-              needs a qualified outside reviewer, we name them with their real
-              qualification — until then we avoid the claim.
+              The review credit on each article refers to editorial review by a
+              co-founder. We do not claim independent medical or financial review.
             </p>
           </section>
 

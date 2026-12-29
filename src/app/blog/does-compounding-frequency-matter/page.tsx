@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "Does Compounding Frequency Matter? Daily vs Monthly vs Annual",
   description:
     "Does compounding frequency actually change your returns? See the real numbers: $10,000 at 5% for 20 years across annual, monthly, and daily compounding.",

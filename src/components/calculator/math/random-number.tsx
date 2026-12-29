@@ -280,6 +280,22 @@ export default function RandomNumberCalculator() {
           </>
         )}
       </CalcCard>
+
+      {!error && generated && numbers.length > 0 && (
+        <>
+          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+
+          <ExpandableSection
+            title="Compare scenarios"
+            subtitle="See how different inputs affect your result"
+            badge="A/B"
+          >
+            <p className="text-sm text-brand-muted">Change the range or count, then press Generate to draw a new sample.</p>
+          </ExpandableSection>
+
+          <LocalHistory calculatorId="random-number" />
+        </>
+      )}
     </div>
   );
 }
@@ -291,18 +307,6 @@ function SummaryStat({ label, value }: { label: string; value: string }) {
       <div className="mt-1 font-mono text-sm font-semibold text-brand-ink tabular-nums">
         {value}
       </div>
-
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
-
-      <ExpandableSection
-        title="Compare scenarios"
-        subtitle="See how different inputs affect your result"
-        badge="A/B"
-      >
-        <p className="text-sm text-brand-muted">Enter different values above to compare scenarios. Results update automatically.</p>
-      </ExpandableSection>
-
-      <LocalHistory calculatorId="random-number" />
     </div>
   );
 }

@@ -58,7 +58,7 @@ describe("Ticket 20 follow-up: 21 approved editorial corrections", () => {
     expect(b4).not.toContain("The last instruction is for the developer only.");
   });
 
-  test("GPA row 41 math verified independently and 17 low-priority passages untouched", () => {
+  test("GPA row 41 math verified independently and revised comparison guidance", () => {
     const res = computeRaiseGpa(2.7, 110, 3.0, 10, 4.0);
     expect(res).not.toBeNull();
     expect(res!.requiredGpa).toBeCloseTo(6.3, 6);
@@ -70,12 +70,12 @@ describe("Ticket 20 follow-up: 21 approved editorial corrections", () => {
     const pctSrc = read("src/components/calculator/math/percentage.tsx");
     expect(pctSrc).not.toContain('"undefined"');
 
-    // Low-priority retained samples remain untouched
+    // Retain the updated comparison and allowance guidance
     const b1 = read("src/lib/calculators/editorial/batch-1.ts");
     const b4 = read("src/lib/calculators/editorial/batch-4.ts");
-    expect(b1).toContain("A transparent calculator helps compare arithmetic without ranking one option as universally best.");
-    expect(b4).toContain("A transparent calculator labels its result “estimated volume” and not “exact amount to order”.");
-    expect(b4).toContain("A transparent calculator does not tell every visitor that 7% is correct.");
+    expect(b1).toContain("Compare how much cash you need during the pause with the interest you would pay over the full term.");
+    expect(b4).toContain("Treat the calculated volume as an estimate and confirm the order quantity with your supplier.");
+    expect(b4).toContain("The 7% allowance here is an example you can change.");
   });
 
   test("percentage Successive mode with start=0, +20%, -20% yields 0, multiplier 0.96, net -4%", () => {

@@ -7,7 +7,8 @@ import {
   TextInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtMoney, fmtNum, parseNum } from "@/lib/format";
+import { fmtMoney } from "@/lib/format";
+import { investmentProjection } from "@/lib/calculators/projections";
 import { LineChart } from "./_shared";
 import { ResultActions } from "@/components/calculator/ResultActions";
 import { ExplainResult } from "@/components/calculator/ExplainResult";
@@ -20,53 +21,10 @@ export default function InvestmentCalculator() {
   const [years, setYears] = useState("20");
   const [rate, setRate] = useState("8");
 
-  const r = useMemo(() => {
-    const P = parseNum(initial);
-    const PMT = parseNum(monthly);
-    const y = parseNum(years);
-    const months = y * 12;
-    const monthlyRate = parseNum(rate) / 100 / 12;
-    let fv = P;
-    if (months <= 0) {
-      fv = P;
-    } else if (monthlyRate === 0) {
-      fv = P + PMT * months;
-    } else if (monthlyRate <= -1) {
-      fv = P;
-    } else {
-      const f = Math.pow(1 + monthlyRate, months);
-      if (isFinite(f)) {
-        fv = P * f + PMT * ((f - 1) / monthlyRate);
-      } else {
-        fv = P;
-      }
-    }
-    if (!isFinite(fv)) fv = P;
-    const invested = P + PMT * months;
-    const earnings = fv - invested;
-    return { P, PMT, months, y, fv, invested, earnings };
-  }, [initial, monthly, years, rate]);
-
-  const chartData = useMemo(() => {
-    const P = parseNum(initial);
-    const PMT = parseNum(monthly);
-    const monthlyRate = parseNum(rate) / 100 / 12;
-    const y = Math.min(parseNum(years), 100); // cap iterations for chart
-    const data: number[] = [];
-    for (let i = 0; i <= y; i++) {
-      const m = i * 12;
-      let v = P;
-      if (monthlyRate === 0) {
-        v = P + PMT * m;
-      } else if (monthlyRate > -1) {
-        const f = Math.pow(1 + monthlyRate, m);
-        v = isFinite(f) ? P * f + PMT * ((f - 1) / monthlyRate) : P;
-      }
-      if (!isFinite(v)) v = P;
-      data.push(v);
-    }
-    return data;
-  }, [initial, monthly, rate, years]);
+  const r = useMemo(
+    () => investmentProjection(initial, monthly, years, rate),
+    [initial, monthly, years, rate],
+  );
 
   return (
     <div className="space-y-4">
@@ -108,36 +66,44 @@ export default function InvestmentCalculator() {
           </div>
         </CalcCard>
 
-        <div className="space-y-4">
-          <ResultCard
-            label="Future Value"
-            value={fmtMoney(r.fv)}
-            sub={`After ${fmtNum(r.y, 0)} years`}
-          />
-          <div className="grid grid-cols-2 gap-3">
+        {!r ? (
+          <p role="alert" className="text-sm text-red-600">
+            Enter nonnegative amounts and a duration in whole months, such as 1.5 years for 18 months. The monthly rate must exceed −100%.
+          </p>
+        ) : (
+          <div className="min-w-0 space-y-4 [overflow-wrap:anywhere]">
             <ResultCard
-              label="Total Invested"
-              value={fmtMoney(r.invested)}
-              highlight={false}
+              label="Future Value"
+              value={fmtMoney(r.fv)}
+              sub={`After ${r.durationLabel}`}
             />
-            <ResultCard
-              label="Total Earnings"
-              value={fmtMoney(r.earnings)}
-              highlight={false}
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <ResultCard
+                label="Total Invested"
+                value={fmtMoney(r.invested)}
+                highlight={false}
+              />
+              <ResultCard
+                label="Total Earnings"
+                value={fmtMoney(r.earnings)}
+                highlight={false}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      <CalcCard title="Growth Over Time">
-        <LineChart data={chartData} />
-        <div className="mt-2 flex justify-between text-xs text-brand-muted">
-          <span>Today</span>
-          <span>Year {fmtNum(r.y, 0)}</span>
-        </div>
-      </CalcCard>
+      {r && (
+        <CalcCard title="Growth Over Time">
+          <LineChart data={r.chart} />
+          <div className="mt-2 flex justify-between text-xs text-brand-muted">
+            <span>Today</span>
+            <span>{r.durationLabel}</span>
+          </div>
+        </CalcCard>
+      )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={!r} />
 
       <ExpandableSection
         title="Compare scenarios"

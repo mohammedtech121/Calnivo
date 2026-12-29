@@ -12,15 +12,11 @@
 
 export const NOINDEX_CALCULATOR_IDS: ReadonlySet<string> = new Set([
   "concrete",
-  "subnet",
-  "random-number",
   "sales-tax",
   "pregnancy-conception",
   "ideal-weight",
   "body-fat",
   "bmr",
-  "inflation",
-  "investment",
 ]);
 
 /** Returns true if the calculator ID should be noindexed (pending rewrite). */

@@ -765,41 +765,77 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Investment",
     description:
-      "Estimate the future value of an investment with regular contributions.",
+      "Estimate future value, total deposits and earnings from a starting balance and monthly contributions. Compare an assumed return with 0% growth.",
     icon: TrendingUp,
+    seoTitle: "Investment Calculator with Monthly Deposits",
     keywords: ["investment", "future value", "growth"],
     seo: {
       definition:
-        "An investment calculator is a free online tool that estimates the future value of an investment based on an initial deposit, regular contributions, expected rate of return, and time horizon. Use it to model stocks, ETFs, mutual funds, and other growth investments and to see the long-term power of compound growth.",
+        "This calculator projects a starting balance and monthly deposits at a constant return. It separates what you put in from the change in value so you can compare different savings plans.",
       formula:
         "Future value = P × (1+r)^t + PMT × [((1+r)^t − 1) / r], where P is the initial investment, PMT is the periodic contribution, r is the periodic return, and t is the number of periods. For monthly contributions, divide the annual return by 12 and multiply the years by 12.",
       howToUse: [
         "Enter your initial investment amount.",
         "Enter your monthly contribution. Deposits are made at the end of each month.",
-        "Enter the expected annual rate of return.",
-        "Enter the time horizon in years.",
+        "Enter an assumed nominal annual return as a percentage. The calculator compounds monthly.",
+        "Enter the time in years. Use a duration that gives a whole number of months, such as 1.5 years for 18 months.",
         "Review the future value, total contributions, and total investment growth.",
       ],
       example:
         "Investing $10,000 today and $300 at the end of each month for 25 years at an 8% annual return compounded monthly gives $358,709.68. The initial deposit and monthly contributions total $100,000. Investment growth accounts for $258,709.68.",
       faqs: [
         {
-          q: "What is a good return on investment?",
-          a: "Historically, the U.S. stock market (S&P 500) has returned about 10% per year before inflation, or about 7% after inflation. Bonds return around 4–5%, while high-yield savings and CDs typically return 3–5% in a normal rate environment.",
+          q: "How can I compare the effect of two return assumptions?",
+          a: "Keep the starting balance, monthly deposits and years the same. Try a 0% return first to see the value of your deposits alone. Then enter another rate and compare Total Earnings. Actual market returns can be negative and vary from month to month.",
         },
         {
           q: "How much will $10,000 be worth in 20 years at 7%?",
-          a: "$10,000 invested at 7% compounded monthly for 20 years grows to $40,387.39 — about a 4× return. Adding $300 per month (end-of-month) over the same period brings the final balance to $196,665.39.",
+          a: "With $10,000 initially and no new deposits, a hypothetical 7% nominal annual return compounded monthly gives $40,387.39 after 20 years. Adding $300 at the end of each month gives $196,665.39.",
         },
         {
           q: "How do I calculate investment growth with monthly contributions?",
           a: "Use FV = P × (1+r)^t + PMT × [((1+r)^t − 1) / r], with r as the monthly return (annual ÷ 12) and t as the number of months. Spreadsheet apps also have a FV(rate, nper, pmt, pv) function for this.",
         },
         {
-          q: "Does investment income get taxed?",
-          a: "In taxable brokerage accounts, yes — long-term capital gains (held over one year) are taxed at 0%, 15%, or 20% depending on income, while short-term gains are taxed as ordinary income. Tax-advantaged accounts like IRAs and 401(k)s defer or eliminate this tax.",
+          q: "Does the result include taxes or fees?",
+          a: "No. Total Earnings is the projected balance minus your initial investment and monthly deposits. The calculator does not determine taxable gains or deduct account fees, taxes or inflation.",
         },
       ],
+      resultGuide: [
+        "Check the first two months with $1,000 initially, $100 per month and a 12% nominal annual return. In month one, $10 of growth comes before the deposit, leaving $1,110. In month two, growth is $11.10, so the new balance is $1,221.10. Contributions total $1,200 and earnings are $21.10.",
+        "To compare in a spreadsheet, use FV(8%/12, 25*12, -300, -10000, 0) for the 25-year example. The final zero puts each contribution at month end. A spreadsheet set to the beginning of the month gives those contributions one more month of growth."
+      ],
+      method: {
+        formula: "With starting balance P, monthly deposit D, monthly rate r and n months, future value = P × (1 + r)ⁿ + D × [(1 + r)ⁿ − 1] ÷ r. Divide the annual percentage by 1,200 for r. At 0%, the balance is P + n × D.",
+        assumptions: [
+          "The initial balance earns a return from the start. Each deposit first earns a return in the following month.",
+          "The rate stays constant over the projection."
+        ],
+        excludes: [
+          "Withdrawals and changes to the monthly contribution.",
+          "Fees, tax, inflation and variations in market returns."
+        ]
+      },
+      limits: [
+        "The assumed return is a scenario. The calculator does not fetch historical prices or predict returns.",
+        "A negative rate can leave the balance below the total deposited. Total Earnings then shows a loss.",
+        "The line chart samples the projection over the entire period. It cannot show the price swings an investment might experience."
+      ],
+      sources: [
+        {
+          title: "Investor.gov — Compound interest calculator",
+          url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+        },
+        {
+          title: "Microsoft — FV and payment timing",
+          url: "https://support.microsoft.com/en-us/office/fv-function-2eef9f44-a084-4c61-bdd8-4fe4bb1b71b3"
+        },
+        {
+          title: "Investor.gov — Stocks and investment risk",
+          url: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "investment growth calculator",
         "ROI calculator",
@@ -817,18 +853,19 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Inflation",
     description:
-      "See how the purchasing power of money changes over time due to inflation.",
+      "Compare the future cost of a basket of goods with the purchasing power of cash. Change the annual rate and years to test different scenarios.",
     icon: LineChart,
+    seoTitle: "Inflation Calculator for Purchasing Power",
     keywords: ["inflation", "purchasing power"],
     seo: {
       definition:
-        "An inflation calculator is a free online tool that shows how the purchasing power of money changes over time due to inflation. Use it to see what a past dollar amount is worth today, to project what today's money will be worth in the future, or to compare historical prices across decades.",
+        "The inflation calculator applies the annual percentage you enter to a starting amount. Future Cost estimates what the same basket would cost later. Purchasing Power expresses a fixed cash balance in today’s dollars.",
       formula:
         "Future value adjusted for inflation = P × (1 + i)^t, where P is the original amount, i is the annual inflation rate, and t is the number of years. To find today's purchasing power of a future amount, divide by (1 + i)^t.",
       howToUse: [
         "Enter the amount, the number of years and an assumed annual inflation rate.",
         "Compare Future Cost and Purchasing Power. Both results update as you change the inputs.",
-        "Review the adjusted amount and the loss of purchasing power.",
+        "Read Real Value Loss for rising prices or Real Value Gain for falling prices.",
       ],
       example:
         "At a constant 3% annual inflation rate, a basket costing $100 today would cost $134.39 in 10 years. After the same 10 years, $100 in cash would buy what $74.41 buys today. These are projections using the rate you entered.",
@@ -838,18 +875,49 @@ export const CALCULATORS: CalculatorMeta[] = [
           a: "The U.S. Bureau of Labor Statistics tracks the Consumer Price Index (CPI), a basket of goods and services. Year-over-year inflation = (CPI this year − CPI last year) ÷ CPI last year × 100%.",
         },
         {
-          q: "What is the average U.S. inflation rate?",
-          a: "Over the last 30 years, U.S. inflation has averaged about 2.5% per year. From 2021–2023 it spiked to 6–8%, the highest since the early 1980s, before easing back toward the Federal Reserve's 2% target.",
+          q: "Can I look up historical US inflation here?",
+          a: "This calculator uses one assumed annual rate. For a comparison between two historical years, use the Bureau of Labor Statistics CPI Inflation Calculator linked below. It uses the US city average CPI for All Urban Consumers.",
         },
         {
           q: "How much will $100,000 be worth in 20 years at 3% inflation?",
-          a: "At 3% annual inflation, $100,000 today has the buying power of about $55,368 in 20 years — nearly half its current purchasing power. This is why long-term investments need to outpace inflation.",
+          a: "If prices rise by 3% a year for 20 years, a fixed $100,000 would buy what $55,367.58 buys today. The cash balance itself stays at $100,000.",
         },
         {
-          q: "What's the difference between CPI and PCE inflation?",
-          a: "CPI measures what urban consumers pay for a fixed basket of goods. PCE (Personal Consumption Expenditures) covers a broader range of spending and is the Federal Reserve's preferred inflation gauge. PCE typically runs about 0.3 percentage points lower than CPI.",
+          q: "Why might my own costs change faster than the CPI?",
+          a: "The CPI measures price changes across a representative basket. If a larger share of your spending goes to an item whose price rises quickly, your own costs can grow faster. Try separate rates for categories such as rent and groceries.",
         },
       ],
+      resultGuide: [
+        "For a basket costing $100, set Years to 10 and Inflation Rate to 3%. Future Cost rises by $34.39, but the purchasing power of a fixed $100 falls by $25.59. These changes differ because one calculation multiplies by the price factor and the other divides by it.",
+        "To check a falling-price scenario, enter $100, one year and −2%. The basket would cost $98.00. A fixed $100 would buy what $102.04 buys today, a real gain of 2.04%."
+      ],
+      method: {
+        formula: "For an amount A, years n and annual rate i in decimal form, the price factor is (1 + i)ⁿ. Future cost = A × factor. Purchasing power = A ÷ factor. The percentage loss is (1 − 1 ÷ factor) × 100. A negative loss is displayed as a gain.",
+        assumptions: [
+          "The same price change compounds each year.",
+          "The cash balance earns no interest."
+        ],
+        excludes: [
+          "Historical CPI lookups, changes in spending habits and changes in income.",
+          "Interest, account charges and taxes."
+        ]
+      },
+      limits: [
+        "At 0% inflation, both dollar amounts equal the starting amount, even over many years.",
+        "A rate of −100% would make the price factor zero after a year, leaving no divisor for purchasing power. Enter a higher rate.",
+        "A single assumed rate can help compare budgets. Actual prices for specific goods may move differently."
+      ],
+      sources: [
+        {
+          title: "US Bureau of Labor Statistics — Historical CPI inflation calculator",
+          url: "https://www.bls.gov/data/inflation_calculator.htm"
+        },
+        {
+          title: "US Bureau of Labor Statistics — Consumer Price Index questions and answers",
+          url: "https://www.bls.gov/cpi/questions-and-answers.htm"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "inflation calculator",
         "historical inflation calculator",
@@ -2344,20 +2412,21 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "math",
     short: "Random Number",
     description:
-      "Generate random numbers within a custom range, with optional uniqueness.",
+      "Pick whole numbers between two inclusive limits. Choose how many to generate, prevent repeats and sort the results for a classroom or a sample.",
     icon: Shuffle,
+    seoTitle: "Random Number Generator with No Duplicates",
     keywords: ["random", "number", "generator"],
     seo: {
       definition:
-        "A random number generator is a free online tool that produces one or more random integers inside a custom range. Use it for raffles, classrooms, dice-style games, sampling, and 'pick a number' decisions — with an optional 'no repeats' mode that guarantees every result is unique.",
+        "Generate a list of integers between two inclusive limits. For a practice set, number the questions first and select No duplicates to choose each question at most once in a draw.",
       formula:
-        "Each number is drawn with uniform probability using the browser's cryptographic random source (crypto.getRandomValues) and rejection sampling: a random 32-bit integer is rolled, and any value that would bias the modulo result is discarded and re-rolled. For 'no repeats' mode, a Fisher–Yates shuffle of the full range (small spans) or a Set-based draw (large spans) guarantees distinct results with no repeats.",
+        "Range size = maximum − minimum + 1. With No duplicates selected, each draw removes one available value. Otherwise every draw uses the whole range.",
       howToUse: [
         "Enter the minimum and maximum values that bound the range (both inclusive).",
-        "Set how many numbers you want to generate.",
+        "Enter a whole number from 1 to 10,000 in How many.",
         "Select No duplicates if each number must be unique. The count cannot exceed the range size.",
         "Optionally choose to sort the results ascending or descending.",
-        "Click Generate to draw a fresh batch; each click produces a new independent set.",
+        "Press Generate. Changing a setting clears the previous result. Press Generate again for another sample.",
       ],
       example:
         "To pick five different practice questions from a set of 100, enter 1 for Minimum, 100 for Maximum and 5 for How many. Select No duplicates and press Generate. One possible sample is 17, 42, 63, 84 and 91.",
@@ -2371,18 +2440,49 @@ export const CALCULATORS: CalculatorMeta[] = [
           a: "Enter 1 for Minimum, 100 for Maximum and 1 for How many, then press Generate. Both endpoints are included.",
         },
         {
-          q: "Is the generator truly random?",
-          a: "It uses the browser's cryptographic random source (window.crypto.getRandomValues with a Uint32Array) combined with rejection sampling. That makes the output uniformly distributed and unpredictable — suitable for raffles, sampling, and decisions. (For cryptographic secrets like passwords, use a dedicated password generator.)",
+          q: "What source does the generator use?",
+          a: "It draws numbers in your browser using crypto.getRandomValues. If the browser cannot provide that source, the tool shows an error. Choosing No duplicates applies within one generated list. Separate lists can overlap.",
         },
         {
           q: "What's the largest range I can use?",
-          a: "The range (max − min + 1) can be as large as 2^32 (about 4.3 billion). For non-unique draws there is no practical cap; for unique draws, large ranges use a Set-based algorithm so memory stays proportional to the count you request, not the range size.",
+          a: "A range can contain up to 4,294,967,296 integers, including both endpoints. Each endpoint must be a safe whole number in JavaScript. You can request up to 10,000 results at a time.",
         },
         {
           q: "Why can't I generate 10 unique numbers from a range of 1 to 5?",
           a: "A range of 1–5 only contains 5 distinct integers, so it's impossible to draw 10 unique values. The calculator detects this and shows 'Cannot generate 10 unique numbers from a range of only 5 values (1–5)' instead of returning duplicates.",
         },
       ],
+      resultGuide: [
+        "For a quick check, set Minimum to 4, Maximum to 6 and How many to 3. Select No duplicates and ascending order. The only possible sorted list is 4, 5, 6. The mean is 5.00. Clear No duplicates and the same number can occur more than once.",
+        "To assign five different questions from a list of 100, keep the results in draw order if the first number goes to the first student. For a reading list, ascending order makes the page numbers easier to follow. Choose the order before generating."
+      ],
+      method: {
+        formula: "The number of available integers is maximum − minimum + 1. For example, −2 to 2 contains five values including zero. In a unique draw, each selected value leaves the pool. Sorting happens after selection.",
+        assumptions: [
+          "Minimum and Maximum are both included.",
+          "With repeats allowed, a value remains eligible after it is drawn."
+        ],
+        excludes: [
+          "Decimal values, weighted choices and named entries.",
+          "A record of numbers used in earlier draws."
+        ]
+      },
+      limits: [
+        "A range from 1 to 5 cannot supply six different questions. Reduce How many, expand the range or clear No duplicates.",
+        "The largest allowed range contains 4,294,967,296 values. The maximum list length is 10,000.",
+        "For a one-number result the summary table is hidden. For a longer list, Count includes repeated values."
+      ],
+      sources: [
+        {
+          title: "MDN — Browser random values",
+          url: "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"
+        },
+        {
+          title: "MDN — Safe integer limits",
+          url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isSafeInteger"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "random number generator no repeats",
         "random number generator 1-100",
@@ -3167,19 +3267,20 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "Subnet",
     description:
-      "Calculate network, broadcast, subnet mask and host range from an IP/CIDR.",
+      "Enter an IPv4 address and CIDR prefix to find the mask, block size and usable range. See how /31 point-to-point links and /32 host routes differ.",
     icon: Network,
+    seoTitle: "IPv4 Subnet Calculator for CIDR and Host Ranges",
     keywords: ["subnet", "ip", "cidr", "network"],
     seo: {
       definition:
-        "A subnet calculator takes an IP address with CIDR notation (e.g. 192.168.1.1/24) and instantly returns the network address, broadcast address, subnet mask, wildcard mask and the range of usable host IPs.",
+        "Enter a dotted IPv4 address in the first field and the prefix length in CIDR. The calculator shows the block containing that address, its masks and the first and last usable addresses.",
       formula:
         "The prefix gives the number of leading ones in the IPv4 mask. A /24 mask is 255.255.255.0. The network address is the IP address AND the mask. The last address is the network address OR the inverse mask. The block contains 2^(32 − prefix) addresses. Through /30, subtract two for the network and broadcast addresses. A /31 point-to-point link uses both addresses. A /32 identifies one host.",
       howToUse: [
         "Enter the IPv4 address (e.g. 192.168.1.1).",
-        "Enter the CIDR prefix length (0–32) after the slash, or pick from common presets (/24, /16, /8).",
-        "Results update as you type to show the network address, broadcast, mask and host range.",
-        "Use the wildcard mask for ACLs on Cisco-style equipment and the host count for capacity planning.",
+        "Enter the prefix length as a number from 0 to 32, without a slash. A preset replaces both fields.",
+        "Read Network, Subnet mask and Usable hosts. For /31 and /32, the broadcast field shows Not applicable.",
+        "Compare Total addresses with Usable hosts to see which addresses have been reserved.",
         "For multiple subnets, repeat with each CIDR block.",
       ],
       example:
@@ -3187,11 +3288,11 @@ export const CALCULATORS: CalculatorMeta[] = [
       faqs: [
         {
           q: "What is a /24 subnet?",
-          a: "A /24 (CIDR prefix 24) uses 24 bits for the network portion and 8 bits for hosts, giving a subnet mask of 255.255.255.0 and 2^8 − 2 = 254 usable host addresses. It is the most common home and small-office subnet.",
+          a: "A /24 uses 24 bits for the network prefix and leaves 8 bits for addresses. That gives 256 addresses. With the network and broadcast addresses reserved, 254 remain for hosts.",
         },
         {
           q: "How do I find the network and broadcast address?",
-          a: "Bitwise AND the IP with the subnet mask to get the network address; bitwise OR the network address with the wildcard (inverse) mask to get the broadcast. For 192.168.1.1/24: network = 192.168.1.0, broadcast = 192.168.1.255.",
+          a: "The network address is the first address in the block. For prefixes through /30 the last address is the broadcast address. For example, 192.168.1.1/24 belongs to the block from 192.168.1.0 through 192.168.1.255. The /31 and /32 cases have no separate broadcast address.",
         },
         {
           q: "How many usable hosts are in a subnet?",
@@ -3206,6 +3307,41 @@ export const CALCULATORS: CalculatorMeta[] = [
           a: "A wildcard mask is the inverse of a subnet mask (every bit flipped) and is used in Cisco ACLs and OSPF configuration. For 255.255.255.0, the wildcard mask is 0.0.0.255, meaning the last octet is ignored when matching addresses.",
         },
       ],
+      resultGuide: [
+        "Choose the 203.0.113.7/28 preset. The mask is 255.255.255.240, leaving four address bits. The block runs from 203.0.113.0 to 203.0.113.15. The usable range starts at 203.0.113.1 and ends at 203.0.113.14.",
+        "Keep 203.0.113.7 and change the prefix to 31. On a point-to-point link, both 203.0.113.6 and 203.0.113.7 are endpoints. At 32, the first and last host are both 203.0.113.7. Neither case reserves a separate broadcast address."
+      ],
+      method: {
+        formula: "For prefix p, the block has 2^(32 − p) addresses. The first p bits of the subnet mask are ones. Applying the mask to the address gives the start of the block. The wildcard mask flips the mask bits.",
+        assumptions: [
+          "For /0 through /30, the count reserves the first and last address.",
+          "The /31 count assumes a point-to-point link. A /32 denotes one host."
+        ],
+        excludes: [
+          "IPv6, address occupancy and provider-specific reservations.",
+          "Reachability and routing policy."
+        ]
+      },
+      limits: [
+        "The count describes the address block. A router, gateway or service may already use some of the addresses.",
+        "Scope checks only the three RFC 1918 private ranges. Outside RFC 1918 includes special-purpose addresses and does not establish public reachability.",
+        "The IP class is a historical label. The prefix you enter determines the block size."
+      ],
+      sources: [
+        {
+          title: "RFC 4632 — CIDR block sizes and host routes",
+          url: "https://www.rfc-editor.org/rfc/rfc4632.txt"
+        },
+        {
+          title: "RFC 3021 — Point-to-point /31 addressing",
+          url: "https://www.rfc-editor.org/rfc/rfc3021.txt"
+        },
+        {
+          title: "RFC 1918 — Private IPv4 address ranges",
+          url: "https://www.rfc-editor.org/rfc/rfc1918.txt"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "subnet calculator CIDR",
         "IP subnet calculator",

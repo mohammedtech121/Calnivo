@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "How Due Dates Are Calculated: Naegele's Rule, Conception and IVF",
   description:
     "Your due date is not 9 months from conception — it is 280 days from your last menstrual period. Learn Naegele's rule, cycle adjustment, and IVF dates.",

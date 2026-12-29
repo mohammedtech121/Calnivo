@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "Retirement Planning: How Much Do You Really Need?",
   description:
     "A practical guide to retirement planning — how to estimate your retirement needs, understand withdrawal rates, and use Calnivo's retirement calculator.",

@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "Longer Loan, Lower Rate: Which Actually Costs Less?",
   description:
     "A 36-month loan at 9% vs a 72-month loan at 6% — the lower rate looks better, but the longer term costs $485 more in interest. Learn why.",

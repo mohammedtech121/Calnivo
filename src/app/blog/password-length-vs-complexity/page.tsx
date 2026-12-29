@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ArticleTrustFooter } from "@/components/blog/ArticleTrustFooter";
 
 export const metadata = {
+  authors: [{ name: "Mohammed Khan" }],
   title: "Password Length vs Complexity: Which Matters More?",
   description:
     "A 16-character password from 87 symbols has 103.1 bits of entropy. Learn how length and complexity combine, and why length usually wins.",

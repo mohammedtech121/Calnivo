@@ -13,7 +13,7 @@ import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
-// 32-bit ops using BigInt for safety
+// IPv4 addresses are stored as unsigned 32-bit numbers.
 function ipToInt(ip: string): number | null {
   const parts = ip.trim().split(".");
   if (parts.length !== 4) return null;
@@ -51,56 +51,58 @@ function isPrivate(ipInt: number): boolean {
   return false;
 }
 
+export function subnetDetails(ipStr: string, cidrStr: string) {
+  const ip = ipToInt(ipStr);
+  if (ip === null) return { error: "Invalid IPv4 address." } as const;
+  const cidr = parseInt(cidrStr, 10);
+  if (!/^\d+$/.test(cidrStr.trim()) || cidr < 0 || cidr > 32) {
+    return { error: "CIDR must be an integer 0–32." } as const;
+  }
+
+  // Build mask with 32-bit math
+  const mask = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+  const wildcard = (~mask) >>> 0;
+  const network = (ip & mask) >>> 0;
+  const broadcast = (network | wildcard) >>> 0;
+
+  const firstOctet = (ip >>> 24) & 0xff;
+  const cls = ipClass(firstOctet);
+  const priv = isPrivate(ip);
+
+  const totalHosts = cidr >= 32 ? 1 : 2 ** (32 - cidr);
+  const usableHosts =
+    cidr === 32 ? 1 : cidr === 31 ? 2 : Math.max(0, totalHosts - 2);
+  // RFC 3021: in /31 networks both addresses are usable hosts.
+  // For /32 the single address is the host itself.
+  const firstHost = cidr === 32 ? network : cidr === 31 ? network : (network + 1) >>> 0;
+  const lastHost = cidr === 32 ? network : cidr === 31 ? broadcast : (broadcast - 1) >>> 0;
+
+  const binaryIp = [(ip >>> 24) & 0xff, (ip >>> 16) & 0xff, (ip >>> 8) & 0xff, ip & 0xff]
+    .map((o) => o.toString(2).padStart(8, "0"))
+    .join(".");
+
+  return {
+    ip,
+    mask,
+    wildcard,
+    network,
+    broadcast: cidr < 31 ? intToIp(broadcast) : "Not applicable",
+    scope: priv ? "RFC 1918 private" : "Outside RFC 1918",
+    firstHost,
+    lastHost,
+    totalHosts,
+    usableHosts,
+    cls,
+    cidr,
+    binaryIp,
+  };
+}
+
 export default function SubnetCalculator() {
   const [ipStr, setIpStr] = useState<string>("192.168.1.1");
   const [cidrStr, setCidrStr] = useState<string>("24");
 
-  const result = useMemo(() => {
-    const ip = ipToInt(ipStr);
-    if (ip === null) return { error: "Invalid IPv4 address." } as const;
-    const cidr = parseInt(cidrStr, 10);
-    if (!/^\d+$/.test(cidrStr.trim()) || cidr < 0 || cidr > 32) {
-      return { error: "CIDR must be an integer 0–32." } as const;
-    }
-
-    // Build mask with 32-bit math
-    const mask = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
-    const wildcard = (~mask) >>> 0;
-    const network = (ip & mask) >>> 0;
-    const broadcast = (network | wildcard) >>> 0;
-
-    const firstOctet = (ip >>> 24) & 0xff;
-    const cls = ipClass(firstOctet);
-    const priv = isPrivate(ip);
-
-    const totalHosts = cidr >= 32 ? 1 : 2 ** (32 - cidr);
-    const usableHosts =
-      cidr === 32 ? 1 : cidr === 31 ? 2 : Math.max(0, totalHosts - 2);
-    // RFC 3021: in /31 networks both addresses are usable hosts.
-    // For /32 the single address is the host itself.
-    const firstHost = cidr === 32 ? network : cidr === 31 ? network : (network + 1) >>> 0;
-    const lastHost = cidr === 32 ? network : cidr === 31 ? broadcast : (broadcast - 1) >>> 0;
-
-    const binaryIp = [(ip >>> 24) & 0xff, (ip >>> 16) & 0xff, (ip >>> 8) & 0xff, ip & 0xff]
-      .map((o) => o.toString(2).padStart(8, "0"))
-      .join(".");
-
-    return {
-      ip,
-      mask,
-      wildcard,
-      network,
-      broadcast,
-      firstHost,
-      lastHost,
-      totalHosts,
-      usableHosts,
-      cls,
-      priv,
-      cidr,
-      binaryIp,
-    };
-  }, [ipStr, cidrStr]);
+  const result = useMemo(() => subnetDetails(ipStr, cidrStr), [ipStr, cidrStr]);
 
   return (
     <div className="space-y-6">
@@ -150,16 +152,16 @@ export default function SubnetCalculator() {
 
       <CalcCard title="Results">
         {!result ? null : "error" in result ? (
-          <p className="text-sm text-red-600">{result.error}</p>
+          <p role="alert" className="text-sm text-red-600">{result.error}</p>
         ) : (
           <div className="space-y-4">
             <ResultCard
               label="Network address"
               value={`${intToIp(result.network)}/${result.cidr}`}
-              sub={`IP class ${result.cls}${result.priv ? " · Private" : " · Public"}`}
+              sub={`IP class ${result.cls} · ${result.scope}`}
             />
 
-            <div className="overflow-hidden rounded-lg border border-brand">
+            <div className="overflow-x-auto rounded-lg border border-brand">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-muted/50 text-left text-xs font-medium uppercase tracking-wide text-brand-muted">
@@ -175,7 +177,7 @@ export default function SubnetCalculator() {
                     label="Network"
                     value={`${intToIp(result.network)}/${result.cidr}`}
                   />
-                  <Row label="Broadcast address" value={intToIp(result.broadcast)} />
+                  <Row label="Broadcast address" value={result.broadcast} />
                   <Row
                     label="First usable host"
                     value={intToIp(result.firstHost)}
@@ -185,7 +187,7 @@ export default function SubnetCalculator() {
                     value={intToIp(result.lastHost)}
                   />
                   <Row
-                    label="Total hosts"
+                    label="Total addresses"
                     value={fmtNum(result.totalHosts, 0)}
                   />
                   <Row
@@ -195,7 +197,7 @@ export default function SubnetCalculator() {
                   <Row label="IP class" value={result.cls} />
                   <Row
                     label="Scope"
-                    value={result.priv ? "Private" : "Public"}
+                    value={result.scope}
                   />
                 </tbody>
               </table>
@@ -213,7 +215,7 @@ export default function SubnetCalculator() {
         )}
       </CalcCard>
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={"error" in result} />
 
       <ExpandableSection
         title="Compare scenarios"
@@ -232,7 +234,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <tr className="border-t border-brand">
       <td className="px-3 py-2 text-brand-muted">{label}</td>
-      <td className="px-3 py-2 text-right font-semibold tabular-nums text-brand-ink">
+      <td className="px-3 py-2 text-right [overflow-wrap:anywhere] font-semibold tabular-nums text-brand-ink">
         {value}
       </td>
     </tr>

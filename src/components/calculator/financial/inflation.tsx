@@ -7,7 +7,8 @@ import {
   TextInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtMoney, fmtPct, parseNum } from "@/lib/format";
+import { fmtMoney, fmtPct } from "@/lib/format";
+import { inflationProjection } from "@/lib/calculators/projections";
 import { ResultActions } from "@/components/calculator/ResultActions";
 import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
@@ -18,35 +19,10 @@ export default function InflationCalculator() {
   const [years, setYears] = useState("10");
   const [rate, setRate] = useState("3");
 
-  const r = useMemo(() => {
-    const a = parseNum(amount);
-    const n = parseNum(years);
-    const i = parseNum(rate) / 100;
-    let factor = 0;
-    if (i <= -1) {
-      // Pathological deflation — value goes to 0 (purchasing power → ∞)
-      factor = 0;
-    } else if (i === 0) {
-      factor = 1;
-    } else {
-      const base = 1 + i;
-      if (base > 0 || Number.isInteger(n)) {
-        factor = Math.pow(base, n);
-        if (!isFinite(factor)) factor = base > 1 ? Number.MAX_VALUE : 0;
-      } else {
-        factor = 0;
-      }
-    }
-    const futureCost = a * factor;
-    // When factor is 0 (100% deflation), purchasing power is effectively unbounded.
-    // Display the original amount as a safe proxy: at 100% deflation prices went to 0,
-    // so $a today still buys $a worth of goods at the new (zero) price level.
-    const purchasingPower =
-      factor > 0 ? a / factor : a;
-    const realValueLoss = factor > 0 ? (1 - 1 / factor) * 100 : -Infinity;
-    const realReturn = i > 0 ? ((1 + 0) / (1 + i / 100) - 1) * 100 : 0; // nominal=0 assumption placeholder
-    return { a, n, i, factor, futureCost, purchasingPower, realValueLoss, realReturn };
-  }, [amount, years, rate]);
+  const r = useMemo(
+    () => inflationProjection(amount, years, rate),
+    [amount, years, rate],
+  );
 
   return (
     <div className="space-y-4">
@@ -80,50 +56,48 @@ export default function InflationCalculator() {
           </div>
         </CalcCard>
 
-        <div className="space-y-4">
-          <ResultCard
-            label="Future Cost (same goods)"
-            value={fmtMoney(r.futureCost)}
-            sub={`In ${r.n} years at ${fmtPct(r.i * 100)} inflation`}
-          />
-          <div className="grid grid-cols-2 gap-3">
+        {!r ? (
+          <p role="alert" className="text-sm text-red-600">
+            Enter a nonnegative amount and duration, and an inflation rate above −100%.
+          </p>
+        ) : (
+          <div className="min-w-0 space-y-4 [overflow-wrap:anywhere]">
             <ResultCard
-              label="Purchasing Power"
-              value={fmtMoney(r.purchasingPower)}
-              highlight={false}
+              label="Future Cost (same goods)"
+              value={fmtMoney(r.futureCost)}
+              sub={`In ${r.n} ${r.n === 1 ? "year" : "years"} at ${fmtPct(r.i * 100)} inflation`}
             />
-            <ResultCard
-              label="Real Value Loss"
-              value={fmtPct(r.realValueLoss)}
-              highlight={false}
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <ResultCard
+                label="Purchasing Power"
+                value={fmtMoney(r.purchasingPower)}
+                highlight={false}
+              />
+              <ResultCard
+                label={r.realValueLoss < 0 ? "Real Value Gain" : "Real Value Loss"}
+                value={fmtPct(Math.abs(r.realValueLoss))}
+                highlight={false}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      <CalcCard title="What This Means">
-        <div className="space-y-3 text-sm leading-relaxed text-brand-muted">
-          <p>
-            An item costing{" "}
-            <span className="font-medium text-brand-ink">{fmtMoney(r.a)}</span>{" "}
-            today will likely cost{" "}
-            <span className="font-medium text-brand-ink">
-              {fmtMoney(r.futureCost)}
-            </span>{" "}
-            in {r.n} years if prices rise at {fmtPct(r.i * 100)} per year.
-          </p>
-          <p>
-            Conversely, {fmtMoney(r.a)} you stash under the mattress today would
-            have the buying power of just{" "}
-            <span className="font-medium text-brand-ink">
-              {fmtMoney(r.purchasingPower)}
-            </span>{" "}
-            after the same period.
-          </p>
-        </div>
-      </CalcCard>
+      {r && (
+        <CalcCard title="What This Means">
+          <div className="space-y-3 text-sm leading-relaxed text-brand-muted [overflow-wrap:anywhere]">
+            <p>
+              At an annual price change of {fmtPct(r.i * 100)}, goods costing {fmtMoney(r.a)} today
+              would cost {fmtMoney(r.futureCost)} after {r.n} {r.n === 1 ? "year" : "years"}.
+            </p>
+            <p>
+              At that point, {fmtMoney(r.a)} in cash would buy what {fmtMoney(r.purchasingPower)} buys today.
+            </p>
+          </div>
+        </CalcCard>
+      )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={!r} />
 
       <ExpandableSection
         title="Compare scenarios"

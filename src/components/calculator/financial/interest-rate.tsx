@@ -13,6 +13,26 @@ import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
+export function computeWeightedRate(loans: { balance: string; rate: string }[]) {
+  let totalBalance = 0;
+  let weightedSum = 0;
+  let loanCount = 0;
+  for (const loan of loans) {
+    if (!loan.balance.trim() && !loan.rate.trim()) continue;
+    const amount = loan.balance.trim().replace(/^\$\s*/, "");
+    const percent = loan.rate.trim().replace(/\s*%$/, "");
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?$/.test(amount) ||
+        !/^(?:\d+\.?\d*|\.\d+)$/.test(percent)) return null;
+    const balance = Number(amount.replaceAll(",", ""));
+    if (balance <= 0) return null;
+    totalBalance += balance;
+    weightedSum += balance * Number(percent);
+    loanCount++;
+  }
+  if (!loanCount || !Number.isFinite(totalBalance) || !Number.isFinite(weightedSum)) return null;
+  return { totalBalance, blendedRate: weightedSum / totalBalance, loanCount };
+}
+
 export default function InterestRateCalculator() {
   const [tab, setTab] = useState<"solver" | "weighted">("solver");
   const [amount, setAmount] = useState("20000");
@@ -83,7 +103,9 @@ export default function InterestRateCalculator() {
       hi *= 2;
       fhi = f(hi);
     }
-    if (flo * fhi <= 0) {
+    if (PMT * n === P) {
+      monthlyRate = 0;
+    } else if (flo * fhi <= 0) {
       let mid = 0;
       for (let i = 0; i < 200; i++) {
         mid = (lo + hi) / 2;
@@ -132,17 +154,7 @@ export default function InterestRateCalculator() {
     };
   }, [amount, payment, term]);
 
-  // Weighted average computation
-  const weightedResult = useMemo(() => {
-    const valid = loans
-      .map((l) => ({ balance: parseNum(l.balance), rate: parseNum(l.rate) }))
-      .filter((l) => l.balance > 0 && isFinite(l.rate));
-    if (valid.length === 0) return null;
-    const totalBalance = valid.reduce((s, l) => s + l.balance, 0);
-    const weightedSum = valid.reduce((s, l) => s + l.balance * l.rate, 0);
-    const blendedRate = totalBalance > 0 ? weightedSum / totalBalance : 0;
-    return { totalBalance, blendedRate, loanCount: valid.length };
-  }, [loans]);
+  const weightedResult = useMemo(() => computeWeightedRate(loans), [loans]);
 
   return (
     <div className="space-y-4">
@@ -338,6 +350,11 @@ export default function InterestRateCalculator() {
             </p>
           </CalcCard>
 
+          {!weightedResult && (
+            <p role="alert" className="text-sm text-brand-muted">
+              Enter a positive balance and a rate for each loan. Enter 0 for a confirmed zero rate.
+            </p>
+          )}
           {weightedResult && (
             <CalcCard title="Weighted Average Result">
               <ResultCard
@@ -368,7 +385,7 @@ export default function InterestRateCalculator() {
         </>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={tab === "weighted" ? !weightedResult : r.invalid} />
 
       <ExpandableSection
         title="Compare scenarios"

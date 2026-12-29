@@ -455,22 +455,18 @@ describe("Approved L-ticket link replacements and held citation checks", () => {
     });
   });
 
-  test("NOINDEX_CALCULATOR_IDS preserves all 19 IDs unchanged", () => {
+  test("NOINDEX_CALCULATOR_IDS preserves the 15 IDs outside batch 1", () => {
     expect([...NOINDEX_CALCULATOR_IDS].sort()).toEqual([
-      "amortization",
       "bmr",
       "body-fat",
       "concrete",
-      "conversion",
       "date",
       "finance",
       "fraction",
       "gpa",
       "ideal-weight",
       "inflation",
-      "interest-rate",
       "investment",
-      "payment",
       "pregnancy-conception",
       "random-number",
       "sales-tax",

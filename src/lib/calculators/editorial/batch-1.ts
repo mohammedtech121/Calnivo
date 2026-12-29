@@ -130,11 +130,11 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
     ],
   },
   payment: {
-    seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
+    seoTitle: "Loan Payment Calculator with Grace Period",
     metaDescription: "Compare a payment holiday with interest-only payments. See how keeping or extending the loan term changes your monthly payment and total interest.",
     answerFirstFormula: "Standard amortizing payment: M = B × i ÷ [1 − (1 + i)^(−n)], where B is the balance when regular repayment starts, i is the periodic interest rate (annual nominal rate ÷ payments per year), and n is the remaining number of payments. During a capitalized-interest grace period of g months with no payments, B = P × (1 + i)^g. During an interest-only grace period, monthly interest is P × i and principal remains P.",
     answerFirstExample: "An $18,000 loan at 7.2% nominal annual rate (i = 0.006/month) with a 6-month capitalized no-payment grace period grows to B = $18,657.80. Repaying over the remaining 54 months gives $405.53/mo; extending maturity so 60 full payments remain gives $371.21/mo. Paying interest-only during grace costs $108.00/mo and keeps principal at $18,000.",
-    lastReviewed: "2026-12-26",
+    lastReviewed: "2026-12-29",
     sections: [
       {
         heading: "“Grace period” is not one universal loan feature",
@@ -190,7 +190,7 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
         paragraphs: [
           "A lower payment immediately after a payment holiday does not prove that the holiday is cheap. Compare at least three outputs: the amount due during the pause, the revised regular payment after the pause, and the total amount repaid over the remaining schedule. Where the calculator supports it, include the new payoff date. These outputs answer different questions. A borrower trying to cover a temporary income interruption may value short-term cash-flow relief, while a borrower comparing refinancing options may focus on total interest and total repayment.",
           "For a useful comparison, hold the loan principal, nominal rate and remaining amortisation assumptions constant, then change only the deferral treatment. If the deferred interest is capitalised, the future instalment generally rises when the remaining term is unchanged. If the lender instead extends the term while holding the payment close to its original level, the total interest may rise even though the new payment looks manageable. A clear explanation explains which of those choices the model assumes. It should not silently assume that a lender will extend the term.",
-          "Fees should be shown separately from interest. A deferral administration fee, late fee, payment rescheduling fee or accrued interest charge does not all behave in the same way. If a fee is financed into principal, it may itself accrue interest. If it is paid upfront, it changes the cash cost but not the amortising balance. A good comparison makes the treatment explicit and prevents a single “extra cost” total from concealing how the amount arose.",
+          "The calculator has no field for fees. If your lender charges a deferral fee upfront, record it alongside the payments you make during the pause. If the fee is added to the loan instead, ask when it starts accruing interest. A fee added at the end of the pause will have less time to accrue interest than the same fee added on day one.",
         ],
       },
       {
@@ -208,7 +208,7 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
       },
       {
         title: "Case: interest-only instead of no payment",
-        body: "A borrower paying interest monthly during a three-month pause keeps the principal from increasing under the simplified model. This does not erase the interest cost; it shifts the interest cash outflow to the grace window. The user should compare total grace-period interest plus later installments, not just the lower balance at the restart date.",
+        body: "For a three-month pause on the same $12,000 loan at 9%, choose Interest-only payments. The payment during grace is $90 per month, or $270 over the pause. The balance stays at $12,000. Include those three payments when comparing this option with a full payment holiday.",
       },
       {
         title: "Case: 0% promotional or subsidized window",
@@ -257,11 +257,11 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
     ],
   },
   "interest-rate": {
-    seoTitle: "Weighted Average Interest Rate Calculator for Multiple Loans",
-    metaDescription: "Calculate a balance-weighted rate across loans and compare it with a refinance offer. See each loan’s contribution, the simple-average trap and what the blended rate leaves out.",
+    seoTitle: "Weighted Average Interest Rate Calculator",
+    metaDescription: "Calculate a weighted average interest rate across loans, including 0% balances, or solve for the rate on one loan using its payment and term.",
     answerFirstFormula: "Balance-weighted average nominal interest rate = Σ(balanceᵢ × rateᵢ) ÷ Σ(balanceᵢ), using current outstanding principal balances and a consistent rate basis across all included loans (including 0% promotional balances when part of the debt portfolio). For solving an implied nominal APR from a single loan amount, payment, and term, use the APR solver tab.",
     answerFirstExample: "Three balances: $8,000 at 6.9% ($552/yr), $12,000 at 12.4% ($1,488/yr), and $5,000 at 0% ($0/yr). Total annualized interest is $2,040 across $25,000 of balances, so the weighted average rate is 8.16% — significantly higher than the misleading simple average of 6.43%.",
-    lastReviewed: "2026-12-26",
+    lastReviewed: "2026-12-29",
     sections: [
       {
         heading: "Why a weighted rate is different from the average of the percentages",
@@ -275,8 +275,8 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
         heading: "A worked three-loan portfolio",
         paragraphs: [
           "Imagine three outstanding balances: $8,000 at 6.9%, $12,000 at 12.4% and $5,000 at 0%. The annualized interest contributions under a simple nominal-rate illustration are $552, $1,488 and $0. Together they represent $2,040 across $25,000 of balances. Divide $2,040 by $25,000 to get 8.16%. The arithmetic average of 6.9%, 12.4% and 0% is 6.43%, which understates the balance-weighted result because the largest share of the debt carries a 12.4% rate.",
-          "This example also shows why zero-rate balances must remain in the denominator if they are part of the total debt being summarized. Removing the $5,000 promotional balance would answer a different question: the weighted rate on only the interest-bearing balances. A useful tool should offer an explicit inclusion choice or clearly state that every entered loan balance is included, including a 0% balance.",
-          "If the promotional 0% rate expires in six months, a single weighted rate is only a snapshot. A user should compare the current rate profile with the expected post-promotion profile. The calculator could make the expiry date visible in a separate note, but it must not project a future rate unless the user enters the contractual post-promotion rate and effective date.",
+          "To see how the promotional balance affects the answer, select Weighted Average Rate and enter the two interest-bearing loans first. The result is 10.2% on $20,000. Choose Add loan, enter $5,000 and type 0 in the rate field. The result falls to 8.16% on $25,000 even though the annualized interest is still $2,040.",
+          "If the promotion expires in six months, save the current balances and rate for comparison. Then replace 0 with the rate shown in your agreement for the end of the promotion. Keeping the balances unchanged isolates the effect of the rate change. For a projection at the expiry date, use the balances you expect to owe then.",
         ],
       },
       {
@@ -298,8 +298,8 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
       {
         heading: "Read each loan contribution before trusting the final percentage",
         paragraphs: [
-          "A strong result breakdown lists each balance, rate, weight percentage, balance-times-rate contribution and included/excluded status. For a $25,000 portfolio, the $12,000 loan represents 48% of the balance, the $8,000 loan 32% and the $5,000 loan 20%. The 12.4% loan contributes the largest share of the annualized interest estimate. This breakdown tells users which balance has the greatest effect on the blended rate and helps catch an incorrectly entered value.",
-          "Enter a positive balance and the actual interest rate for every loan you include—do not leave an unknown rate blank or assume it is 0% unless it is a confirmed promotional rate. Remove unused rows rather than keeping empty placeholders, because when total included balance is zero no weighted percentage is meaningful.",
+          "You can check the result with the balances on your statements. Divide each balance by $25,000. The $12,000 loan accounts for 48% of the debt, the $8,000 loan for 32% and the $5,000 loan for 20%. Multiply each share by its rate and add the three products. The largest loan contributes 5.952 percentage points to the blended rate, even though it represents less than half the total balance.",
+          "Enter a positive balance and a rate for each loan. Leaving a new row completely empty skips it. If you fill in just the balance, the calculator waits for the rate. Enter 0 only if the loan actually carries a zero rate. Remove a paid-off loan before comparing the remaining balances.",
           "Rounding should happen after the full weighted calculation. Rounding every loan contribution early can create small differences, especially when a portfolio has many small accounts. Preserve adequate precision internally and show a sensible number of decimal places. If comparing with a government consolidation program that rounds to a specified increment, show the raw weighted rate and the program’s rounded rate separately.",
         ],
       },

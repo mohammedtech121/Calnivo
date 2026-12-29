@@ -14,6 +14,20 @@ import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
+const paymentMonth = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export function formatPaymentMonth(start: Date | null, installment: number) {
+  if (!start || !Number.isFinite(start.getTime())) return `Month ${installment}`;
+  // A date input represents a calendar date. Anchor on day 1 to avoid month-end rollover.
+  const date = new Date(start.getTime());
+  date.setUTCMonth(date.getUTCMonth() + installment, 1);
+  return paymentMonth.format(date);
+}
+
 export default function AmortizationCalculator() {
   const [amount, setAmount] = useState("250000");
   const [rate, setRate] = useState("6.8");
@@ -57,17 +71,9 @@ export default function AmortizationCalculator() {
       let principal = monthly - interest;
       if (principal > balance) principal = balance;
       balance = Math.max(0, balance - principal);
-      let dateStr = `Month ${i}`;
-      if (start && !isNaN(start.getTime())) {
-        const d = new Date(start.getFullYear(), start.getMonth() + i, 1);
-        dateStr = d.toLocaleDateString("en-US", {
-          month: "short",
-          year: "numeric",
-        });
-      }
       schedule.push({
         month: i,
-        date: dateStr,
+        date: formatPaymentMonth(start, i),
         principal,
         interest,
         balance,

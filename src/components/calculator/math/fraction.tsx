@@ -172,6 +172,14 @@ function compute(
   };
 }
 
+export function toTotalInches(ft: string, inch: string, num: string, den: string) {
+  const [feet, inches, numerator, denominator] = [ft, inch, num, den].map(Number);
+  if (![feet, inches, numerator, denominator].every(n => Number.isFinite(n) && n >= 0)) return null;
+  if (!Number.isInteger(numerator) || !Number.isInteger(denominator)) return null;
+  if (denominator === 0 && (numerator !== 0 || den.trim() !== "")) return null;
+  return feet * 12 + inches + (numerator === 0 ? 0 : numerator / denominator);
+}
+
 export default function FractionCalculator() {
   const [tab, setTab] = useState<"arithmetic" | "tape">("arithmetic");
   const [aNum, setANum] = useState("1");
@@ -202,17 +210,9 @@ export default function FractionCalculator() {
 
   // Tape measure computation
   const tapeResult = useMemo(() => {
-    const toTotalInches = (ft: string, inch: string, num: string, den: string) => {
-      const f = parseNum(ft);
-      const i = parseNum(inch);
-      const n = parseNum(num);
-      const d = parseNum(den);
-      if (d === 0) return f * 12 + i;
-      return f * 12 + i + n / d;
-    };
-
     const aIn = toTotalInches(tapeAft, tapeAin, tapeAnum, tapeAden);
-    const bIn = toTotalInches(tapeBft, tapeBin, tapeBnum, tapeBden);
+    const bIn = tapeOp === "half" ? 0 : toTotalInches(tapeBft, tapeBin, tapeBnum, tapeBden);
+    if (aIn === null || bIn === null) return null;
 
     let resultIn = 0;
     if (tapeOp === "add") resultIn = aIn + bIn;
@@ -495,6 +495,11 @@ export default function FractionCalculator() {
             </div>
           </CalcCard>
 
+          {!tapeResult && (
+            <p role="alert" className="text-sm text-red-600">
+              Use nonnegative measurements and whole numbers for each fraction. A denominator must be positive.
+            </p>
+          )}
           {tapeResult && (
             <CalcCard title="Tape Measure Result">
               <ResultCard
@@ -522,7 +527,7 @@ export default function FractionCalculator() {
         </>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={tab === "tape" ? !tapeResult : Boolean(result.error)} />
 
       <ExpandableSection
         title="Compare scenarios"

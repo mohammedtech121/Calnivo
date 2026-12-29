@@ -7,8 +7,7 @@ import {
   addWeeks,
   addYears,
   differenceInCalendarDays,
-  differenceInMonths,
-  differenceInYears,
+  differenceInCalendarMonths,
   format,
   isValid,
   parse,
@@ -205,6 +204,15 @@ function AddMode() {
   );
 }
 
+// Match Add / Subtract: count the largest whole month offset that fits,
+// anchoring every offset to the original date before counting leftover days.
+export function calendarSpan(lo: Date, hi: Date) {
+  let months = differenceInCalendarMonths(hi, lo);
+  if (addMonths(lo, months) > hi) months--;
+  const extraDays = differenceInCalendarDays(hi, addMonths(lo, months));
+  return { months, extraDays, years: Math.floor(months / 12), remMonths: months % 12 };
+}
+
 function DurationMode() {
   const [start, setStart] = useState<string>("2024-01-01");
   const [end, setEnd] = useState<string>("2024-12-31");
@@ -222,15 +230,7 @@ function DurationMode() {
     const totalWeeks = Math.floor(totalDays / 7);
     const remDays = totalDays - totalWeeks * 7;
 
-    const months = differenceInMonths(hi, lo);
-    const afterMonths = addMonths(lo, months);
-    const extraDays = differenceInCalendarDays(hi, afterMonths);
-
-    const years = differenceInYears(hi, lo);
-    const afterYears = addMonths(lo, years * 12);
-    const remMonths = differenceInMonths(hi, afterYears);
-    const afterRemMonths = addMonths(afterYears, remMonths);
-    const remDaysY = differenceInCalendarDays(hi, afterRemMonths);
+    const { months, extraDays, years, remMonths } = calendarSpan(lo, hi);
 
     // Business days (Mon-Fri) inclusive of both endpoints — computed via O(1) math
     // rather than eachDayOfInterval to handle arbitrarily large ranges safely.
@@ -244,7 +244,7 @@ function DurationMode() {
       extraDays,
       years,
       remMonths,
-      remDaysY,
+      remDaysY: extraDays,
       businessDays,
       dowStart: DOW[lo.getDay()],
       dowEnd: DOW[hi.getDay()],

@@ -282,11 +282,11 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
     ],
   },
   gpa: {
-    seoTitle: "Raise Cumulative GPA Calculator: Find the Average You Need Next",
-    metaDescription: "Calculate the future average GPA needed to reach a target cumulative GPA. Include completed credits, planned credits and your institution’s grade-point scale.",
+    seoTitle: "GPA Calculator and Target GPA Planner",
+    metaDescription: "Calculate your course GPA or find the average you need across planned credits to reach a target on a 4.0, 5.0 or 10.0 scale.",
     answerFirstFormula: "Credit-weighted GPA = total quality points ÷ total GPA credits, where quality points = grade point × credits. Required future average to reach a target cumulative GPA: Required GPA = [(target GPA × (current credits + future credits)) − (current GPA × current credits)] ÷ future credits. If the required average exceeds the maximum scale value (e.g., 4.0), the target is mathematically unreachable without more credits or grade replacement.",
     answerFirstExample: "A 2.85 GPA over 60 credits gives 171 quality points. To reach 3.20 after 30 more credits, you need 288 points in total. The remaining 117 points require a 3.90 average. At 4.0 throughout, the minimum is 26.25 credits, or 27 whole credits.",
-    lastReviewed: "2026-12-26",
+    lastReviewed: "2026-12-29",
     sections: [
       {
         heading: "A cumulative GPA is weighted by credits, not by semesters",
@@ -385,7 +385,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       },
       {
         q: "Can I raise a 2.0 to a 3.0 in one year?",
-        a: "It depends on completed credits, future credits, the maximum grading scale and course repeat policies. Enter those values to check the required average; the answer may be mathematically impossible.",
+        a: "With a 2.0 over 30 credits, another 30 credits at 4.0 bring the cumulative average to 3.0. With 60 credits already completed at 2.0, the same 30 new credits at 4.0 give about 2.67. Check which credits your school includes before using the planner.",
       },
       {
         q: "Do I average semester GPAs to get cumulative GPA?",

@@ -55,7 +55,7 @@ function classifyByAngles(A: number, B: number, C: number): string {
   return "Acute";
 }
 
-function solve(
+export function solveTriangle(
   mode: SolveMode,
   v: { a: string; b: string; c: string; A: string; B: string },
 ): { triangle?: Triangle; error?: string } {
@@ -375,7 +375,7 @@ export default function TriangleCalculator() {
   const [A, setAngleA] = useState("45");
   const [B, setAngleB] = useState("60");
 
-  const result = solve(mode, { a, b, c, A, B });
+  const result = solveTriangle(mode, { a, b, c, A, B });
 
   return (
     <div className="space-y-6">

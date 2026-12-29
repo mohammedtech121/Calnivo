@@ -45,20 +45,23 @@ export function computeRaiseGpa(
   plannedCredits: string | number,
   scaleMax: string | number,
 ) {
-  const raiseGmax = (typeof scaleMax === "number" ? scaleMax : parseNum(scaleMax)) || 4.0;
-  const raiseGc = typeof currentGpa === "number" ? currentGpa : parseNum(currentGpa);
-  const raiseCc = typeof completedCredits === "number" ? completedCredits : parseNum(completedCredits);
-  const raiseGt = typeof targetGpa === "number" ? targetGpa : parseNum(targetGpa);
-  const raiseCnew = typeof plannedCredits === "number" ? plannedCredits : parseNum(plannedCredits);
-  if (raiseCnew <= 0 || raiseCc < 0 || raiseGmax <= 0) return null;
-  if (raiseGc >= raiseGt) {
-    return { requiredGpa: 0, feasible: true, alreadyMet: true, maxAchievable: raiseGc, extraCredits: 0, rawExtraCredits: 0 };
-  }
+  const values = [currentGpa, completedCredits, targetGpa, plannedCredits, scaleMax];
+  if (values.some(value => String(value).trim() === "")) return null;
+  const [raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax] = values.map(Number);
+  if (![raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax].every(Number.isFinite) ||
+      raiseCnew <= 0 || raiseCc < 0 || raiseGmax <= 0 ||
+      raiseGc < 0 || raiseGt < 0 || raiseGc > raiseGmax || raiseGt > raiseGmax) return null;
   const required = (raiseGt * (raiseCc + raiseCnew) - raiseGc * raiseCc) / raiseCnew;
-  const feasible = required <= raiseGmax;
+  const feasible = required <= raiseGmax + 1e-12;
   const maxAchievable = (raiseGc * raiseCc + raiseGmax * raiseCnew) / (raiseCc + raiseCnew);
   let rawExtraCredits = 0;
   let extraCredits = 0;
+  if (raiseGc >= raiseGt) {
+    return { requiredGpa: Math.max(0, required), feasible, alreadyMet: true, maxAchievable, extraCredits, rawExtraCredits };
+  }
+  if (raiseCc === 0) {
+    return { requiredGpa: raiseGt, feasible, alreadyMet: false, maxAchievable, extraCredits, rawExtraCredits };
+  }
   if (raiseGt < raiseGmax) {
     rawExtraCredits = (raiseCc * (raiseGt - raiseGc)) / (raiseGmax - raiseGt);
     extraCredits = Math.ceil(Math.max(0, rawExtraCredits - 1e-12));
@@ -123,13 +126,12 @@ export default function GpaCalculator() {
   //   [target × (completed + new) − current × completed] / new
   const raiseGmax = parseNum(raiseScaleMax) || 4.0;
   const raiseGc = parseNum(currentGpa);
-  const raiseCc = parseNum(completedCredits);
   const raiseGt = parseNum(targetGpa);
   const raiseCnew = parseNum(plannedCredits);
 
   const raiseResult = useMemo(
-    () => computeRaiseGpa(raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax),
-    [raiseGc, raiseCc, raiseGt, raiseCnew, raiseGmax],
+    () => computeRaiseGpa(currentGpa, completedCredits, targetGpa, plannedCredits, raiseScaleMax),
+    [currentGpa, completedCredits, targetGpa, plannedCredits, raiseScaleMax],
   );
 
   function addCourse() {
@@ -385,20 +387,25 @@ export default function GpaCalculator() {
             </div>
           </CalcCard>
 
+          {!raiseResult && (
+            <p role="alert" className="text-sm text-red-600">
+              Enter both GPAs within the selected scale, completed credits of zero or more and positive planned credits.
+            </p>
+          )}
           {raiseResult && (
             <CalcCard title="Results">
               {raiseResult.alreadyMet ? (
                 <ResultCard
                   label="Target already met"
                   value="✓ Achieved"
-                  sub={`Your current GPA (${fmtNum(raiseGc, 2)}) already meets or exceeds the target (${fmtNum(raiseGt, 2)}).`}
+                  sub={`Your current GPA (${fmtNum(raiseGc, 2)}) meets the target (${fmtNum(raiseGt, 2)}). Average at least ${fmtNum(raiseResult.requiredGpa, 4)} over the planned credits to keep it.`}
                 />
               ) : (
                 <>
                   <ResultCard
                     label="Required GPA this term"
                     value={fmtNum(raiseResult.requiredGpa, 2)}
-                    sub={`over ${fmtNum(raiseCnew, 0)} credits to reach ${fmtNum(raiseGt, 2)}`}
+                    sub={`over ${fmtNum(raiseCnew, 2)} credits to reach ${fmtNum(raiseGt, 2)}`}
                   />
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
                     <div className="rounded-lg border border-brand bg-brand-canvas p-3">
@@ -437,7 +444,7 @@ export default function GpaCalculator() {
             </CalcCard>
           )}
 
-          <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+          <ResultActions summaryText="Calnivo calculation result" disabled={!raiseResult} />
         </>
       )}
 

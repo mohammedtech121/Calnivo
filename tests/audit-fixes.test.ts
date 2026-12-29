@@ -455,15 +455,11 @@ describe("Approved L-ticket link replacements and held citation checks", () => {
     });
   });
 
-  test("NOINDEX_CALCULATOR_IDS preserves the 15 IDs outside batch 1", () => {
+  test("NOINDEX_CALCULATOR_IDS preserves the 10 IDs outside batches 1 and 2", () => {
     expect([...NOINDEX_CALCULATOR_IDS].sort()).toEqual([
       "bmr",
       "body-fat",
       "concrete",
-      "date",
-      "finance",
-      "fraction",
-      "gpa",
       "ideal-weight",
       "inflation",
       "investment",
@@ -471,7 +467,6 @@ describe("Approved L-ticket link replacements and held citation checks", () => {
       "random-number",
       "sales-tax",
       "subnet",
-      "triangle",
     ]);
   });
 });

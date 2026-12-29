@@ -537,21 +537,20 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Loan Payment",
     description:
-      "Estimate loan payments with flexible compounding and compare grace-period options including interest-only, capitalized-interest, interest-free and term-extension scenarios.",
+      "Compare a payment holiday with interest-only payments. See how keeping or extending the loan term changes your monthly payment and total interest.",
     icon: Wallet,
     seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
     keywords: ["payment", "installment"],
     seo: {
       definition:
-        "A payment calculator is a free online tool that calculates the periodic payment for any loan based on principal, interest rate, number of periods, and compounding frequency. It handles flexible payment schedules — weekly, biweekly, monthly, quarterly, or annual — and any compounding convention.",
+        "The standard calculator uses the same schedule for payments and compounding. The grace period calculator uses monthly payments and lets you keep or extend the original term.",
       formula:
         "Standard amortizing payment: M = B × i ÷ [1 − (1 + i)^(−n)], where B is the balance when regular repayment starts, i is the periodic interest rate (annual nominal rate ÷ payments per year), and n is the remaining number of payments. During a capitalized-interest grace period of g months with no payments, B = P × (1 + i)^g. During an interest-only grace period, monthly interest is P × i and principal remains P.",
       howToUse: [
-        "Enter the loan principal amount.",
-        "Enter the annual interest rate.",
-        "Enter the total number of payments or the loan term.",
-        "Choose the payment and compounding frequency (weekly, monthly, quarterly, or annually).",
-        "Review the periodic payment, total interest, and total cost.",
+        "Enter the loan amount, term in months and annual interest rate.",
+        "In Standard Payment Calculator, choose Monthly, Quarterly, Semi-annual or Annual. Use a term that contains a whole number of payment periods.",
+        "In Grace Period Calculator, enter the number of grace months. Choose a full payment holiday to add interest to the balance, or make interest-only payments.",
+        "Keep the original maturity date or extend the term by the grace period. Compare the later monthly payment and total interest.",
       ],
       example:
         "An $18,000 loan at 7.2% nominal annual rate (i = 0.006/month) with a 6-month capitalized no-payment grace period grows to B = $18,657.80. Repaying over the remaining 54 months gives $405.53/mo; extending maturity so 60 full payments remain gives $371.21/mo. Paying interest-only during grace costs $108.00/mo and keeps principal at $18,000.",
@@ -562,11 +561,11 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "What is the formula for monthly payment with simple interest?",
-          a: "For a simple-interest installment loan, monthly payment = (P + P × r × t) / n, where P is principal, r is the annual rate, t is years, and n is the number of monthly payments. This is the standard formula used for many auto loans in the U.S.",
+          a: "With flat-rate interest, divide the original principal plus the interest charged on that principal for the entire term by the number of payments. This calculator models an amortizing loan where interest accrues on the outstanding balance. Check which method your lender uses.",
         },
         {
           q: "How does payment frequency affect total interest?",
-          a: "More frequent payments (e.g., biweekly instead of monthly) reduce total interest because principal is paid down sooner. Switching from monthly to biweekly on a 30-year mortgage typically cuts 5–7 years off the term.",
+          a: "The standard calculator sets the payment interval and compounding interval together. Compare total interest over the same term. A plan that includes extra payments also changes how quickly you repay principal.",
         },
         {
           q: "What is the difference between APR and interest rate?",

@@ -131,7 +131,7 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
   },
   payment: {
     seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
-    metaDescription: "Estimate how a loan grace period changes the balance and later payments. Compare interest-only, capitalized-interest, interest-free and term-extension scenarios with clear assumptions.",
+    metaDescription: "Compare a payment holiday with interest-only payments. See how keeping or extending the loan term changes your monthly payment and total interest.",
     answerFirstFormula: "Standard amortizing payment: M = B × i ÷ [1 − (1 + i)^(−n)], where B is the balance when regular repayment starts, i is the periodic interest rate (annual nominal rate ÷ payments per year), and n is the remaining number of payments. During a capitalized-interest grace period of g months with no payments, B = P × (1 + i)^g. During an interest-only grace period, monthly interest is P × i and principal remains P.",
     answerFirstExample: "An $18,000 loan at 7.2% nominal annual rate (i = 0.006/month) with a 6-month capitalized no-payment grace period grows to B = $18,657.80. Repaying over the remaining 54 months gives $405.53/mo; extending maturity so 60 full payments remain gives $371.21/mo. Paying interest-only during grace costs $108.00/mo and keeps principal at $18,000.",
     lastReviewed: "2026-12-26",
@@ -157,7 +157,7 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
         heading: "Calculate the new installment, not just the added interest",
         paragraphs: [
           "For a fixed-rate loan with equal monthly payments, the standard amortizing payment is M = B × i ÷ [1 − (1+i)^(-n)], where B is the balance when regular repayment starts, i is the monthly rate and n is the number of remaining monthly payments. If the annual nominal rate is 7.2% and monthly periodic compounding is assumed, i is 0.072 ÷ 12 = 0.006. A lender may quote APR or an effective annual rate instead; the conversion must be consistent with the payment schedule. Do not divide every quoted APR by twelve without checking the agreement.",
-          "For a worked model, take an $18,000 balance at a 7.2% nominal annual rate, compounded monthly. Six months with no payments and capitalized monthly interest produce a post-grace balance of approximately $18,657.80. If the borrower then repays over 54 months, the modeled payment is about $405.53. If the original 60-month repayment count is extended so that 60 payments remain after the pause, the later payment is about $371.21. The lower installment in the second arrangement does not automatically mean the total cost is lower; there are six more scheduled payments and more time for interest to accrue.",
+          "For example, enter $18,000 at 7.2% for 60 months and choose a six-month full payment holiday. The balance grows to $18,657.80. Keeping the original maturity date leaves 54 payments of about $405.53 and $3,898.73 in total interest. Extending the term leaves 60 payments of about $371.21 and $4,272.59 in total interest. The smaller payment costs $373.86 more in interest over the life of the loan. These totals use unrounded payments.",
           "An interest-only version is different. The monthly interest during the six-month period is about $108 under this simplified model ($18,000 × 0.006). If the borrower pays that amount each month, the principal stays at $18,000, and the post-grace installment over 54 months is calculated from that original balance. The total amount paid during the grace period and the number of later installments should both appear in the comparison. A “monthly payment after grace” figure alone hides the cash outflow during the grace window.",
         ],
       },
@@ -222,7 +222,7 @@ export const EDITORIAL_BATCH_1: Record<string, EditorialGuide> = {
     faqs: [
       {
         q: "Does a loan grace period mean interest is not charged?",
-        a: "Not necessarily. Some grace arrangements require interest-only payments, some allow interest to accrue, some capitalize unpaid interest and specific programs may subsidize or waive it. Read the agreement and select the matching treatment.",
+        a: "Interest can still accrue. A full payment holiday adds unpaid interest to the balance in this calculator. Interest-only payments cover the interest each month and leave the principal unchanged. If your lender waives interest, neither option models that arrangement.",
       },
       {
         q: "What is capitalized interest?",

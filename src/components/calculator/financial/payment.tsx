@@ -21,6 +21,15 @@ const FREQ: Record<string, { label: string; perYear: number }> = {
   annual: { label: "Annual", perYear: 1 },
 };
 
+export function repaymentMonths(term: string, grace: string, extend: boolean) {
+  if (!/^\d+$/.test(term.trim()) || !/^\d+$/.test(grace.trim())) return null;
+  const months = Number(term);
+  const pause = Number(grace);
+  if (!Number.isSafeInteger(months) || !Number.isSafeInteger(pause)) return null;
+  const remaining = extend ? months : months - pause;
+  return remaining > 0 ? remaining : null;
+}
+
 export default function PaymentCalculator() {
   const [tab, setTab] = useState<"standard" | "grace">("standard");
   const [amount, setAmount] = useState("20000");
@@ -82,7 +91,8 @@ export default function PaymentCalculator() {
     const i = annualRate / 12; // monthly rate
     const origTerm = parseNum(gTerm);
     const g = parseNum(gGraceMonths);
-    if (P <= 0 || origTerm <= 0 || g < 0) return null;
+    const remainingMonths = repaymentMonths(gTerm, gGraceMonths, gExtendTerm);
+    if (P <= 0 || !/^(?:\d+\.?\d*|\.\d+)\s*%?$/.test(gRate.trim()) || !remainingMonths) return null;
 
     // Standard payment (no grace) for comparison
     const stdPayment = i > 0
@@ -102,9 +112,6 @@ export default function PaymentCalculator() {
       balanceAfterGrace = P;
       gracePayment = P * i;
     }
-
-    // Remaining term
-    const remainingMonths = gExtendTerm ? origTerm : Math.max(1, origTerm - g);
 
     // Post-grace payment
     const postGracePayment = i > 0
@@ -279,8 +286,8 @@ export default function PaymentCalculator() {
                   </div>
                 </>
               ) : (
-                <div className="rounded-lg border border-dashed border-brand bg-white px-4 py-6 text-center text-sm text-brand-muted">
-                  Enter valid inputs to compute.
+                <div role="alert" className="rounded-lg border border-dashed border-brand bg-white px-4 py-6 text-center text-sm text-brand-muted">
+                  Use a positive loan amount, a nonnegative rate and whole months. Keeping the original maturity requires at least one payment after grace.
                 </div>
               )}
             </div>
@@ -317,7 +324,7 @@ export default function PaymentCalculator() {
         </>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={tab === "grace" && !gResult} />
 
       <ExpandableSection
         title="Compare scenarios"

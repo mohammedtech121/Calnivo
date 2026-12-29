@@ -539,7 +539,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Compare a payment holiday with interest-only payments. See how keeping or extending the loan term changes your monthly payment and total interest.",
     icon: Wallet,
-    seoTitle: "Loan Payment Calculator with Grace Period: Compare Payment Holidays",
+    seoTitle: "Loan Payment Calculator with Grace Period",
     keywords: ["payment", "installment"],
     seo: {
       definition:
@@ -581,7 +581,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "PMT calculator",
         "installment loan calculator",
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-29",
     },
   },
   {
@@ -682,7 +682,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Amortization",
     description:
-      "Generate a full amortization schedule showing principal and interest per period.",
+      "Build a monthly amortization schedule for a fixed-rate loan. See how much of each payment goes to interest and how much principal remains.",
     icon: CalendarClock,
     keywords: ["amortization", "schedule", "breakdown"],
     seo: {
@@ -710,13 +710,44 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "How do extra payments affect an amortization schedule?",
-          a: "Extra payments apply directly to principal, which reduces every future interest charge. This shortens the loan term and lowers total interest, but it doesn't lower the required monthly payment unless you refinance or recast the loan.",
+          a: "If your lender applies extra money to principal, the lower balance reduces future interest on a positive-rate loan. Check how your lender allocates extra payments. This table models regular payments only.",
         },
         {
           q: "What is the difference between amortization and simple interest?",
-          a: "Amortizing loans recalculate interest each period on the remaining balance (so principal grows over time). Simple-interest installment loans compute total interest up front and divide it evenly across payments. Both are common in auto lending — read the contract carefully.",
+          a: "Amortization describes how payments reduce a balance over time. Simple interest describes how interest accrues on the outstanding principal. A loan can use both. With precomputed interest, the lender calculates the interest up front.",
         },
       ],
+      resultGuide: [
+        "Follow the balance column on a $200,000 loan at 6% over 30 years. After the first payment the balance is $199,800.90. Multiply that balance by 0.005 to check the second interest charge of $999.00. The remaining $200.10 of the second payment reduces principal.",
+        "To match a statement, use the month before the first scheduled payment as the start month. A January 1 start labels the first row February. Leaving the date blank gives the same amounts with numbered months."
+      ],
+      method: {
+        formula: "For n monthly payments on principal P at monthly rate r, the payment is P × r ÷ [1 − (1 + r)^(−n)]. Divide the annual percentage by 1,200 to get the monthly rate. Multiply it by the opening balance to get interest. Subtract that interest from the monthly payment to find the principal repaid. At 0%, divide the loan amount by the number of months.",
+        assumptions: [
+          "The rate stays fixed and payments are monthly.",
+          "Balances carry full precision between rows. Displayed amounts are rounded to cents."
+        ],
+        excludes: [
+          "Escrow, insurance, taxes and fees.",
+          "Extra principal payments and changes to the rate."
+        ]
+      },
+      limits: [
+        "For a mortgage, compare the table with the principal and interest portion of your statement. Your total bill may also include escrow.",
+        "A lender that accrues interest daily can charge different amounts for months of different lengths.",
+        "The table stops at 1,200 monthly payments. A longer term will leave part of the schedule off screen."
+      ],
+      sources: [
+        {
+          title: "CFPB — How does paying down a mortgage work?",
+          url: "https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/"
+        },
+        {
+          title: "CFPB — Simple and precomputed interest on auto loans",
+          url: "https://www.consumerfinance.gov/ask-cfpb/whats-the-difference-between-a-simple-interest-rate-and-precomputed-interest-on-an-auto-loan-en-841/"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "amortization calculator with extra payments",
         "amortization schedule calculator",
@@ -1258,9 +1289,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "Interest Rate",
     description:
-      "Calculate the balance-weighted average interest rate across multiple loans or solve for the implied nominal APR and APY of a single loan from payment and term.",
+      "Calculate a weighted average interest rate across loans, including 0% balances, or solve for the rate on one loan using its payment and term.",
     icon: Percent,
-    seoTitle: "Weighted Average Interest Rate Calculator for Multiple Loans",
+    seoTitle: "Weighted Average Interest Rate Calculator",
     keywords: ["rate", "apr", "apy", "interest rate"],
     seo: {
       definition:
@@ -1302,7 +1333,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "interest rate converter",
         "nominal vs effective interest rate calculator",
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-29",
     },
   },
   {
@@ -3181,7 +3212,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "Conversion",
     description:
-      "Convert between units of length, weight, temperature and volume.",
+      "Convert length, weight, temperature, volume and speed. Compare results across units and check how rounding affects the reverse conversion.",
     icon: ArrowLeftRight,
     keywords: ["conversion", "units", "convert"],
     seo: {
@@ -3194,7 +3225,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Choose the unit you are converting from and enter the value.",
         "Choose the unit you are converting to.",
         "Read the result in To value (read-only). It updates automatically.",
-        "Swap the units with one click to convert back.",
+        "Swap units keeps the input number. To reverse the calculation, enter the previous result after swapping.",
       ],
       example:
         "Converting 10 inches to centimeters: 10 × 2.54 = 25.4 cm. Converting 100 °F to Celsius: (100 − 32) × 5/9 = 37.78 °C. Converting 1 mile to kilometers: 1 × 1.609344 = 1.609 km. Converting 1 gallon (US) to liters: 1 × 3.78541 = 3.785 L.",
@@ -3213,13 +3244,44 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "What is the difference between US and imperial gallons?",
-          a: "1 US gallon = 3.78541 liters; 1 imperial (UK) gallon = 4.54609 liters. The imperial gallon is about 20% larger. This calculator uses US gallons by default — select imperial gallons if you are in the UK.",
+          a: "A US gallon holds about 3.785 liters. An imperial gallon holds more. Volume offers US Gallon only, so check which gallon your source uses before entering the number.",
         },
         {
           q: "How do I convert miles per hour to kilometers per hour?",
           a: "Multiply mph by 1.609344 to get km/h. So 60 mph = 96.56 km/h. To convert km/h to mph, divide by 1.609344 (or multiply by 0.621371): 100 km/h ≈ 62.14 mph.",
         },
       ],
+      resultGuide: [
+        "Try 10 inches to centimeters. The result is 25.4 cm. Swap units keeps the input at 10, so you are now converting 10 cm to inches. Enter 25.4 in the new input to recover the original 10 inches.",
+        "For 100 °F, the To value field gives 37.77777778 °C. The result card shows 37.777778 °C. Both come from the same calculation. Keep the more precise value if you plan to convert again."
+      ],
+      method: {
+        formula: "For length, weight, volume and speed, multiply by the source unit factor and divide by the destination unit factor. An inch is 0.0254 meters and a centimeter is 0.01 meters, so 10 × 0.0254 ÷ 0.01 gives 25.4. For temperature, °F = °C × 9/5 + 32, °C = (°F − 32) × 5/9 and K = °C + 273.15.",
+        assumptions: [
+          "Both units must belong to the same category.",
+          "Temperatures are readings on a scale. The conversion accounts for the offset between freezing points on the Celsius and Fahrenheit scales."
+        ],
+        excludes: [
+          "Conversions between weight and volume, which require the density of the material.",
+          "Imperial gallons. The volume menu uses US gallons."
+        ]
+      },
+      limits: [
+        "For a temperature change, use the scale factor alone. A rise of 10 °C is a rise of 18 °F, while a reading of 10 °C equals 50 °F.",
+        "Check the unit on the container before converting a gallon to liters. A UK imperial gallon is larger than a US gallon.",
+        "Small values can round to zero on the result card. Check To value for up to eight decimal places or switch to a smaller destination unit."
+      ],
+      sources: [
+        {
+          title: "Federal Highway Administration — Metric conversion factors",
+          url: "https://www.fhwa.dot.gov/publications/convtabl.cfm"
+        },
+        {
+          title: "National Weather Service — Temperature conversions",
+          url: "https://www.weather.gov/ama/conversions"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "unit conversion calculator",
         "length weight temperature converter",

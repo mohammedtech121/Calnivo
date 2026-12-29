@@ -16,11 +16,9 @@ export const NOINDEX_CALCULATOR_IDS: ReadonlySet<string> = new Set([
   "random-number",
   "triangle",
   "finance",
-  "interest-rate",
   "sales-tax",
   "pregnancy-conception",
   "fraction",
-  "conversion",
   "gpa",
   "date",
   "ideal-weight",
@@ -28,8 +26,6 @@ export const NOINDEX_CALCULATOR_IDS: ReadonlySet<string> = new Set([
   "bmr",
   "inflation",
   "investment",
-  "amortization",
-  "payment",
 ]);
 
 /** Returns true if the calculator ID should be noindexed (pending rewrite). */

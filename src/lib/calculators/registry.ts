@@ -2289,20 +2289,20 @@ export const CALCULATORS: CalculatorMeta[] = [
       howToUse: [
         "Enter the minimum and maximum values that bound the range (both inclusive).",
         "Set how many numbers you want to generate.",
-        "Toggle 'No repeats' if every number must be unique — the count cannot exceed the range size.",
+        "Select No duplicates if each number must be unique. The count cannot exceed the range size.",
         "Optionally choose to sort the results ascending or descending.",
         "Click Generate to draw a fresh batch; each click produces a new independent set.",
       ],
       example:
-        "Generate 5 unique random numbers between 1 and 100. Set Min = 1, Max = 100, Count = 5, toggle 'No repeats' on, and click Generate. A typical result is [17, 42, 63, 84, 91] — five distinct integers, each uniformly distributed in [1, 100] with no repeats.",
+        "To pick five different practice questions from a set of 100, enter 1 for Minimum, 100 for Maximum and 5 for How many. Select No duplicates and press Generate. One possible sample is 17, 42, 63, 84 and 91.",
       faqs: [
         {
           q: "Can the random number generator avoid repeats?",
-          a: "Yes — turn on 'No repeats' before generating. The calculator then draws without replacement so every number in the batch is unique. If you ask for more unique numbers than the range can hold (e.g., 10 unique numbers from 1–5), it shows a clear error explaining the range is too small.",
+          a: "Yes. Select No duplicates before generating. If you ask for 10 distinct numbers from 1 to 5, the calculator asks you to increase the range or allow duplicates.",
         },
         {
           q: "How do I generate a random number between 1 and 100?",
-          a: "Set Min = 1, Max = 100, and Count = 1, then click Generate. Each click returns a fresh integer in [1, 100] inclusive. For a 'random number generator 1-100' with multiple draws, set Count to however many you need.",
+          a: "Enter 1 for Minimum, 100 for Maximum and 1 for How many, then press Generate. Both endpoints are included.",
         },
         {
           q: "Is the generator truly random?",
@@ -2592,22 +2592,20 @@ export const CALCULATORS: CalculatorMeta[] = [
       formula:
         "For date arithmetic, full calendar cycles are added or subtracted from the start date. Date difference = end date − start date, expressed in days; weeks = days ÷ 7, and years/months are derived from calendar-aware month-by-month counting so leap years and variable month lengths are handled correctly.",
       howToUse: [
-        "Pick a mode: 'Add/Subtract' to shift a date, or 'Duration' to measure between two dates.",
-        "Enter your start date (and end date, if in Duration mode).",
-        "Choose the units to add or subtract (days, weeks, months or years) and enter the amount.",
-        "Results update as you type to show the resulting date plus a breakdown of total days, weeks, months and years.",
-        "Use the result to plan deadlines, leases, project milestones or countdowns.",
+        "In Add / Subtract, choose a start date and direction. Enter a whole number and select days, weeks, months or years.",
+        "In Duration between, enter the two dates in either order. The results update automatically.",
+        "Total days measures the gap between dates. The weekday, weekend and hour counts include both dates.",
       ],
       example:
         "Adding 90 days to 2026-01-01 gives 2026-04-01. From 2025-03-14 to 2026-11-17, excluding the start date, the duration is 613 days, or 87 weeks and 4 days. That is 1 year, 8 months and 3 days.",
       faqs: [
         {
           q: "How do I add days to a date?",
-          a: "Enter the start date, choose 'Add', enter the number of days and click Calculate. Our calculator walks the calendar day-by-day so month lengths and leap years are handled correctly.",
+          a: "Select Add / Subtract, enter your start date, choose Add and set the unit to Days. The resulting date updates as you enter a whole number.",
         },
         {
           q: "How many days are between two dates?",
-          a: "Switch to Duration mode, enter both dates and click Calculate. The result shows the exact difference in days, plus the equivalent in weeks, months and years.",
+          a: "Select Duration between and enter both dates. Two identical dates give zero elapsed days. Monday to Tuesday gives one elapsed day.",
         },
         {
           q: "Does the date calculator handle leap years?",
@@ -2615,11 +2613,11 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "Can I subtract months from a date?",
-          a: "Yes. Pick 'Subtract', choose months, enter the amount and Calculate. The result rolls back the calendar month-by-month and adjusts the day if needed (e.g. March 31 − 1 month = February 28 or 29).",
+          a: "Yes. Select Subtract and choose Months. Subtracting one month from March 31 gives February 28 or February 29 in a leap year.",
         },
         {
           q: "What is a business day calculator?",
-          a: "A business-day calculator counts only Monday–Friday and optionally skips public holidays. This tool counts calendar days; for business-day math, exclude weekends manually from the total.",
+          a: "In Duration between, Business days counts Monday through Friday, including both dates when they are weekdays. Public holidays are not excluded. The Hours figure counts 24 hours for each included calendar date, regardless of daylight saving changes.",
         },
       ],
       relatedSearches: [

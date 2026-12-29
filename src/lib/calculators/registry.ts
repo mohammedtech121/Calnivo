@@ -867,12 +867,13 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "financial",
     short: "TVM",
     description:
-      "Solve for any variable in the TVM equation: PV, FV, PMT, rate or periods.",
+      "Solve for present value, future value, payment, rate or periods. Check cash flow signs and see how monthly deposits build toward a savings goal.",
     icon: Landmark,
+    seoTitle: "Time Value of Money Calculator",
     keywords: ["finance", "tvm", "time value"],
     seo: {
       definition:
-        "A finance calculator is a free online tool that solves the time value of money (TVM) equation for any one of five variables: present value (PV), future value (FV), periodic payment (PMT), interest rate, or number of periods. It's the same model used in finance courses and on HP and Texas Instruments financial calculators.",
+        "Choose one unknown and enter the other four values to compare a lump sum with regular end-of-period payments at a fixed rate.",
       formula:
         "The TVM equation is PV × (1+r)^n + PMT × [((1+r)^n − 1) / r] + FV = 0, where r is the periodic rate and n is the number of periods. Solving for any one variable (when the other four are known) lets you compute loan payments, savings goals, mortgage payoffs, and break-even returns.",
       howToUse: [
@@ -891,17 +892,52 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "What is the difference between present value and future value?",
-          a: "Present value (PV) is what a future cash flow is worth today, discounted at a given rate. Future value (FV) is what a present amount will grow to over time at a given rate. The two are linked by FV = PV × (1+r)^n.",
+          a: "With no payments, the magnitude of a lump sum grows by (1 + r) raised to the number of periods. Enter the investment as a negative present value and the amount received later as a positive future value.",
         },
         {
           q: "How do you calculate PMT on a financial calculator?",
-          a: "Enter N (number of periods), I/Y (periodic interest rate as a percent, not decimal), and PV (present value as a negative number for an outflow), then compute PMT. On a TI BA II Plus, set P/Y = 1 for clarity.",
+          a: "Choose Payment (PMT). Enter present and future values, the number of periods and the rate per period as a percentage. For a loan paid off in full, enter the amount borrowed as positive and the final balance as zero.",
         },
         {
           q: "What is the TVM formula used for in real life?",
           a: "TVM is used for mortgage and auto loan payments, retirement projections, bond pricing, lease-vs-buy decisions, business project valuation (NPV/IRR), and any scenario where money moves across time periods at a known rate.",
         },
       ],
+      resultGuide: [
+        "Check the payment sign with a simple savings goal. Choose Payment, enter 0 for present value, 1,200 for future value, 12 periods and a 0% rate. The result is −$100.00. Each deposit leaves your checking account, so the payment has a minus sign.",
+        "To check the same plan in reverse, select Future Value and enter −100 for Payment. Keep the other values unchanged. The result is $1,200.00. With a 1% rate per month, the same deposits grow to $1,268.25. Only the earlier deposits have time to earn interest."
+      ],
+      method: {
+        formula: "PV × (1 + r)ᴺ + PMT × [(1 + r)ᴺ − 1] ÷ r + FV = 0. Divide the percentage entered in Rate per Period by 100 to get r. At 0%, the equation becomes PV + N × PMT + FV = 0.",
+        assumptions: [
+          "Payments are equal and occur at the end of each period.",
+          "The rate stays constant. A nominal annual rate of 6% compounded monthly gives 0.5% per month."
+        ],
+        excludes: [
+          "Beginning-of-period deposits, skipped installments and irregular cash flows.",
+          "Taxes, fees and changes in purchasing power."
+        ]
+      },
+      limits: [
+        "If deposits occur at the start of each month, each earns one extra month of interest. Compare the timing with your account statement.",
+        "For Rate or Number of Periods, check the signs if you see No solution. Some cash flows have no single rate that fits.",
+        "Use the full periodic rate where possible. Entering a rounded monthly payment back into the calculator can leave a small difference at the end."
+      ],
+      sources: [
+        {
+          title: "Microsoft — PMT payment timing and rate units",
+          url: "https://support.microsoft.com/en-us/office/pmt-function-0214da64-9a63-4996-bc20-214433fa6441"
+        },
+        {
+          title: "Microsoft — FV and cash flow signs",
+          url: "https://support.microsoft.com/en-us/office/fv-function-2eef9f44-a084-4c61-bdd8-4fe4bb1b71b3"
+        },
+        {
+          title: "Microsoft — Present value and annuity equations",
+          url: "https://support.microsoft.com/en-us/office/pv-function-23879d31-0e02-4321-be01-da16e8168cbd"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "time value of money calculator",
         "TVM calculator",
@@ -2154,9 +2190,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "math",
     short: "Fraction",
     description:
-      "Convert decimal inches to tape-measure fractions, add or subtract mixed feet-and-inches measurements, and solve general fraction arithmetic step by step.",
+      "Add, subtract or halve tape measurements. Round to the nearest eighth, sixteenth, 32nd or 64th of an inch, or solve fractions step by step.",
     icon: Divide,
-    seoTitle: "Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and More",
+    seoTitle: "Tape Measure and Fraction Calculator",
     keywords: ["fraction", "ratio"],
     seo: {
       definition:
@@ -2204,7 +2240,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "mixed number calculator",
         "improper fraction calculator",
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-29",
     },
   },
   {
@@ -2365,12 +2401,13 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "math",
     short: "Triangle",
     description:
-      "Solve triangles: find missing sides, angles, area and perimeter.",
+      "Enter three sides, two sides and their included angle, or two angles and a side. Find missing lengths, angles, area and perimeter.",
     icon: Triangle,
+    seoTitle: "Triangle Calculator for Sides, Angles and Area",
     keywords: ["triangle", "geometry", "angle"],
     seo: {
       definition:
-        "A triangle calculator is a free online tool that solves any triangle from three known parts — sides, angles, or a mix — and finds the missing sides, angles, area, perimeter, and type (right, acute, obtuse, equilateral, isosceles, or scalene). It supports SSS, SAS, ASA, and AAS input.",
+        "Choose SSS, SAS, ASA or AAS to solve a triangle. Each mode needs at least one side. The results include all sides and angles, area, perimeter and classification.",
       formula:
         "SSS uses the Law of Cosines: A = arccos((b² + c² − a²) ÷ (2bc)), and similarly for B and C; angles sum to 180°. SAS uses the Law of Cosines to find the third side: a² = b² + c² − 2bc·cos(A). ASA/AAS use the Law of Sines: a/sin(A) = b/sin(B) = c/sin(C). Area is found with Heron's formula: s = (a+b+c)/2, area = √(s(s−a)(s−b)(s−c)).",
       howToUse: [
@@ -2378,7 +2415,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "Enter the three known values in the input fields that appear.",
         "Read the solved triangle: all three sides, all three angles, perimeter, and area.",
         "Check the classification chip to see if the triangle is right, acute, or obtuse by angles and equilateral, isosceles, or scalene by sides.",
-        "If your inputs are impossible (e.g., sides that violate the triangle inequality), the calculator shows a clear error rather than silent garbage.",
+        "If an error appears, check that every side is positive and the two shorter sides together exceed the longest.",
       ],
       example:
         "Solve an SSS triangle with sides 3, 4, 5. Law of Cosines: A = arccos((4² + 5² − 3²)/(2·4·5)) = arccos(32/40) = 36.87°; B = arccos((3² + 5² − 4²)/(2·3·5)) = 53.13°; C = 180 − 36.87 − 53.13 = 90°. Heron: s = 6, area = √(6·3·2·1) = √36 = 6. Result: a 3-4-5 right triangle with area 6.",
@@ -2401,9 +2438,44 @@ export const CALCULATORS: CalculatorMeta[] = [
         },
         {
           q: "What is Heron's formula for the area?",
-          a: "Given sides a, b, c, first compute the semiperimeter s = (a + b + c)/2, then the area is √(s(s − a)(s − b)(s − c)). For the 3-4-5 triangle: s = 6, so area = √(6·3·2·1) = √36 = 6. The calculator guards against tiny floating-point negative values inside the sqrt with Math.max(0, …).",
+          a: "The semiperimeter s is half the perimeter. For sides 3, 4 and 5, s = 6. Heron’s formula gives √(6 × 3 × 2 × 1) = 6 square units.",
         },
       ],
+      resultGuide: [
+        "To check a rectangular corner with two edges of 3 and 4 feet, choose SAS. Enter b = 3, c = 4 and A = 90°. The opposite side a is 5 feet. The triangle has a perimeter of 12 feet and an area of 6 square feet.",
+        "Try SSS with 3, 4 and 5 in that order. The right angle now appears at C because c is the longest side. The area stays the same. This is a useful check when a diagram labels the corners differently."
+      ],
+      method: {
+        formula: "For three sides, find angle A from cos(A) = (b² + c² − a²) ÷ (2bc). For two sides and the included angle, use a² = b² + c² − 2bc cos(A). With two angles, subtract their sum from 180° and use a/sin(A) = b/sin(B) = c/sin(C). With s = (a + b + c) ÷ 2, area = √[s(s − a)(s − b)(s − c)].",
+        assumptions: [
+          "Use the same length unit for each side and degrees for angles.",
+          "Each lowercase side lies opposite the matching uppercase angle."
+        ],
+        excludes: [
+          "Three angles alone, which do not determine the size.",
+          "Two sides and a non-included angle (SSA), which can produce two solutions."
+        ]
+      },
+      limits: [
+        "Sides 1, 2 and 3 form a straight line. The two shorter lengths must add up to more than the longest.",
+        "If two angles total 180° or more, no positive third angle remains.",
+        "Near a straight line, small changes in the longest side can change the area sharply. Keep the original measurements until the final step."
+      ],
+      sources: [
+        {
+          title: "Wolfram MathWorld — Law of Cosines",
+          url: "https://mathworld.wolfram.com/LawofCosines.html"
+        },
+        {
+          title: "Wolfram MathWorld — Law of Sines",
+          url: "https://mathworld.wolfram.com/LawofSines.html"
+        },
+        {
+          title: "Wolfram MathWorld — Heron’s Formula",
+          url: "https://mathworld.wolfram.com/HeronsFormula.html"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "triangle solver calculator",
         "right triangle calculator",
@@ -2613,8 +2685,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "Date",
     description:
-      "Add or subtract days from a date, or find the duration between two dates.",
+      "Add or subtract days, weeks, months and years. Compare elapsed days with inclusive weekday, weekend and hour counts between two dates.",
     icon: CalendarDays,
+    seoTitle: "Date Calculator for Days and Calendar Months",
     keywords: ["date", "days", "duration"],
     seo: {
       definition:
@@ -2650,6 +2723,37 @@ export const CALCULATORS: CalculatorMeta[] = [
           a: "In Duration between, Business days counts Monday through Friday, including both dates when they are weekdays. Public holidays are not excluded. The Hours figure counts 24 hours for each included calendar date, regardless of daylight saving changes.",
         },
       ],
+      resultGuide: [
+        "From Friday, March 8 to Monday, March 11, 2024, Total days is 3. The inclusive counts cover four dates. Friday and Monday contribute two business days, Saturday and Sunday contribute two weekend days, and Hours shows 96.",
+        "Check a month end by switching to Add / Subtract. One month after January 31, 2024 is February 29. Stopping on February 28 leaves 28 elapsed days and no full month. In 2025, January 31 to February 28 counts as one whole month."
+      ],
+      method: {
+        formula: "Count calendar days from the earlier date to the later one. For months, take the largest whole month offset that fits from the original start, using the last day if the destination month is shorter. Count the remaining days from that point. Each 12 whole months makes one year.",
+        assumptions: [
+          "Reversing the dates gives the same duration.",
+          "Weekdays and weekend days together equal Total days plus one."
+        ],
+        excludes: [
+          "Public holidays and workplace schedules.",
+          "Clock times and daylight saving adjustments."
+        ]
+      },
+      limits: [
+        "For a deadline, check whether the first day counts. Same-day dates have a zero-day gap but one included date.",
+        "Adding two months at once can differ from adding one month twice. January 31, 2025 goes directly to March 31. Two single steps go through February 28 and end on March 28.",
+        "Hours assigns 24 hours to each included date. For elapsed time across a clock change, use start and end times with their time zones."
+      ],
+      sources: [
+        {
+          title: "US Naval Observatory — Leap years",
+          url: "https://aa.usno.navy.mil/faq/leap_years"
+        },
+        {
+          title: "US Naval Observatory — Calendar dates and day counts",
+          url: "https://aa.usno.navy.mil/data/JulianDate"
+        }
+      ],
+      lastReviewed: "2026-12-29",
       relatedSearches: [
         "date difference calculator",
         "days between dates",
@@ -2852,9 +2956,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "other",
     short: "GPA",
     description:
-      "Calculate the future average GPA needed to raise your cumulative GPA across planned credits, or compute credit-weighted course GPA across your scale.",
+      "Calculate your course GPA or find the average you need across planned credits to reach a target on a 4.0, 5.0 or 10.0 scale.",
     icon: GraduationCap,
-    seoTitle: "Raise Cumulative GPA Calculator: Find the Average You Need Next",
+    seoTitle: "GPA Calculator and Target GPA Planner",
     keywords: ["gpa", "grade", "school"],
     seo: {
       definition:
@@ -2902,7 +3006,7 @@ export const CALCULATORS: CalculatorMeta[] = [
         "GPA calculator with credits",
         "how to calculate GPA",
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-29",
     },
   },
   {

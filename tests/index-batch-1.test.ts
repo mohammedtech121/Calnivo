@@ -11,8 +11,8 @@ const batch = ["interest-rate", "payment", "amortization", "conversion"];
 
 test("only eligible calculators are listed, with each batch URL present once", () => {
   const urls = sitemap().map(({ url }) => url);
-  expect(urls).toHaveLength(49);
-  expect(urls.filter(url => url.includes("/calculators/"))).toHaveLength(26);
+  expect(urls).toHaveLength(54);
+  expect(urls.filter(url => url.includes("/calculators/"))).toHaveLength(31);
   for (const id of NOINDEX_CALCULATOR_IDS) {
     expect(urls).not.toContain(`https://calnivocalc.com/calculators/${id}`);
   }

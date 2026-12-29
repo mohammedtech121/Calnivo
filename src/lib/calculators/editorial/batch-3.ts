@@ -272,11 +272,11 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
     ],
   },
   fraction: {
-    seoTitle: "Tape Measure Fraction Calculator: Decimal Inches, Sixteenths and More",
-    metaDescription: "Convert decimal inches to common tape fractions, add or subtract mixed measurements and round to a selected tape-mark resolution. See the decimal equivalent for every result.",
+    seoTitle: "Tape Measure and Fraction Calculator",
+    metaDescription: "Add, subtract or halve tape measurements. Round to the nearest eighth, sixteenth, 32nd or 64th of an inch, or solve fractions step by step.",
     answerFirstFormula: "Tape measure fraction conversion: separate whole inches from the decimal remainder, multiply the remainder by the chosen tape denominator d (e.g., 8, 16, 32, or 64), round to the nearest whole numerator, reduce by GCD, and carry into whole inches when the numerator reaches d. For feet-and-inches normalization, 12 in = 1 ft and 1 in = 25.4 mm exactly.",
     answerFirstExample: "To convert 6.6875 inches to sixteenths: 0.6875 × 16 = 11, giving 6 11/16 in. Adding 37 7/16 in + 2 13/16 in yields 39 20/16 in, which carries and simplifies to 40 1/4 in. Rounding 0.70 in to sixteenths (0.70 × 16 = 11.2) yields 11/16 in (0.6875 in, difference 0.0125 in).",
-    lastReviewed: "2026-12-26",
+    lastReviewed: "2026-12-29",
     sections: [
       {
         heading: "A tape fraction is a measurement representation, not a new measurement",
@@ -306,7 +306,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "Rounding to the nearest tape mark",
         paragraphs: [
           "If a decimal measurement does not land exactly on a chosen mark, the calculator rounds it to the nearest increment. For 0.70 inches at sixteenths, multiply by 16 to get 11.2, round to 11 and return 11/16 inch, or 0.6875 inch. The difference is 0.0125 inch. At eighths, the same input would round to 3/4 inch, or 0.75 inch, with a difference of 0.05 inch. The resolution selection changes the result and should be shown beside it.",
-          "Rounding ties need a defined rule. If the input lies exactly halfway between two increments, the tool may round half up, half away from zero or use another standard. For positive tape measurements, half-up is often intuitive, but it should be implemented consistently. Do not let the visual label hide the rounding convention because repeated calculations can produce a different cut list if tie handling is inconsistent.",
+          "Try a halfway measurement in Tape Measure Fractions. Choose Add, set both feet fields to zero and enter 0.03125 in the first Inches field. Set the other inches field and both numerators to zero, with denominators of 1. At the nearest sixteenth, this rounds up to 1/16 inch. At the nearest thirty-second it lands exactly on 1/32 inch.",
           "When a rounded numerator equals the denominator, carry one full inch. For example, 0.999 inches rounded to sixteenths gives 16/16, which is 1 inch, not a display of 16/16. Likewise, adding fractions can create an improper fraction that should be reduced and carried. A fractional result can be simplified or carried into a mixed measurement when the numerator reaches the denominator.",
         ],
       },
@@ -391,15 +391,19 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         q: "Does this calculator include saw kerf?",
-        a: "Only if a separate kerf input is implemented. Otherwise the result is a mathematical measurement conversion and does not account for material removed by a saw blade.",
+        a: "No. Tape Measure Fractions calculates lengths only. Allow separately for the width of material removed by each saw cut.",
       },
     ],
-    sources: [
-      {
-        title: "NIST - The International System of Units (SI), exact inch-to-millimetre conversion context",
-        url: "https://www.nist.gov/pml/owm/metric-si/si-units",
-      },
-    ],
+      sources: [
+        {
+          title: "Federal Highway Administration — Inches and millimeters",
+          url: "https://www.fhwa.dot.gov/publications/convtabl.cfm"
+        },
+        {
+          title: "OpenStax — Adding and subtracting fractions with different denominators",
+          url: "https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators"
+        }
+      ],
   },
   "standard-deviation": {
     seoTitle: "Combined Mean and Standard Deviation Calculator for Multiple Groups",

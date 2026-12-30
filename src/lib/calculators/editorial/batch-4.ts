@@ -416,11 +416,11 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
     ],
   },
   concrete: {
-    seoTitle: "Concrete Calculator with Square Footage: Slabs, Yards and Waste",
-    metaDescription: "Estimate concrete volume from square footage and slab thickness. Convert cubic feet to cubic yards, compare 4-inch and 6-inch slabs and add a clearly labelled ordering allowance.",
-    answerFirstFormula: "Slab concrete volume: Volume (ft³) = Area (sq ft) × (Thickness in inches ÷ 12). Cubic yards = Volume (ft³) ÷ 27. Planning total with user-selected allowance = Theoretical yd³ × (1 + allowance%). For bagged mix, divide cubic feet by the exact yield printed on the bag label (e.g., 0.60 ft³ for an 80-lb bag) and round up.",
-    answerFirstExample: "A 1,000 sq ft slab at 4 inches thick (0.3333 ft) needs 333.33 ft³ = 12.35 yd³ theoretically (13.21 yd³ with a 7% allowance). At 6 inches thick (0.5 ft), the same 1,000 sq ft needs 500 ft³ = 18.52 yd³ theoretically (19.81 yd³ with a 7% allowance) — 50% more concrete.",
-    lastReviewed: "2026-12-26",
+    seoTitle: "Concrete Calculator for Slabs, Yards and Bags",
+    metaDescription: "Estimate cubic yards and whole bags from square feet and thickness or from dimensions. Compare volume before and after a waste allowance.",
+    answerFirstFormula: "In Area mode, multiply square feet by thickness in feet. For inches, divide the thickness by 12 first. Multiply by quantity for identical sections, then divide cubic feet by 27 for cubic yards. Multiply the base volume by (1 + waste percentage ÷ 100). Divide adjusted cubic feet by the selected bag yield and round up once.",
+    answerFirstExample: "Choose Area, inches, quantity 1 and the 80 lb bag. For 1,000 ft² at 4 inches, the volume is 333.33 ft³ or 12.35 yd³ before waste. With 7% waste, the estimate is 13.21 yd³ or 595 bags. At 6 inches, the same area needs 500 ft³ or 18.52 yd³ before waste and 19.81 yd³ or 892 bags with the same allowance.",
+    lastReviewed: "2026-12-30",
     sections: [
       {
         heading: "Square footage alone cannot tell you how much concrete to order",
@@ -435,21 +435,21 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         paragraphs: [
           "For 1,000 square feet at 4 inches, theoretical volume is 12.3457 cubic yards. If the user selects a 7% planning allowance, the model becomes 12.3457 × 1.07 = 13.2099 cubic yards. This is approximately 13.21 cubic yards before supplier rounding and site-specific adjustments. Compare the volume before waste with the adjusted volume to see how much extra concrete the allowance adds.",
           "At 6 inches, the same 1,000-square-foot area requires 18.5185 cubic yards before any allowance. With the same 7% planning margin, the estimate is about 19.8148 cubic yards. The difference between the two depths is approximately 6.17 cubic yards before allowance. This is why users should verify the planned thickness from drawings or specifications instead of choosing a common value from an online article.",
-          "There is no single waste percentage that fits every site; the allowance depends on shape, base preparation, depth variation and placement conditions. The appropriate margin depends on project size, shape complexity, subgrade, measurement accuracy, access, spillage and supplier practice. A small irregular pour may need a different allowance from a large flat placement. Show any percentage as user-selected and link it to a note explaining that ordering decisions should be confirmed with the ready-mix supplier or contractor.",
+          "There is no single waste percentage that fits every site; the allowance depends on shape, base preparation, depth variation and placement conditions. The appropriate margin depends on project size, shape complexity, subgrade, measurement accuracy, access, spillage and supplier practice. A small irregular pour may need a different allowance from a large flat placement. Extra waste starts at 5%. Enter 0 to see the base quantity alone or enter 7 to match the worked example. Confirm the allowance with the supplier or contractor.",
         ],
       },
       {
         heading: "Multiple areas and shapes",
         paragraphs: [
           "A patio may consist of a main rectangle plus a walkway and a small circular landing. Calculate each section separately. For a rectangle, area = length × width. For a circle, area = π × radius². Multiply each area by its thickness in feet to get volume in cubic feet, then add the volumes and divide by 27 for cubic yards. This is more accurate than forcing an irregular shape into one bounding rectangle that includes empty space.",
-          "If thickness varies, create one volume for each thickness zone. For example, a 600-square-foot section at 4 inches and a 200-square-foot section at 6 inches should not be combined using an average thickness unless that average is calculated from the correct weighted volume. The correct total volume is the sum of each zone’s area times its own depth. This is a strong page-specific opportunity because it helps users avoid applying one depth to a project that does not have a uniform slab.",
+          "For a 600-square-foot section at 4 inches, the volume is 600 × 4 ÷ 12 = 200 cubic feet. For another 200 square feet at 6 inches, it is 100 cubic feet. Add those volumes before rounding. The total of 300 cubic feet is about 11.11 cubic yards. Using a simple average of 5 inches across all 800 square feet would give 333.33 cubic feet, overstating the order by about 33.33 cubic feet.",
           "Footings, walls, columns and steps use different geometric shapes. A rectangular footing is length × width × depth; a round column uses π × radius² × height. Steps can require a volume calculation for each riser and tread or a verified geometric decomposition. Use the matching shape mode—slab, area, footing, square column, or hole / round column—for the structure you are pouring, and calculate irregular steps separately.",
         ],
       },
       {
         heading: "Bags, ready-mix and supplier quantities are different units of planning",
         paragraphs: [
-          "Ready-mix concrete is commonly ordered by cubic yards in the United States, while bagged concrete is sold by product weight and stated yield. Bag yields vary with the product, package size and manufacturer. Do not claim that a fixed number of bags always covers one cubic foot or one square foot. Use the yield printed on the actual bag or manufacturer data sheet, then divide the required volume by that yield and round up to a whole bag.",
+          "The bag menu uses approximate yields from the QUIKRETE Concrete Mix No. 1101 data sheet. The 40, 60, 80 and 90 lb options yield about 0.30, 0.45, 0.60 and 0.675 cubic feet per bag respectively. If your bag lists a different yield, divide the required cubic feet including the allowance by that yield and round up once. Check that the units on the label match the units in your calculation.",
           "For a ready-mix order, convert the volume to the supplier’s order unit and confirm load minimums, truck capacity, delivery access, mix specifications and timing. Supplier rounding can differ from the mathematical quantity. A 13.21-cubic-yard estimate may be ordered in a practical increment according to the supplier’s process and the project requirements. Treat the calculated volume as an estimate and confirm the order quantity with your supplier.",
           "Concrete quantity is not the same as mix design. Strength class, exposure, air entrainment, aggregate size, slump, reinforcement, finishing requirements and curing conditions are separate decisions. The volume alone cannot tell you which mix to order. A material estimator helps determine quantity; it does not design a structural slab or certify that a project meets building codes.",
         ],
@@ -459,13 +459,13 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         paragraphs: [
           "A concrete calculator can tell a user how volume changes when depth changes. It cannot decide what thickness is safe for a driveway, garage floor, shed base or building slab. Slab design depends on loads, support conditions, soil, reinforcement, joints, concrete properties and applicable standards. A slab intended for passenger vehicles may have different design requirements from one supporting heavy equipment or a building structure.",
           "The American Concrete Institute’s guide to slabs-on-ground discusses applied loads, soil-support systems, shrinkage, temperature effects, cracking, curling and other design considerations. These factors demonstrate why “choose 4 inches” is not a safe universal recommendation. If a project has structural, vehicle, equipment or code requirements, follow engineered drawings or qualified professional advice.",
-          "The same caution applies to reinforcement. Rebar, welded wire reinforcement, fibers and post-tensioning affect design and performance, but they do not change the basic geometric volume calculation unless they displace a material amount that the estimator explicitly models. Do not reduce the concrete volume automatically because reinforcement is present. A clear explanation keeps material quantity and structural design as distinct tasks.",
+          "Use the full section dimensions on the drawings. If the specified section changes along an edge or near a support, measure those portions separately. A deeper edge adds concrete only where the extra depth occurs. Counting the entire edge a second time can overstate the volume when the area of the slab already includes the same strip.",
         ],
       },
       {
         heading: "Check the measurement before ordering",
         paragraphs: [
-          "Area measurements should be taken from the forms or project dimensions that will define the placement. Measure length and width in consistent units. Convert inches to feet before multiplying, and avoid rounding the depth too early. For a 12-foot by 15-foot patio at 4 inches, the volume is 12 × 15 × (4 ÷ 12) = 60 cubic feet, or 2.22 cubic yards. This small example is easy to validate by hand and works well as a test case for the calculator.",
+          "Area measurements should be taken from the forms or project dimensions that will define the placement. Measure length and width in consistent units. Convert inches to feet before multiplying, and avoid rounding the depth too early. For a 12-foot by 15-foot patio at 4 inches, the volume is 12 × 15 × (4 ÷ 12) = 60 cubic feet, or 2.22 cubic yards. For the same result in Slab mode, choose inches and enter 144, 180 and 4. In Area mode, enter 180 square feet and 4 inches.",
           "If the forms are not square, the ground is uneven or the design has curves, a simple rectangle can misstate the area. Break the shape into rectangles and circles, or use a surveyed area where the project is complex. Recheck the form dimensions after construction, because the formwork determines the actual filled volume. A digital estimate cannot detect a form that has moved or a trench that is deeper than the plan.",
           "Before ordering, ask the supplier how they handle short loads, partial yards, returned concrete and order changes. Consider whether a pump, wheelbarrow route or restricted access affects placement. Compare the adjusted estimate with the site measurements and the supplier’s order increments before booking delivery.",
         ],
@@ -473,16 +473,16 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       {
         heading: "The geometry estimate and the purchase order are two different numbers",
         paragraphs: [
-          "Theoretical volume describes the space occupied by the concrete shape under the chosen dimensions. The purchase quantity may be higher because the subgrade is irregular, forms move, material spills, the placement includes thickened edges, or the supplier rounds deliveries. Display theoretical volume first and the user-selected allowance second. This keeps the geometry auditable and stops an “extra percentage” from looking like a hidden part of the volume formula.",
+          "Theoretical volume describes the space occupied by the concrete shape under the chosen dimensions. The purchase quantity may be higher because the subgrade is irregular, forms move, material spills, the placement includes thickened edges, or the supplier rounds deliveries. The results table lists both yardages. Its first bag count is a fractional estimate before waste. The whole-bag count includes the allowance. Adding another margin to that count would include waste twice.",
           "For a 1,000-square-foot slab at 4 inches, theoretical volume is about 12.35 cubic yards. A 7% allowance gives approximately 13.21 cubic yards. The 7% allowance here is an example you can change. A well-formed rectangular slab over a prepared base may have different uncertainty from a narrow irregular walkway with variable depth. Ask the ready-mix supplier or contractor how to handle minimum loads, rounding and site conditions.",
-          "If a design includes thickened perimeter beams or footings, calculate those volumes separately and add them to the slab volume. Do not simply increase the slab thickness across the entire area unless the design calls for that. For stepped or sloped placements, decompose the shape into measurable sections or use the design drawings. This is a distinctive practical explanation that makes the calculator safer and more useful.",
+          "If a design includes thickened perimeter beams or footings, calculate those volumes separately and add them to the slab volume. Do not simply increase the slab thickness across the entire area unless the design calls for that. For stepped or sloped placements, decompose the shape into measurable sections or use the design drawings. On a plan, mark each section as you add it and check that it appears only once.",
         ],
       },
       {
         heading: "Unit conversion errors are easy to miss",
         paragraphs: [
-          "Convert inches to feet before multiplying by square feet. A four-inch depth is 4/12 of a foot, not 4 feet. The volume in cubic feet is area in square feet multiplied by thickness in feet; divide by 27 to obtain cubic yards. If the user enters metres and millimetres, convert consistently or calculate in cubic metres. Do not mix square feet with centimetres or cubic yards with cubic feet without a conversion step.",
-          "For a rectangle 12 feet by 15 feet and 4 inches thick, area is 180 square feet, depth is 0.3333 feet and volume is 60 cubic feet, or 2.22 cubic yards. This provides a small test case that users can recalculate. If a tool displays 180 cubic feet or 60 cubic yards for those inputs, the units have been mixed.",
+          "Area mode always takes square feet. The thickness selector changes only the depth unit. A 4-inch thickness is equivalent to 10.16 cm or 0.1016 m. Changing units keeps the number in the input, so enter the converted thickness yourself. For a 4-inch depth, leaving 4 in the field after switching to feet would multiply the volume by twelve.",
+          "The 12 by 15 foot patio covers 180 square feet. At 4 inches thick it uses 60 cubic feet. If you already entered the full 180 square feet, keep Quantity at 1. Set Quantity to 2 only if you need two separate patios of that size. That doubles the base volume to 120 cubic feet.",
           "Bagged concrete should be estimated from the yield on the exact product label. A bag’s weight is not the same as its finished volume, and manufacturers can publish different yields for different formulations and package sizes. Divide the required volume by the labelled yield and round up to whole bags. Bag yields differ by product; use the finished volume stated on the exact manufacturer’s label instead of a generic bags-per-yard conversion.",
         ],
       },
@@ -491,18 +491,18 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         paragraphs: [
           "Concrete thickness, reinforcement, joint spacing, subgrade preparation and mix specification depend on the structure, loading, soil, exposure and local codes. A calculator that multiplies area by depth cannot determine whether a driveway will support a heavy vehicle, whether a garage slab meets code or whether a footing is adequate. Use the estimate for quantities. Check the engineered plans or consult a qualified professional for structural requirements.",
           "Adding rebar or welded wire does not normally mean the user should subtract reinforcement volume from the concrete estimate. The displacement is generally not the relevant driver for a typical project quantity order, and the design should state the required concrete dimensions. This calculator does not reduce the estimated concrete volume for rebar or welded wire reinforcement.",
-          "Concrete placement involves timing, access, weather, finishing, curing and quality control. The volume estimate cannot tell a user whether the truck can reach the pour, whether a pump is needed or whether the crew can place the batch before it begins to set. Include these as pre-order checks without turning the page into an unsupported construction specification.",
+          "Concrete placement involves timing, access, weather, finishing, curing and quality control. The volume estimate cannot tell a user whether the truck can reach the pour, whether a pump is needed or whether the crew can place the batch before it begins to set. Confirm access and placement arrangements with the supplier before choosing the delivery time.",
         ],
       },
     ],
     cases: [
       {
         title: "A 12 by 15 foot patio at 4 inches",
-        body: "Area is 180 square feet. Thickness is 4/12 = 0.3333 feet. Volume is 60 cubic feet, or 60/27 = 2.22 cubic yards before any allowance. A 10% user-selected margin would give about 2.44 cubic yards as a planning figure.",
+        body: "In Area mode enter 180 square feet and 4 inches for one patio. The volume is 60 cubic feet or 2.22 cubic yards. With 10% waste, 66 cubic feet gives 2.44 cubic yards. At 0.60 cubic feet per 80 lb bag this is exactly 110 bags. There is no fractional bag to round up.",
       },
       {
         title: "A 1,000-square-foot slab at two thicknesses",
-        body: "At 4 inches, the theoretical volume is about 12.35 cubic yards. At 6 inches, it is about 18.52 cubic yards. The 6-inch option is 50% more volume because 6/4 = 1.5. This comparison helps users understand why depth must be verified.",
+        body: "At 4 inches the base volume is 12.35 cubic yards. At 6 inches it is 18.52 cubic yards. The depth ratio is 6 ÷ 4 = 1.5, so the larger pour requires 50% more volume. Compare the unrounded volumes before converting to whole bags.",
       },
       {
         title: "Two zones with different depths",
@@ -510,7 +510,7 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
       },
       {
         title: "Round concrete pad",
-        body: "A circular pad 10 feet in diameter has a radius of 5 feet. Its area is π × 25 ≈ 78.54 square feet. At 4 inches thick (one-third foot), the volume is about 26.18 cubic feet, or 0.97 cubic yards before any allowance.",
+        body: "Select Hole / Round column and set the unit to inches. A 10-foot diameter becomes 120 inches. Enter 4 inches for the depth and quantity 1. The 5-foot radius gives an area of about 78.54 square feet. The base volume is about 26.18 cubic feet or 0.97 cubic yards.",
       },
       {
         title: "Bagged mix yield",
@@ -553,8 +553,8 @@ export const EDITORIAL_BATCH_4: Record<string, EditorialGuide> = {
         url: "https://www.concrete.org/Portals/0/Files/PDF/Previews/CCS-1(10)_web_preview.pdf",
       },
       {
-        title: "Missouri Department of Transportation - Concrete volume and yield guidance",
-        url: "https://www.modot.org/sites/default/files/documents/AC%20TCP%20Manual_0.pdf",
+        title: "QUIKRETE Concrete Mix No. 1101 — approximate yields by bag weight (PDF)",
+        url: "https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf",
       },
     ],
   },

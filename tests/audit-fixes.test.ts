@@ -455,13 +455,9 @@ describe("Approved L-ticket link replacements and held citation checks", () => {
     });
   });
 
-  test("NOINDEX_CALCULATOR_IDS preserves the six IDs outside batches 1 through 3", () => {
+  test("NOINDEX_CALCULATOR_IDS preserves the two IDs outside batches 1 through 4", () => {
     expect([...NOINDEX_CALCULATOR_IDS].sort()).toEqual([
-      "bmr",
-      "body-fat",
       "concrete",
-      "ideal-weight",
-      "pregnancy-conception",
       "sales-tax",
     ]);
   });

@@ -8,14 +8,13 @@ import {
   SelectInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtNum, parseNum } from "@/lib/format";
+import { fmtNum } from "@/lib/format";
 import { ResultActions } from "@/components/calculator/ResultActions";
-import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
 const LB_PER_KG = 2.2046226218;
-const IN_PER_CM = 0.3937007874;
+const CM_PER_INCH = 2.54;
 
 type HeightUnit = "cm" | "ft";
 
@@ -33,8 +32,8 @@ const FORMULAS: Formula[] = [
     name: "Hamwi",
     year: "1964",
     calc: (g, h) => {
-      const inches = h * IN_PER_CM;
-      const over = Math.max(0, inches - 60); // inches over 5 ft
+      const inches = h / CM_PER_INCH;
+      const over = inches - 60; // inches over 5 ft
       return g === "male" ? 48.0 + 2.7 * over : 45.5 + 2.2 * over;
     },
   },
@@ -43,8 +42,8 @@ const FORMULAS: Formula[] = [
     name: "Devine",
     year: "1974",
     calc: (g, h) => {
-      const inches = h * IN_PER_CM;
-      const over = Math.max(0, inches - 60);
+      const inches = h / CM_PER_INCH;
+      const over = inches - 60;
       return g === "male" ? 50.0 + 2.3 * over : 45.5 + 2.3 * over;
     },
   },
@@ -53,8 +52,8 @@ const FORMULAS: Formula[] = [
     name: "Robinson",
     year: "1983",
     calc: (g, h) => {
-      const inches = h * IN_PER_CM;
-      const over = Math.max(0, inches - 60);
+      const inches = h / CM_PER_INCH;
+      const over = inches - 60;
       return g === "male" ? 52.0 + 1.9 * over : 49.0 + 1.7 * over;
     },
   },
@@ -63,8 +62,8 @@ const FORMULAS: Formula[] = [
     name: "Miller",
     year: "1983",
     calc: (g, h) => {
-      const inches = h * IN_PER_CM;
-      const over = Math.max(0, inches - 60);
+      const inches = h / CM_PER_INCH;
+      const over = inches - 60;
       return g === "male" ? 56.2 + 1.41 * over : 53.1 + 1.36 * over;
     },
   },
@@ -110,8 +109,8 @@ export default function IdealWeightCalculator() {
 
   const heightValCm =
     heightUnit === "cm"
-      ? parseNum(heightCm)
-      : (parseNum(heightFt) * 12 + parseNum(heightIn)) * 2.54;
+      ? Number(heightCm)
+      : (Number(heightFt) * 12 + Number(heightIn)) * 2.54;
 
   const fmtWeight = (kg: number) =>
     weightUnit === "kg"
@@ -125,7 +124,10 @@ export default function IdealWeightCalculator() {
 
   const avgKg =
     results.reduce((acc, r) => acc + r.kg, 0) / results.length;
-  const hasResult = heightValCm > 0;
+  const validUnit = heightUnit === "cm" ||
+    (Number.isInteger(Number(heightFt)) && heightIn !== "" &&
+      Number(heightIn) >= 0 && Number(heightIn) < 12);
+  const hasResult = validUnit && heightValCm >= 60 * CM_PER_INCH && Number.isFinite(avgKg);
 
   // Healthy BMI range (18.5-24.9) reference
   const bmiMinKg = 18.5 * Math.pow(heightValCm / 100, 2);
@@ -176,7 +178,7 @@ export default function IdealWeightCalculator() {
                   <TextInput
                     type="number"
                     min={0}
-                    max={11}
+                    step="any"
                     value={heightIn}
                     onChange={(e) => setHeightIn(e.target.value)}
                     placeholder="in"
@@ -202,10 +204,13 @@ export default function IdealWeightCalculator() {
         </div>
       </CalcCard>
 
+      {!hasResult && (
+        <p role="alert">These formulas start at 5 ft (152.4 cm). Enter whole feet and inches from 0 up to, but below, 12, or use centimeters.</p>
+      )}
       {hasResult && (
         <CalcCard title="Results">
           <ResultCard
-            label="Average ideal weight"
+            label="Formula average"
             value={fmtWeight(avgKg)}
             sub={`Mean of Hamwi, Devine, Robinson & Miller formulas`}
           />
@@ -216,7 +221,7 @@ export default function IdealWeightCalculator() {
                 <tr className="bg-muted/50 text-left text-brand-muted">
                   <th className="px-3 py-2 font-medium">Formula</th>
                   <th className="px-3 py-2 font-medium">Year</th>
-                  <th className="px-3 py-2 text-right font-medium">Ideal weight</th>
+                  <th className="px-3 py-2 text-right font-medium">Estimate</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border text-brand-ink">
@@ -246,7 +251,7 @@ export default function IdealWeightCalculator() {
 
           <div className="mt-4 rounded-lg border border-brand bg-brand-canvas p-3">
             <div className="text-xs font-medium text-brand-muted">
-              Healthy BMI weight range (BMI 18.5 – 24.9)
+              Adult BMI reference (BMI 18.5 – 24.9)
             </div>
             <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
               {fmtWeight(bmiMinKg)} – {fmtWeight(bmiMaxKg)}
@@ -254,16 +259,14 @@ export default function IdealWeightCalculator() {
           </div>
 
           <div className="mt-5 rounded-lg border border-brand bg-brand-canvas p-3 text-xs leading-relaxed text-brand-muted">
-            All four formulas are based on height and gender. They were
-            originally derived from insurance mortality data and assume average
-            body composition — your ideal weight may differ based on muscle
-            mass, frame size and age. Treat results as a starting range, not a
-            prescription.
+            For adults age 20 and over. These historical formulas compare
+            estimates based on height and sex. They cannot set a personal
+            weight goal or determine a medication dose.
           </div>
         </CalcCard>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={!hasResult} />
 
       <ExpandableSection
         title="Compare scenarios"

@@ -2,18 +2,18 @@ import type { EditorialGuide } from "../editorial-types";
 
 export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
   bmr: {
-    seoTitle: "Cunningham BMR Calculator: Estimate Resting Needs from Lean Mass",
-    metaDescription: "Estimate basal metabolic rate with the Cunningham lean-body-mass equation. Understand the equation’s original context, units, fat-free-mass input and why it differs from other resting-energy formulas.",
-    answerFirstFormula: "Cunningham 1980 BMR = 500 + 22 × LBM (kcal/day), where LBM is lean body mass in kg. The separate Cunningham 1991 REE equation (also known as Katch-McArdle) = 370 + 21.6 × FFM (kcal/day), where FFM is fat-free mass in kg. When derived from body fat %, LBM = body weight × (1 − body-fat fraction). BMR/REE must be multiplied by an activity factor to estimate TDEE.",
-    answerFirstExample: "For a person with 62 kg of lean body mass: the Cunningham 1980 BMR equation gives 500 + (22 × 62) = 1,864 kcal/day, while the separate 1991 REE equation gives 370 + (21.6 × 62) = 1,709.2 kcal/day. Multiplied by an illustrative 1.45 activity factor, 1,864 kcal/day corresponds to ~2,703 kcal/day TDEE.",
-    lastReviewed: "2026-12-26",
+    seoTitle: "BMR Calculator – Compare Resting Energy Formulas",
+    metaDescription: "Compare four adult resting energy estimates. See how the Cunningham equations use lean mass and why different models give different results.",
+    answerFirstFormula: "Cunningham 1980 BMR = 500 + 22 × lean body mass in kg. Cunningham 1991 REE = 370 + 21.6 × fat-free mass in kg. Both results are in kcal/day. The calculator estimates mass for both equations as weight in kg × (1 − body fat percentage ÷ 100). The 1991 row also carries the Katch-McArdle label.",
+    answerFirstExample: "Select Cunningham 1980 and enter 77.5 kg and 20% body fat for an adult. Estimated lean mass is 77.5 × 0.80 = 62 kg. The 1980 estimate is 500 + 22 × 62 = 1,864 kcal/day. The 1991 REE row gives 370 + 21.6 × 62 = 1,709.2, displayed as 1,709 kcal/day. The Moderate example uses 1,864 × 1.55 = 2,889.2, displayed as 2,889 kcal/day.",
+    lastReviewed: "2026-12-30",
     sections: [
       {
         heading: "The Cunningham name refers to more than one published equation",
         paragraphs: [
-          "The phrase “Cunningham equation” is used for more than one prediction equation. A 1980 analysis proposed BMR in kcal/day as 500 + 22 × lean body mass in kilograms. A later 1991 review proposed a generalized resting energy expenditure equation of 370 + 21.6 × fat-free mass in kilograms. The two expressions have different constants and labels. A calculator must identify which one it implements instead of combining the equations into a single unnamed formula.",
-          "The 1980 paper analyzed data from 223 subjects and reported estimated lean body mass as the strongest single predictor in that analysis. The later review examined the relationship between resting energy expenditure and fat-free mass across adults and proposed the REE equation. Both equations are useful as historical and scientific context, but a site should not state that the 1991 equation is simply an update to the 1980 BMR formula without explaining the changed outcome and model.",
-          "BMR and resting energy expenditure are often used casually as if they mean exactly the same thing, but measurement protocols differ. BMR is measured under stricter basal conditions; resting energy expenditure is typically measured under less restrictive resting conditions. A prediction equation does not perform a metabolic measurement. Use the outcome label that matches the published equation and describe the result as an estimate.",
+          "The phrase “Cunningham equation” is used for more than one prediction equation. A 1980 analysis proposed BMR in kcal/day as 500 + 22 × lean body mass in kilograms. A later 1991 review proposed a generalized resting energy expenditure equation of 370 + 21.6 × fat-free mass in kilograms. The two expressions have different constants and labels. The year in the formula menu identifies which calculation controls the large number above the table. The other result stays visible for comparison.",
+          "The 1980 paper analyzed data from 223 subjects and reported estimated lean body mass as the strongest single predictor in that analysis. The later review examined the relationship between resting energy expenditure and fat-free mass across adults and proposed the REE equation. This distinction matters when checking a reference. Even with identical inputs, a resting energy expenditure estimate from 1991 and a basal estimate from 1980 answer different questions.",
+          "BMR and resting energy expenditure are often used casually as if they mean exactly the same thing, but measurement protocols differ. BMR is measured under stricter basal conditions; resting energy expenditure is typically measured under less restrictive resting conditions. A prediction equation does not perform a metabolic measurement. Check the equation year and units first if a number in a report differs from the table.",
         ],
       },
       {
@@ -44,24 +44,24 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
         heading: "BMR is not the same as daily calorie needs",
         paragraphs: [
           "BMR estimates energy used under basal conditions; it is not the number of calories a person should automatically eat in a day. Total daily energy expenditure includes movement, exercise, the thermic effect of food and other daily activity. Some calculators multiply a resting estimate by an activity factor to produce a TDEE estimate. The estimated TDEE table shows how each activity multiplier changes the daily energy estimate.",
-          "For example, a BMR estimate of 1,864 kcal/day multiplied by an illustrative activity factor of 1.45 produces an estimated TDEE of about 2,703 kcal/day. The activity factor is a simplifying model, not a measured constant. A person’s actual maintenance intake can be higher or lower depending on the type of work, movement, exercise, body composition and time period.",
-          "Users should not use a BMR number alone to set a restrictive diet. Individual medical conditions, medications, pregnancy, age, growth and eating-disorder history can make generic calorie calculations inappropriate. A clear explanation identifies that it is for educational estimation and direct people who need clinical nutrition guidance to an appropriately qualified professional.",
+          "The Moderate row takes the selected 1980 estimate of 1,864 kcal/day and applies 1.55, giving about 2,889 kcal/day. Changing to the 1991 equation also changes the base for every activity row. The factors are illustrative assumptions. They cannot measure the energy cost of a particular job, exercise session or day.",
+          "These estimates are for adults and do not determine an appropriate food intake. The formulas have no inputs for illness, medication, pregnancy or individual nutritional needs. A clinician or registered dietitian can interpret those factors. If a result differs from a clinical assessment, ask which measurement conditions and method were used.",
         ],
       },
       {
         heading: "Choose the Cunningham equation that matches the intended measure",
         paragraphs: [
-          "The Cunningham name is attached to more than one equation, so “Cunningham BMR” is not precise enough by itself. The 1980 equation is commonly written as BMR = 500 + 22 × lean body mass in kilograms. The 1991 equation is commonly presented as resting energy expenditure = 370 + 21.6 × fat-free mass in kilograms. These are related approaches but not identical equations or labels. Identify the equation year, variable name and unit whenever you compare the two versions; this is how readers can tell which estimate they are viewing.",
-          "Lean body mass and fat-free mass are often used similarly in practical calculators, but definitions and measurement methods may differ in research and clinical contexts. The result should not imply that a consumer scale’s “muscle mass” reading is automatically the correct input. For the lean-mass equations, enter weight and body-fat percentage. The calculator derives the mass used in the equation from those two values.",
-          "For a 70 kg person with 62 kg lean mass, the 1980 equation gives 500 + (22 × 62) = 1,864 kcal per day. The 1991 REE equation gives 370 + (21.6 × 62) = 1,709.2 kcal per day. The difference is not a rounding error; the equations estimate different constructs using different coefficients. Do not put both on one page as interchangeable “Cunningham result” options without naming them.",
+          "The Cunningham name is attached to more than one equation, so “Cunningham BMR” is not precise enough by itself. The 1980 equation is commonly written as BMR = 500 + 22 × lean body mass in kilograms. The 1991 equation is commonly presented as resting energy expenditure = 370 + 21.6 × fat-free mass in kilograms. These are related approaches but not identical equations or labels. When checking an older calculation, look for the year and the mass unit. The label alone may leave the choice of equation unclear.",
+          "Lean body mass and fat-free mass are often used similarly in practical calculators, but definitions and measurement methods may differ in research and clinical contexts. A scale may report skeletal muscle separately. Muscle is only one component of fat-free mass, so that figure cannot replace the value in the formula. For the lean-mass equations, enter weight and body-fat percentage. The calculator derives the mass used in the equation from those two values.",
+          "For an adult weighing 77.5 kg with an estimated 20% body fat, both rows use 62 kg. The BMR estimate is 1,864 kcal/day and the REE estimate is 1,709.2 kcal/day. The gap of 154.8 kcal/day comes from a 130 kcal/day difference in intercepts plus 0.4 × 62 from the two slopes. Rounding only affects the final display.",
         ],
       },
       {
         heading: "The accuracy of lean mass can dominate the output",
         paragraphs: [
-          "If lean mass is estimated from body-fat percentage, error in that percentage flows directly into the Cunningham estimate. For example, a 70 kg person at an estimated 20% body fat has 56 kg fat-free mass. At an estimated 25%, the implied fat-free mass is 52.5 kg. The 3.5 kg difference changes the equation output by 77 kcal under the 22-coefficient formula. This is an important sensitivity explanation because the user may think the equation itself is responsible for all uncertainty.",
+          "If lean mass is estimated from body-fat percentage, error in that percentage flows directly into the Cunningham estimate. For example, a 70 kg person at an estimated 20% body fat has 56 kg fat-free mass. At an estimated 25%, the implied fat-free mass is 52.5 kg. The 3.5 kg difference changes the equation output by 77 kcal under the 22-coefficient formula. That entire difference comes from changing one uncertain input while holding the equation and total weight fixed.",
           "Consumer bioelectrical impedance scales can provide repeatable readings under similar conditions, but hydration, recent meals, exercise and device algorithms may affect them. A body-fat estimate from a tape equation has different limitations. If a user has no credible lean-mass estimate, an equation that does not require lean mass may be more practical. An expensive measurement is not automatically necessary just to produce a more precise-looking number.",
-          "When comparing two dates, keep the measurement method consistent. If the person changes from a smart scale estimate to a DEXA report, the apparent change in lean mass may reflect method differences. The input label is labelled “estimated lean mass” when that is what it is, not “measured muscle” unless a measurement truly represents that variable.",
+          "When comparing two dates, keep the measurement method consistent. If the person changes from a smart scale estimate to a DEXA report, the apparent change in lean mass may reflect method differences. In this form the percentage is an input. The equation cannot tell whether it came from a laboratory measurement, a scale or a tape estimate.",
         ],
       },
       {
@@ -75,7 +75,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       {
         heading: "When another estimation equation may be more appropriate",
         paragraphs: [
-          "Cunningham relies on lean or fat-free mass. If that value is unknown or uncertain, an equation based on age, height, weight and sex category may be easier to use, although it also has estimation error and population limitations. Different equations are not ranked universally from best to worst; the appropriate choice depends on the available inputs, population and purpose. A good methodology page explains why the selected equation was chosen and what data it needs.",
+          "Cunningham relies on lean or fat-free mass. If that value is unknown or uncertain, an equation based on age, height, weight and sex category may be easier to use, although it also has estimation error and population limitations. Different equations are not ranked universally from best to worst; the appropriate choice depends on the available inputs, population and purpose. The formula menu indicates which choices require a body fat percentage. Clearing that field leaves the other two models available.",
           "For athletes with unusually high lean mass, the Cunningham equation may provide a different estimate from an equation based primarily on total body weight. That does not prove one result is correct. Use measured energy expenditure or qualified nutritional assessment when a precise plan is required for clinical care or elite performance. A calculator is a planning estimate, not a metabolic test.",
         ],
       },
@@ -87,7 +87,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         title: "Incorrect weight unit",
-        body: "If a user enters 140 lb into a field expecting kilograms, the input would be misread as 140 kg and inflate the result. Convert 140 lb to approximately 63.5 kg before applying the 1980 equation. A clear input form makes the accepted unit visible and convert accurately.",
+        body: "A weight of 140 lb is about 63.5 kg. Select lb and enter 140, or select kg and enter 63.5. Switching the unit opens the value last entered in that unit, so check the number before comparing the two results.",
       },
       {
         title: "Lean mass changes by a small amount",
@@ -95,7 +95,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         title: "Unknown body-fat percentage",
-        body: "A user with only a scale weight should not be asked to invent body fat to create lean mass. Offer a clearly labelled independent body-fat estimate or explain that another formula may be more appropriate when lean mass is unavailable.",
+        body: "If only height, weight, age and sex are available, choose Mifflin-St Jeor or revised Harris-Benedict and clear Body fat %. Dashes then appear for the two formulas that require the missing value. The selected estimate does not depend on the default percentage.",
       },
     ],
     faqs: [
@@ -121,7 +121,7 @@ export const EDITORIAL_BATCH_3: Record<string, EditorialGuide> = {
       },
       {
         q: "Which Cunningham equation should I select?",
-        a: "Choose the version that the calculator actually implements and the outcome you intend to estimate. A clear explanation identifies the year, equation, units and result label clearly.",
+        a: "Choose Cunningham 1980 to reproduce a basal metabolic rate estimate. For the 1991 resting energy equation, select the Katch-McArdle / Cunningham 1991 REE option. Both use the same weight and body fat inputs.",
       },
     ],
     sources: [

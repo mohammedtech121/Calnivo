@@ -8,9 +8,8 @@ import {
   SelectInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtNum, parseNum } from "@/lib/format";
+import { fmtNum } from "@/lib/format";
 import { ResultActions } from "@/components/calculator/ResultActions";
-import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
@@ -70,24 +69,28 @@ export default function BMRCalculator() {
 
   const heightInCmVal =
     heightUnit === "cm"
-      ? parseNum(heightCm)
-      : (parseNum(heightFt) * 12 + parseNum(heightIn)) * 2.54;
+      ? Number(heightCm)
+      : (Number(heightFt) * 12 + Number(heightIn)) * 2.54;
   const weightInKgVal =
-    weightUnit === "kg" ? parseNum(weightKg) : parseNum(weightLb) / LB_PER_KG;
-  const ageNum = parseNum(age);
-  const bfPctNum = parseNum(bfPct);
+    weightUnit === "kg" ? Number(weightKg) : Number(weightLb) / LB_PER_KG;
+  const ageNum = Number(age);
+  const bfPctNum = Number(bfPct);
 
+  const adult = Number.isInteger(ageNum) && ageNum >= 18;
+  const validHeight = heightInCmVal > 0 && (heightUnit === "cm" ||
+    (heightFt !== "" && Number.isInteger(Number(heightFt)) && Number(heightFt) >= 0 &&
+      heightIn !== "" && Number(heightIn) >= 0 && Number(heightIn) < 12));
   const leanMassKg = weightInKgVal * (1 - bfPctNum / 100);
 
   const all = {
     mifflin:
-      heightInCmVal > 0 && weightInKgVal > 0 && ageNum > 0
+      validHeight && weightInKgVal > 0 && adult
         ? gender === "male"
           ? 10 * weightInKgVal + 6.25 * heightInCmVal - 5 * ageNum + 5
           : 10 * weightInKgVal + 6.25 * heightInCmVal - 5 * ageNum - 161
         : NaN,
     harris:
-      heightInCmVal > 0 && weightInKgVal > 0 && ageNum > 0
+      validHeight && weightInKgVal > 0 && adult
         ? gender === "male"
           ? 88.362 + 13.397 * weightInKgVal + 4.799 * heightInCmVal - 5.677 * ageNum
           : 447.593 + 9.247 * weightInKgVal + 3.098 * heightInCmVal - 4.33 * ageNum
@@ -103,7 +106,7 @@ export default function BMRCalculator() {
   } as const;
 
   const primary = all[formula];
-  const hasResult = isFinite(primary) && primary > 0;
+  const hasResult = adult && isFinite(primary) && primary > 0;
 
   // Simple activity multipliers (info only)
   const activityMultipliers = [
@@ -121,7 +124,7 @@ export default function BMRCalculator() {
           <Field label="Age">
             <TextInput
               type="number"
-              min={0}
+              min={18}
               value={age}
               onChange={(e) => setAge(e.target.value)}
             />
@@ -221,28 +224,34 @@ export default function BMRCalculator() {
             </SelectInput>
           </Field>
 
-          {(formula === "katch" || formula === "cunningham") && (
-            <Field label="Body fat %" hint="Required for Katch-McArdle and Cunningham">
-              <TextInput
-                type="number"
-                min={0}
-                max={100}
-                step="0.1"
-                value={bfPct}
-                onChange={(e) => setBfPct(e.target.value)}
-                placeholder="20"
-              />
-            </Field>
-          )}
+          <Field label="Body fat %" hint="Only the two lean-mass equations use this value">
+            <TextInput
+              type="number"
+              min={0}
+              max={100}
+              step="0.1"
+              value={bfPct}
+              onChange={(e) => setBfPct(e.target.value)}
+              placeholder="20"
+            />
+          </Field>
         </div>
       </CalcCard>
 
+      {!hasResult && (
+        <p role="alert">
+          {!adult ? "Enter an adult age in whole years (18 or older)." :
+            formula === "katch" || formula === "cunningham"
+              ? "Enter a positive weight and a body fat percentage above 0 and below 100."
+              : "Check the weight and height. Use whole feet and inches below 12."}
+        </p>
+      )}
       {hasResult && (
         <CalcCard title="Results">
           <ResultCard
-            label={`BMR — ${FORMULAS.find((f) => f.value === formula)?.label}`}
+            label={`Resting estimate — ${FORMULAS.find((f) => f.value === formula)?.label}`}
             value={`${fmtNum(primary, 0)} kcal/day`}
-            sub="Calories burned at complete rest, 24 h"
+            sub="Adult resting energy estimate over 24 hours. This is not an intake target."
           />
 
           {/* All-formulas comparison table */}
@@ -250,12 +259,12 @@ export default function BMRCalculator() {
             <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
               All formulas compared
             </div>
-            <div className="overflow-hidden rounded-lg border border-brand">
+            <div className="overflow-x-auto rounded-lg border border-brand">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-muted/50 text-left text-brand-muted">
                     <th className="px-3 py-2 font-medium">Formula</th>
-                    <th className="px-3 py-2 text-right font-medium">BMR (kcal)</th>
+                    <th className="px-3 py-2 text-right font-medium">kcal/day</th>
                     <th className="px-3 py-2 text-right font-medium">Notes</th>
                   </tr>
                 </thead>
@@ -263,16 +272,16 @@ export default function BMRCalculator() {
                   <tr className={formula === "mifflin" ? "bg-accent/40" : ""}>
                     <td className="px-3 py-2 font-medium">Mifflin-St Jeor</td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {isFinite(all.mifflin) ? fmtNum(all.mifflin, 0) : "—"}
+                      {isFinite(all.mifflin) && all.mifflin > 0 ? fmtNum(all.mifflin, 0) : "—"}
                     </td>
                     <td className="px-3 py-2 text-right text-xs text-brand-muted">
-                      Most accurate general formula
+                      Uses age, sex, height and weight
                     </td>
                   </tr>
                   <tr className={formula === "harris" ? "bg-accent/40" : ""}>
                     <td className="px-3 py-2 font-medium">Harris-Benedict</td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {isFinite(all.harris) ? fmtNum(all.harris, 0) : "—"}
+                      {isFinite(all.harris) && all.harris > 0 ? fmtNum(all.harris, 0) : "—"}
                     </td>
                     <td className="px-3 py-2 text-right text-xs text-brand-muted">
                       Classic (1984 revision)
@@ -281,7 +290,7 @@ export default function BMRCalculator() {
                   <tr className={formula === "katch" ? "bg-accent/40" : ""}>
                     <td className="px-3 py-2 font-medium">Katch-McArdle / 1991 REE</td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {isFinite(all.katch) ? fmtNum(all.katch, 0) : "—"}
+                      {isFinite(all.katch) && all.katch > 0 ? fmtNum(all.katch, 0) : "—"}
                     </td>
                     <td className="px-3 py-2 text-right text-xs text-brand-muted">
                       Lean-mass based (BF% required)
@@ -290,7 +299,7 @@ export default function BMRCalculator() {
                   <tr className={formula === "cunningham" ? "bg-accent/40" : ""}>
                     <td className="px-3 py-2 font-medium">Cunningham 1980 BMR</td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {isFinite(all.cunningham) ? fmtNum(all.cunningham, 0) : "—"}
+                      {isFinite(all.cunningham) && all.cunningham > 0 ? fmtNum(all.cunningham, 0) : "—"}
                     </td>
                     <td className="px-3 py-2 text-right text-xs text-brand-muted">
                       Lean-mass based (BF% required)
@@ -304,7 +313,7 @@ export default function BMRCalculator() {
           {/* TDEE reference */}
           <div className="mt-6">
             <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-muted">
-              Estimated TDEE (calories/day to maintain)
+              Estimated TDEE by activity (kcal/day)
             </div>
             <div className="grid gap-3 sm:grid-cols-5">
               {activityMultipliers.map((a) => (
@@ -328,7 +337,7 @@ export default function BMRCalculator() {
         </CalcCard>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={!hasResult} />
 
       <ExpandableSection
         title="Compare scenarios"

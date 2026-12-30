@@ -270,16 +270,16 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
     ],
   },
   "body-fat": {
-    seoTitle: "Body Fat Calculator Using the U.S. Navy Circumference Method",
-    metaDescription: "Estimate body fat percentage from height and tape measurements using the Navy circumference equations. Learn how to measure consistently and why this is not a clinical body-composition test.",
+    seoTitle: "Body Fat Calculator – Navy Tape Method",
+    metaDescription: "Check an adult U.S. Navy circumference estimate, compare the two tape methods and see how units and measurement location affect the result.",
     answerFirstFormula: "U.S. Navy circumference method (cm): Men %BF = 495 ÷ [1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)] − 450. Women %BF = 495 ÷ [1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)] − 450. Waist is measured at the navel for men, and hip at the widest point for women. All circumference differences inside log10 must be positive.",
-    answerFirstExample: "For a man measuring 84 cm waist, 38 cm neck, and 178 cm height: log10(46) = 1.6628 and log10(178) = 2.2504. %BF = 495 ÷ (1.0324 − 0.19077 × 1.6628 + 0.15456 × 2.2504) − 450 ≈ 15.65% (displayed as 15.6%–15.7% depending on rounding).",
-    lastReviewed: "2026-12-26",
+    answerFirstExample: "In the U.S. Navy tab, select Male and enter an adult age, height 178 cm, waist 84 cm and neck 38 cm. The difference is 46 cm. Substituting log10(46) and log10(178) without rounding gives about 15.6542%. The display rounds once to 15.7%. Weight affects the mass breakdown only. For example, changing the weight with height, waist and neck held constant leaves that percentage unchanged.",
+    lastReviewed: "2026-12-30",
     sections: [
       {
-        heading: "Why the page name must match the method actually calculated",
+        heading: "How the two tape methods differ",
         paragraphs: [
-          "The U.S. Navy circumference method and the Covert Bailey method use different body landmarks, different input measurements and completely different equations, so they are not interchangeable labels. This page focuses on the U.S. Navy circumference method as its default calculation because it uses the standardized sex-specific logarithmic equations based on height, neck, waist and (for women) hip measurements. An optional Covert Bailey tab is also available separately inside the calculator tool using the equations from Covert Bailey’s Smart Exercise (1994), so readers should confirm which tab is selected before comparing results.",
+          "The calculator opens on the U.S. Navy Method tab. It uses a height measurement and a set of circumferences. The Covert Bailey Method tab uses four circumference readings in inches and chooses a different equation after age 30. The two tabs share the age and sex controls, but keep their own tape entries. Check the values again after switching tabs, especially if one set still contains the example measurements.",
           "The U.S. Navy circumference equations estimate body-fat percentage from height and selected body circumferences. The commonly reproduced equations differ by sex-specific measurement sets. For the male equation, waist circumference and neck circumference are used with height; for the female equation, waist, hip and neck measurements are used with height. The calculation uses base-10 logarithms and is sensitive to unit consistency. Check the height and circumference units separately. Use the same unit for all circumference measurements.",
           "An estimate is not a direct measurement of fat tissue. It is a prediction from body dimensions and a model. It can be useful for repeatable personal tracking when the same method and technique are used over time, but it may differ from DEXA, air-displacement plethysmography, hydrostatic weighing or a trained skinfold assessment. Do not interpret the result as an exact measurement of body fat or treat a small numerical change as definite fat loss.",
         ],
@@ -287,8 +287,8 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       {
         heading: "Measure the same landmarks every time",
         paragraphs: [
-          "Tape technique influences the result. Use a non-stretch tape and keep it level around the body. Avoid pulling so tightly that the tape compresses soft tissue; avoid leaving it loose enough to sag. Record the unit and measurement landmark used. The measurement instructions should match the specific formula variant, not borrow a general description from another body-fat method. Where the equation calls for the navel-level waist, do not tell users to measure at the narrowest waist point.",
-          "For a male circumference set, the commonly used Navy method uses waist at the level of the navel and neck circumference, along with height. For the female set, waist, hip at the widest point and neck are used. Follow the measurement landmarks shown beside the inputs. The waist position differs by equation and must not be substituted with a landmark taken from another protocol. A different landmark can change the circumference values and therefore the estimate.",
+          "Tape technique influences the result. Use a non-stretch tape and keep it level around the body. Avoid pulling so tightly that the tape compresses soft tissue; avoid leaving it loose enough to sag. Record the unit and measurement landmark used. The male Navy equation uses the abdomen at the navel. The female equation uses the natural waist and includes the widest part of the hips. The same tape can give a different reading at each of these locations.",
+          "For a male circumference set, the commonly used Navy method uses waist at the level of the navel and neck circumference, along with height. For the female set, waist, hip at the widest point and neck are used. The female equation uses the natural waist, which can be above the navel. The waist position differs by equation and must not be substituted with a landmark taken from another protocol. A different landmark can change the circumference values and therefore the estimate.",
           "Measure under similar conditions. Time of day, recent meals, hydration, posture and tape placement can change circumference readings. Take more than one reading if the first measurement seems inconsistent, and use a documented repeat procedure. Do not average measurements from different landmarks or switch between inches and centimetres midway through the calculation. Repeatability matters more for tracking than chasing a result to a decimal place.",
         ],
       },
@@ -305,7 +305,7 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "How to interpret a small change over time",
         paragraphs: [
           "Suppose an estimate moves from 18.4% to 17.9%. That 0.5 percentage-point difference may be meaningful, but it may also fall within measurement and equation uncertainty. Before interpreting it as a real body-composition change, review whether body weight, waist measurement, neck measurement, posture, tape tension and measurement timing were consistent. A stable protocol helps reduce noise, but it cannot eliminate model error.",
-          "For tracking, consider recording raw measurements alongside the calculated estimate. A user can then see whether a percentage shift was driven by waist, neck, hips or height entry. If body weight is also entered, the tool may estimate fat mass and fat-free mass by multiplying weight by the percentage and its complement. Those values remain derived estimates, not separate measured quantities. The display should say “estimated fat mass” and “estimated fat-free mass”.",
+          "For the Navy calculation, entering a positive weight adds a mass breakdown. For instance, the unrounded percentage in the example above gives approximately 11.0 kg of estimated fat mass and 59.0 kg of other mass at 70 kg. Clearing the weight removes these estimates while leaving the percentage unchanged. Both values depend on the original equation and inherit its uncertainty.",
           "Different methods may produce different numbers on the same person because they use different physical measurements, assumptions and reference populations. Do not compare a tape-derived Navy estimate directly with a DEXA report or smart-scale estimate as though the methods must match. When comparing results, use the same method, device, measurement protocol and similar conditions.",
         ],
       },
@@ -320,9 +320,9 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       {
         heading: "The measurement protocol is part of the equation",
         paragraphs: [
-          "A circumference equation depends on where and how the tape is placed. A waist or abdomen measurement taken at the narrowest point is not interchangeable with one taken at the navel or at another defined landmark. Neck circumference can also change depending on tape angle and tension. A clear explanation reproduces the exact measurement landmarks required by the selected equation and show them with clear diagrams or instructions. If the equation uses waist, neck and height, do not tell users to substitute hip or chest measurements from a different protocol.",
+          "A circumference equation depends on where and how the tape is placed. A waist or abdomen measurement taken at the narrowest point is not interchangeable with one taken at the navel or at another defined landmark. Neck circumference can also change depending on tape angle and tension. A clear explanation reproduces the exact measurement landmarks required by the selected equation and show them with clear diagrams or instructions. A chest measurement cannot replace a missing hip reading. Entering a zero there also makes the female estimate unavailable, even if the remaining tape readings are positive.",
           "Measurements should be taken with the tape level, snug but not compressing the skin, and under a consistent breathing and posture protocol. Record units exactly as the equation expects or convert them correctly before calculation. If the person measures in centimetres and the equation expects inches, the conversion must be explicit. A wrong unit can create a large error even when the arithmetic is implemented correctly.",
-          "Repeat the measurement rather than treating the first tape reading as truth. If two waist readings differ, check tape position, body posture and tension before averaging or selecting one. Rounding can change the estimate: rounding each input before calculation may produce a different result from retaining decimal values until the final display. The rounding rule used for the result must be the same rule used in the calculation.",
+          "Repeat the measurement rather than treating the first tape reading as truth. If two waist readings differ, check tape position, body posture and tension before averaging or selecting one. Rounding can change the estimate: rounding each input before calculation may produce a different result from retaining decimal values until the final display. This calculator retains decimal inputs through the logarithms and rounds only the value shown on screen.",
         ],
       },
       {
@@ -330,21 +330,21 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         paragraphs: [
           "Circumference equations estimate body composition from a small set of body measurements. They do not directly measure fat tissue. Hydration, recent exercise, abdominal bloating, posture, tape technique and individual body-fat distribution can affect the inputs or how well the equation represents a particular person. The displayed percentage should therefore be treated as an estimate and interpreted as a trend only when measurements are collected consistently.",
           "Different methods can produce different estimates for the same person. Skinfold measurements depend on site selection and caliper technique; bioelectrical impedance is sensitive to hydration and device assumptions; imaging methods have their own costs and limitations. A value from one method should not be compared as if it were perfectly interchangeable with another method’s number. When tracking change, use the same method under similar conditions and focus on repeated patterns rather than a single percentage point.",
-          "This distinction also matters for military standards. A personal estimate using a circumference equation is not an official readiness or eligibility assessment. Current service-specific procedures may use a different measurement sequence, tables or technology and can change over time. Do not describe a consumer estimate as a “Navy standard” or a “military test result”. State the method, equation version and date reviewed.",
+          "The original research reports describe equations fitted to groups of Navy personnel. The reports explain why different measurements enter each equation. Current service rules can use other procedures or instructions for recording fractions of an inch. For official assessments, use the current instructions from the service conducting the assessment.",
         ],
       },
       {
         heading: "A responsible interpretation example",
         paragraphs: [
-          "Suppose a user obtains 22.4% from one set of measurements and 21.9% two weeks later. A 0.5 percentage-point difference may be smaller than the measurement variability of the method. It is not sound to claim that the user lost exactly 0.5% body fat. The page can explain that the second reading is directionally lower, but the user should repeat the procedure and look for a consistent pattern over time.",
-          "If a user’s result appears dramatically different from an expected range, first check units, height, tape placement and whether the correct equation branch was used. Do not encourage changing the measurement until a preferred percentage appears. If body composition is being used for a medical decision, athletic eligibility or a high-stakes programme, use an appropriately qualified assessor and the method required by that programme.",
+          "Suppose a user obtains 22.4% from one set of measurements and 21.9% two weeks later. A 0.5 percentage-point difference may be smaller than the measurement variability of the method. It is not sound to claim that the user lost exactly 0.5% body fat. The second reading is lower, but a change in tape tension or location could account for a difference of that size.",
+          "If the percentage changes unexpectedly, check whether the height and tape fields are using the intended units. A reading of 38 centimetres and a reading of 38 inches are very different inputs. Check that the same method is selected, too. When a clinical or official assessment matters, rely on the qualified assessor and the protocol required for that purpose.",
         ],
       },
       {
-        heading: "Naming and source transparency",
+        heading: "Why age changes one estimate but leaves the other alone",
         paragraphs: [
-          "A page title is a methodological claim: visitors searching for one named formula should immediately see which method runs by default and which inputs it expects. Because the calculator defaults to the U.S. Navy circumference method, this guide focuses on the Navy equations, measurement landmarks, unit conversions, rounding behavior and limitations. Whenever you switch to the optional Covert Bailey tab, use its own circumference landmarks (in inches) and interpret the two estimates separately rather than treating them as the same formula.",
-          "This guide cites the source equations used by the calculator and notes that consumer circumference formulas are estimates rather than current official military body-composition assessments.",
+          "On the Covert Bailey tab the male equation multiplies the forearm reading by 3 through age 30 and by 2.7 after age 30. With an 11-inch forearm, that switch alone changes the estimate by 3.3 percentage points. The female equation changes the multiplier on the thigh reading from 0.8 to 1. The switch is a property of the equations. It does not establish that body composition changed on a birthday.",
+          "The Navy equations have no age term. Age sets the adult scope of this calculator. The two original Navy studies linked below cover only the Navy method and do not validate the alternative tab.",
         ],
       },
     ],
@@ -363,17 +363,17 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       },
       {
         title: "Comparing Navy and DEXA outputs",
-        body: "If a tape-based estimate differs from a DEXA result, neither number should be silently rewritten to match the other. They are different measurement approaches with different assumptions. Explain the method, date and device used for each value before interpreting the difference.",
+        body: "If a tape-based estimate differs from a DEXA result, neither number should be silently rewritten to match the other. They are different measurement approaches with different assumptions. Record the method, date and device alongside each value so that you can compare readings taken under similar conditions.",
       },
     ],
     faqs: [
       {
         q: "Is this a Covert Bailey calculator?",
-        a: "The page defaults to the U.S. Navy circumference equations and this guide explains that method. A separate optional Covert Bailey tab is also included in the calculator tool, using the distinct inch-based equations from Covert Bailey’s Smart Exercise (1994). Confirm which tab is active before entering measurements.",
+        a: "The U.S. Navy Method is selected first. Choose Covert Bailey Method for the separate inch-based equations. That tab shows the equation for the selected sex and age group below the output.",
       },
       {
         q: "Where should I measure my waist?",
-        a: "Use the specific landmark required by the chosen equation and follow Calnivo’s field instructions. Do not substitute the narrowest waist point if the method calls for the navel level.",
+        a: "For the male Navy equation, measure the abdomen at the navel. For the female Navy equation, use the natural waist and measure hips at the widest point. Follow the labels for the alternative method.",
       },
       {
         q: "Does the Navy method give an exact body-fat percentage?",
@@ -398,12 +398,12 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         url: "https://www.hprc-online.org/physical-fitness/training-performance/how-military-measures-body-composition",
       },
       {
-        title: "U.S. Navy - Guide 4 Body Composition Assessment (December 2025)",
-        url: "https://www.mynavyhr.navy.mil/Portals/55/Support/Culture%20Resilience/Physical/Guide-4%20Body%20Composition%20Assessment.pdf",
+        title: "Hodgdon and Beckett, Navy men’s circumference study (1984, PDF)",
+        url: "https://archive.org/download/DTIC_ADA143890/DTIC_ADA143890.pdf",
       },
       {
-        title: "U.S. Coast Guard - Body Composition Standards Program instruction (measurement context)",
-        url: "https://media.defense.gov/2025/Feb/07/2003642977/-1/-1/0/CI_1020_8I.PDF",
+        title: "Hodgdon and Beckett, Navy women’s circumference study (1984, PDF)",
+        url: "https://archive.org/download/DTIC_ADA146456/DTIC_ADA146456.pdf",
       },
     ],
   },

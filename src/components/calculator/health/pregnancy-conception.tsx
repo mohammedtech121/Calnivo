@@ -64,6 +64,8 @@ export default function PregnancyConceptionCalculator() {
 
   const result = computeConceptionMetrics(inputDate, mode, todayIso);
   const isOk = result.status === "ok";
+  const showProgress = mode === "due" && result.status === "ok" &&
+    result.gestDays >= 0 && result.gestDays <= 280;
 
   const summaryText =
     result.status === "ok"
@@ -108,7 +110,7 @@ export default function PregnancyConceptionCalculator() {
           <div
             className={
               "mt-4 grid gap-3 " +
-              (mode === "due" ? "sm:grid-cols-3" : "sm:grid-cols-2")
+              (showProgress ? "sm:grid-cols-3" : "sm:grid-cols-2")
             }
           >
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
@@ -131,18 +133,16 @@ export default function PregnancyConceptionCalculator() {
                 {formatCalendarDateIso(result.fertileEndIso)}
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
-                5 days before ovulation + ovulation day (6 days)
+                5 preceding days plus the estimated date
               </div>
             </div>
-            {mode === "due" && (
+            {showProgress && (
               <div className="rounded-lg border border-brand bg-brand-canvas p-3">
                 <div className="text-xs font-medium text-brand-muted">
                   Current gestational age
                 </div>
                 <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
-                  {result.gestWeeks > 0
-                    ? `${result.gestWeeks}w ${result.gestDayOfWeek}d`
-                    : "Pre-conception"}
+                  {result.gestWeeks}w {result.gestDayOfWeek}d
                 </div>
                 <div className="mt-0.5 text-xs text-brand-muted">
                   Day {result.gestDays} of 280
@@ -152,7 +152,7 @@ export default function PregnancyConceptionCalculator() {
           </div>
 
           {/* Progress bar — only applicable when estimating a current pregnancy from a due date */}
-          {mode === "due" && (
+          {showProgress && (
             <div className="mt-5">
               <div className="mb-2 flex items-baseline justify-between">
                 <div className="text-xs font-medium text-brand-muted">
@@ -223,7 +223,7 @@ export default function PregnancyConceptionCalculator() {
                   </tr>
                   <tr>
                     <td className="px-3 py-2 font-medium">
-                      Ovulation window (most likely)
+                      Illustrative range (±2 days)
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {formatCalendarDateIso(result.ovulationStartIso)} –{" "}
@@ -250,16 +250,11 @@ export default function PregnancyConceptionCalculator() {
           </div>
 
           <div className="mt-5 rounded-lg border border-brand bg-brand-canvas p-3 text-xs leading-relaxed text-brand-muted">
-            Conception is back-calculated as{" "}
-            <strong>due date − 266 days</strong> (38 weeks gestation from
-            conception). The <strong>fertile window</strong> shown above is the
-            five days before ovulation plus ovulation day — the six days
-            pregnancy is possible, because sperm can survive up to five days
-            inside the body and the egg survives about 24 hours after ovulation.
-            The narrower <strong>ovulation window</strong> (±2 days around
-            conception) is the most likely window for conception. Estimates are
-            approximate; irregular cycles and cycle-length variation can shift
-            the true date by several days.
+            This estimate uses <strong>{mode === "birth" ? "birth date − 266 days" : "due date − 266 days"}</strong>.
+            {mode === "birth" && " Early or late delivery can shift this estimate by weeks."}
+            {" "}Estimates are approximate. The six-day window ends on the calculated date.
+            The ±2 days illustrate a shift in timing and do not measure the probability of ovulation.
+            These dates cannot establish paternity or guide contraception.
           </div>
         </CalcCard>
       )}

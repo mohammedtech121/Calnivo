@@ -9,7 +9,9 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 describe("Ticket 19: Historical birth-date mode display", () => {
   test("hides current gestational age and pregnancy progress bar in birth mode", () => {
     const src = read("src/components/calculator/health/pregnancy-conception.tsx");
-    expect(src).toContain('mode === "due" ? "sm:grid-cols-3" : "sm:grid-cols-2"');
+    expect(src).toContain('showProgress ? "sm:grid-cols-3" : "sm:grid-cols-2"');
+    expect(src).toContain('const showProgress = mode === "due" && result.status === "ok"');
+    expect(src).toContain("result.gestDays >= 0 && result.gestDays <= 280");
     const gestIdx = src.indexOf("Current gestational age");
     const progIdx = src.indexOf("Pregnancy progress");
     expect(gestIdx).toBeGreaterThan(-1);
@@ -17,8 +19,8 @@ describe("Ticket 19: Historical birth-date mode display", () => {
 
     const beforeGest = src.slice(Math.max(0, gestIdx - 250), gestIdx);
     const beforeProg = src.slice(Math.max(0, progIdx - 250), progIdx);
-    expect(beforeGest).toContain('{mode === "due" && (');
-    expect(beforeProg).toContain('{mode === "due" && (');
+    expect(beforeGest).toContain('{showProgress && (');
+    expect(beforeProg).toContain('{showProgress && (');
 
     // Does not invent an actual gestational age at delivery label
     expect(src.toLowerCase()).not.toContain("gestational age at delivery");

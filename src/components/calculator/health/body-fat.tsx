@@ -8,38 +8,12 @@ import {
   SelectInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtNum, parseNum, clamp } from "@/lib/format";
+import { fmtNum } from "@/lib/format";
 import { ResultActions } from "@/components/calculator/ResultActions";
-import { ExplainResult } from "@/components/calculator/ExplainResult";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
 
 type LengthUnit = "cm" | "in";
-
-const IN_PER_CM = 0.3937007874;
-
-interface BfRange {
-  label: string;
-  min: number;
-  max: number;
-  color: string;
-}
-
-const MEN_RANGES: BfRange[] = [
-  { label: "Essential", min: 2, max: 5, color: "#0EA5A4" },
-  { label: "Athlete", min: 5, max: 13, color: "#10B981" },
-  { label: "Fitness", min: 13, max: 17, color: "#84CC16" },
-  { label: "Average", min: 17, max: 25, color: "#F4511E" },
-  { label: "Obese", min: 25, max: 50, color: "#DC2626" },
-];
-
-const WOMEN_RANGES: BfRange[] = [
-  { label: "Essential", min: 10, max: 13, color: "#0EA5A4" },
-  { label: "Athlete", min: 13, max: 20, color: "#10B981" },
-  { label: "Fitness", min: 20, max: 24, color: "#84CC16" },
-  { label: "Average", min: 24, max: 31, color: "#F4511E" },
-  { label: "Obese", min: 31, max: 50, color: "#DC2626" },
-];
 
 function UnitToggle<T extends string>({
   value,
@@ -100,7 +74,7 @@ export default function BodyFatCalculator() {
   const [cbCalfIn, setCbCalfIn] = useState("15");
 
   const toCm = (cm: string, inches: string, unit: LengthUnit) =>
-    unit === "cm" ? parseNum(cm) : parseNum(inches) / IN_PER_CM;
+    unit === "cm" ? Number(cm) : Number(inches) * 2.54;
 
   const heightValCm = toCm(heightCm, heightIn, heightUnit);
   const neckValCm = toCm(neckCm, neckIn, circUnit);
@@ -138,20 +112,26 @@ export default function BodyFatCalculator() {
     }
   }
 
-  const bfClamped = isFinite(bfPct) ? clamp(bfPct, 0, 60) : NaN;
-  const ranges = gender === "male" ? MEN_RANGES : WOMEN_RANGES;
-  const activeRange = ranges.find((r) => bfClamped >= r.min && bfClamped < r.max);
+  const adult = Number.isInteger(Number(age)) && Number(age) >= 18;
+  if (!adult) {
+    bfError = "Enter an adult age in whole years (18 or older).";
+  } else if (gender === "female" && !(hipValCm > 0)) {
+    bfError = "Enter a positive hip circumference.";
+  } else if (!bfError && !(bfPct > 0 && bfPct < 100)) {
+    bfError = "Check the measurements and units. These inputs do not give a valid percentage.";
+  }
+  const hasResult = !bfError;
 
   // Mass estimates (need weight for lean/fat mass)
   const [weightKg, setWeightKg] = useState("70");
   const [weightLb, setWeightLb] = useState("154");
   const [weightUnit, setWeightUnit] = useState<"kg" | "lb">("kg");
   const weightValKg =
-    weightUnit === "kg" ? parseNum(weightKg) : parseNum(weightLb) / 2.2046226218;
+    weightUnit === "kg" ? Number(weightKg) : Number(weightLb) / 2.2046226218;
 
   // Mass breakdown only valid when weight > 0 and BF% is finite.
-  const massValid = isFinite(bfClamped) && weightValKg > 0;
-  const fatMassKg = massValid ? (bfClamped / 100) * weightValKg : NaN;
+  const massValid = isFinite(bfPct) && weightValKg > 0;
+  const fatMassKg = massValid ? (bfPct / 100) * weightValKg : NaN;
   const leanMassKg = massValid ? weightValKg - fatMassKg : NaN;
 
   const fmtMass = (kg: number) =>
@@ -159,29 +139,21 @@ export default function BodyFatCalculator() {
       ? `${fmtNum(kg, 1)} kg`
       : `${fmtNum(kg * 2.2046226218, 1)} lb`;
 
-  // Scale bar position
-  const scaleMin = ranges[0].min;
-  const scaleMax = ranges[ranges.length - 1].max;
-  const markerPct = isFinite(bfClamped)
-    ? clamp(((bfClamped - scaleMin) / (scaleMax - scaleMin)) * 100, 0, 100)
-    : 0;
-
-  const hasResult = isFinite(bfClamped) && !bfError;
-
-  // Covert Bailey computation
-  // Formulas from Covert Bailey's "Smart Exercise" (1994)
   // All measurements in inches; result IS the body fat percentage
   const cbResult = (() => {
-    const cbAge = parseNum(age);
-    const waist = parseNum(cbWaistIn);
-    const hips = parseNum(cbHipsIn);
-    const forearm = parseNum(cbForearmIn);
-    const wrist = parseNum(cbWristIn);
-    const thigh = parseNum(cbThighIn);
-    const calf = parseNum(cbCalfIn);
-    const weightKgVal = cbWeightUnit === "kg" ? parseNum(cbWeightKg) : parseNum(cbWeightLb) / 2.2046226218;
+    const cbAge = Number(age);
+    const waist = Number(cbWaistIn);
+    const hips = Number(cbHipsIn);
+    const forearm = Number(cbForearmIn);
+    const wrist = Number(cbWristIn);
+    const thigh = Number(cbThighIn);
+    const calf = Number(cbCalfIn);
+    const weightKgVal = cbWeightUnit === "kg" ? Number(cbWeightKg) : Number(cbWeightLb) / 2.2046226218;
 
-    if (waist <= 0 || wrist <= 0 || weightKgVal <= 0) return null;
+    const measurements = gender === "male" ? [waist, forearm] : [thigh, calf];
+    if (!adult || ![hips, wrist, weightKgVal, ...measurements].every(
+      value => Number.isFinite(value) && value > 0
+    )) return null;
 
     let bf = 0;
     if (gender === "male") {
@@ -198,7 +170,7 @@ export default function BodyFatCalculator() {
       }
     }
 
-    if (!isFinite(bf) || bf <= 0 || bf > 60) return null;
+    if (!isFinite(bf) || bf <= 0 || bf >= 100) return null;
     const fatMass = weightKgVal * (bf / 100);
     const leanMass = weightKgVal - fatMass;
     return { bf, fatMass, leanMass, weightKgVal };
@@ -250,7 +222,7 @@ export default function BodyFatCalculator() {
           <Field label="Age">
             <TextInput
               type="number"
-              min={0}
+              min={18}
               value={age}
               onChange={(e) => setAge(e.target.value)}
             />
@@ -351,7 +323,7 @@ export default function BodyFatCalculator() {
               />
             )}
           </Field>
-          <Field label="Waist circumference">
+          <Field label="Waist circumference" hint={gender === "male" ? "At the navel" : "At the natural waist"}>
             {circUnit === "cm" ? (
               <TextInput
                 type="number"
@@ -395,7 +367,7 @@ export default function BodyFatCalculator() {
       </CalcCard>
 
       {bfError && (
-        <div className="rounded-lg border border-brand bg-accent/40 px-4 py-3 text-sm text-brand-accent-deep">
+        <div role="alert" className="rounded-lg border border-brand bg-accent/40 px-4 py-3 text-sm text-brand-accent-deep">
           {bfError}
         </div>
       )}
@@ -404,18 +376,18 @@ export default function BodyFatCalculator() {
         <CalcCard title="Results">
           <ResultCard
             label="Body fat percentage"
-            value={`${fmtNum(bfClamped, 1)} %`}
-            sub={activeRange?.label ?? "—"}
+            value={`${fmtNum(bfPct, 1)} %`}
+            sub="Adult circumference estimate only"
           />
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
               <div className="text-xs font-medium text-brand-muted">Fat mass</div>
               <div className="mt-1 text-sm font-semibold text-brand-ink tabular-nums">
                 {fmtMass(fatMassKg)}
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
-                {fmtNum(bfClamped, 1)}% of body weight
+                {fmtNum(bfPct, 1)}% of body weight
               </div>
             </div>
             <div className="rounded-lg border border-brand bg-brand-canvas p-3">
@@ -424,86 +396,18 @@ export default function BodyFatCalculator() {
                 {fmtMass(leanMassKg)}
               </div>
               <div className="mt-0.5 text-xs text-brand-muted">
-                {fmtNum(100 - bfClamped, 1)}% of body weight
+                {fmtNum(100 - bfPct, 1)}% of body weight
               </div>
-            </div>
-            <div className="rounded-lg border border-brand bg-brand-canvas p-3">
-              <div className="text-xs font-medium text-brand-muted">Body fat category</div>
-              <div className="mt-1 text-sm font-semibold text-brand-ink">
-                {activeRange?.label ?? "—"}
-              </div>
-              <div className="mt-0.5 text-xs text-brand-muted">
-                {gender === "male" ? "Male ranges" : "Female ranges"}
-              </div>
-            </div>
-          </div>
-
-          {/* Body fat scale bar */}
-          <div className="mt-6">
-            <div className="mb-2 flex items-baseline justify-between">
-              <div className="text-xs font-medium text-brand-muted">
-                Body fat scale ({gender === "male" ? "men" : "women"})
-              </div>
-              <div className="text-xs text-brand-muted tabular-nums">
-                {scaleMin} – {scaleMax}%
-              </div>
-            </div>
-
-            <div className="relative">
-              <div
-                className="absolute -top-1 z-10 -translate-x-1/2"
-                style={{ left: `${markerPct}%` }}
-              >
-                <div className="h-0 w-0 border-x-[6px] border-t-[7px] border-x-transparent border-t-brand-ink" />
-              </div>
-              <div className="relative h-5 w-full overflow-hidden rounded-lg">
-                <div className="absolute inset-0 flex">
-                  {ranges.map((r) => (
-                    <div
-                      key={r.label}
-                      style={{
-                        backgroundColor: r.color,
-                        width: `${((r.max - r.min) / (scaleMax - scaleMin)) * 100}%`,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="mt-1.5 flex justify-between text-xs text-brand-muted tabular-nums">
-                {ranges.map((r) => (
-                  <span key={r.min}>{r.min}</span>
-                ))}
-                <span>{scaleMax}</span>
-              </div>
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
-              {ranges.map((r) => (
-                <div
-                  key={r.label}
-                  className={
-                    "flex items-center gap-1.5 text-xs " +
-                    (activeRange === r
-                      ? "font-semibold text-brand-ink"
-                      : "text-brand-muted")
-                  }
-                >
-                  <span
-                    className="inline-block h-2.5 w-2.5 rounded-sm"
-                    style={{ backgroundColor: r.color }}
-                  />
-                  {r.label} ({r.min}–{r.max}%)
-                </div>
-              ))}
             </div>
           </div>
 
           <div className="mt-5 rounded-lg border border-brand bg-brand-canvas p-3 text-xs leading-relaxed text-brand-muted">
             <strong className="text-brand-ink">Method:</strong> U.S. Navy
             circumference method. Estimates body fat from height and key
-            circumference measurements. For accuracy, measure on bare skin at
-            the narrowest point of the neck and at the level of the navel
-            (waist). For women, measure hips at the widest point.
+            circumference measurements. Use the abdomen at the navel for the
+            male equation. For the female equation use the natural waist and
+            the widest part of the hips. These historical equations cannot
+            determine medical or military eligibility.
           </div>
         </CalcCard>
       )}
@@ -521,7 +425,7 @@ export default function BodyFatCalculator() {
                 </SelectInput>
               </Field>
               <Field label="Age" hint="Determines which equation variant is used (≤30 or >30)">
-                <TextInput type="number" value={age} onChange={(e) => setAge(e.target.value)} className="tabular-nums" />
+                <TextInput type="number" min={18} value={age} onChange={(e) => setAge(e.target.value)} className="tabular-nums" />
               </Field>
               <Field label="Body weight">
                 <div className="flex items-center gap-2">
@@ -568,9 +472,8 @@ export default function BodyFatCalculator() {
             </div>
             <p className="mt-3 text-xs text-brand-muted">
               All measurements in inches. Use a flexible tape measure. Measure
-              on your dominant side. The Covert Bailey method is from the book
-              &ldquo;Smart Exercise&rdquo; (1994). It is a circumference-based estimate,
-              not a medical diagnosis.
+              on your dominant side. This comparison uses the inch-based equation shown below.
+              The Navy research cited in the guide applies only to the Navy tab.
             </p>
           </CalcCard>
 
@@ -579,7 +482,7 @@ export default function BodyFatCalculator() {
               <ResultCard
                 label="Estimated body fat"
                 value={`${fmtNum(cbResult.bf, 1)}%`}
-                sub={`${gender === "male" ? "Men" : "Women"} ${parseNum(age) <= 30 ? "30 or younger" : "over 30"} equation`}
+                sub={`${gender === "male" ? "Men" : "Women"} ${Number(age) <= 30 ? "30 or younger" : "over 30"} equation`}
               />
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-lg border border-brand bg-brand-canvas p-3">
@@ -601,10 +504,10 @@ export default function BodyFatCalculator() {
               </div>
               <p className="mt-3 text-xs text-brand-muted">
                 {gender === "male"
-                  ? parseNum(age) <= 30
+                  ? Number(age) <= 30
                     ? "Formula: %BF = waist + 0.5×hips − 3×forearm − wrist (men ≤30)"
                     : "Formula: %BF = waist + 0.5×hips − 2.7×forearm − wrist (men >30)"
-                  : parseNum(age) <= 30
+                  : Number(age) <= 30
                     ? "Formula: %BF = hips + 0.8×thigh − 2×calf − wrist (women ≤30)"
                     : "Formula: %BF = hips + thigh − 2×calf − wrist (women >30)"}
                 . Fat mass = weight × BF%, lean mass = weight − fat mass.
@@ -612,14 +515,14 @@ export default function BodyFatCalculator() {
               </p>
             </CalcCard>
           ) : (
-            <div className="rounded-lg border border-dashed border-brand bg-white px-4 py-6 text-center text-sm text-brand-muted">
-              Enter valid measurements and body weight to estimate body fat.
+            <div role="alert" className="rounded-lg border border-dashed border-brand bg-white px-4 py-6 text-center text-sm text-brand-muted">
+              Enter a whole age of 18 or older, a positive weight and all four measurements in inches. Check that the equation gives a percentage between 0 and 100.
             </div>
           )}
         </>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={tab === "covert" ? !cbResult : !hasResult} />
 
       <ExpandableSection
         title="Compare scenarios"

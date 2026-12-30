@@ -1691,41 +1691,46 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "health",
     short: "Body Fat",
     description:
-      "Estimate body fat percentage using the U.S. Navy circumference method (default) with height, waist, neck and hip measurements, plus an optional Covert Bailey tab.",
+      "Check an adult U.S. Navy circumference estimate, compare the two tape methods and see how units and measurement location affect the result.",
     icon: Activity,
-    seoTitle: "Body Fat Calculator Using the U.S. Navy Circumference Method",
+    seoTitle: "Body Fat Calculator – Navy Tape Method",
     keywords: ["body fat", "navy", "composition"],
     seo: {
-      definition:
-        "A body fat calculator estimates your body fat percentage using the U.S. Navy circumference method. By entering your neck, waist, and (for women) hip measurements along with height and sex, you get a fast, tape-measure-based alternative to DEXA scans and skinfold calipers.",
-      formula:
-        "U.S. Navy circumference method (cm): Men %BF = 495 ÷ [1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)] − 450. Women %BF = 495 ÷ [1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)] − 450. Waist is measured at the navel for men, and hip at the widest point for women. All circumference differences inside log10 must be positive.",
+      definition: "The Navy tab estimates an adult body fat percentage from height and tape measurements. The Covert Bailey tab uses a different set of measurements in inches.",
+      formula: "U.S. Navy circumference method (cm): Men %BF = 495 ÷ [1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)] − 450. Women %BF = 495 ÷ [1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)] − 450. Waist is measured at the navel for men, and hip at the widest point for women. All circumference differences inside log10 must be positive.",
       howToUse: [
-        "Select your biological sex — the formula differs for men and women.",
-        "Enter your height in cm or inches.",
-        "Measure and enter your neck circumference at the narrowest point.",
-        "Measure your waist at the navel (and hip at the widest point, for women).",
-        "Results update as you type to show your body fat percentage and category.",
+        "Choose a method, select the equation by sex and enter adult age in whole years.",
+        "For the Navy method, check the height and circumference units separately. Measure the neck below the larynx.",
+        "Use the abdomen at the navel for the male equation. Use the natural waist and widest hip circumference for the female equation.",
+        "For the alternative method, use the four listed measurements in inches and enter weight.",
+        "Read the percentage as an estimate. Weight supplies the mass breakdown."
       ],
-      example:
-        "For a man measuring 84 cm waist, 38 cm neck, and 178 cm height: log10(46) = 1.6628 and log10(178) = 2.2504. %BF = 495 ÷ (1.0324 − 0.19077 × 1.6628 + 0.15456 × 2.2504) − 450 ≈ 15.65% (displayed as 15.6%–15.7% depending on rounding).",
+      example: "In the U.S. Navy tab, select Male and enter an adult age, height 178 cm, waist 84 cm and neck 38 cm. The difference is 46 cm. Substituting log10(46) and log10(178) without rounding gives about 15.6542%. The display rounds once to 15.7%. Weight affects the mass breakdown only. For example, changing the weight with height, waist and neck held constant leaves that percentage unchanged.",
       faqs: [
         {
-          q: "What is a good body fat percentage?",
-          a: "For men, 10–20% is generally considered healthy; for women, 18–28%. Athletes often sit lower (men 6–13%, women 14–20%), while above 25% for men or 32% for women is typically classed as obese.",
+          q: "Is this a Covert Bailey calculator?",
+          a: "The U.S. Navy Method is selected first. Choose Covert Bailey Method for the separate inch-based equations. That tab shows the equation for the selected sex and age group below the output."
         },
         {
-          q: "How accurate is the Navy body fat calculator?",
-          a: "The U.S. Navy circumference method is usually within 3–4% of DEXA results when measurements are taken correctly. For best accuracy, measure at the same time of day, exhale fully before reading the waist, and have a friend help. Body fat calculators are estimates — consult a healthcare professional for clinical assessment.",
+          q: "Where should I measure my waist?",
+          a: "For the male Navy equation, measure the abdomen at the navel. For the female Navy equation, use the natural waist and measure hips at the widest point. Follow the labels for the alternative method."
         },
         {
-          q: "How do I measure waist and neck for the Navy method?",
-          a: "Measure the neck just below the larynx and the waist at the navel (men) or natural waistline (women), keeping the tape horizontal and snug but not compressing the skin. For women, also measure the hips at the widest point.",
+          q: "Does the Navy method give an exact body-fat percentage?",
+          a: "No. It estimates body fat from circumference measurements and height. Tape placement, body shape and model limitations create uncertainty."
         },
         {
-          q: "Is body fat percentage better than BMI?",
-          a: "Body fat percentage directly measures composition, while BMI only uses height and weight. Body fat is more informative for athletes, older adults, and anyone muscular whose BMI may look high despite low fat.",
+          q: "Can I use this result for military eligibility?",
+          a: "No. A consumer calculator is not an official military assessment. Current service procedures and standards may differ and must be checked with the relevant service."
         },
+        {
+          q: "Why is my estimate different from a smart scale or DEXA?",
+          a: "The methods use different measurements and assumptions. Compare trends within the same method rather than expecting every device or assessment to produce the same percentage."
+        },
+        {
+          q: "Should I try to lower the number every week?",
+          a: "No. A small change may be measurement noise. Use a consistent protocol and consider health, strength, energy and professional guidance rather than treating one estimate as a weekly score."
+        }
       ],
       relatedSearches: [
         "body fat calculator navy method",
@@ -1734,9 +1739,9 @@ export const CALCULATORS: CalculatorMeta[] = [
         "body fat calculator women",
         "how to measure body fat",
         "healthy body fat percentage",
-        "army body fat calculator",
+        "army body fat calculator"
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-30",
     },
   },
   {
@@ -1745,41 +1750,45 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "health",
     short: "BMR",
     description:
-      "Estimate basal metabolic rate and resting energy expenditure using the Cunningham 1980 BMR and 1991 REE lean-mass equations, plus other standard BMR models.",
+      "Compare four adult resting energy estimates. See how the Cunningham equations use lean mass and why different models give different results.",
     icon: HeartPulse,
-    seoTitle: "Cunningham BMR Calculator: Estimate Resting Needs from Lean Mass",
+    seoTitle: "BMR Calculator – Compare Resting Energy Formulas",
     keywords: ["bmr", "metabolism", "resting"],
     seo: {
-      definition:
-        "A BMR calculator estimates your Basal Metabolic Rate — the number of calories your body burns at complete rest just to keep vital functions like breathing, circulation, and cell production running. BMR is the largest single component of your daily calorie burn and the starting point for any TDEE or calorie deficit plan.",
-      formula:
-        "Cunningham 1980 BMR = 500 + 22 × LBM (kcal/day), where LBM is lean body mass in kg. The separate Cunningham 1991 REE equation (also known as Katch-McArdle) = 370 + 21.6 × FFM (kcal/day), where FFM is fat-free mass in kg. When derived from body fat %, LBM = body weight × (1 − body-fat fraction). BMR/REE must be multiplied by an activity factor to estimate TDEE.",
+      definition: "This adult calculator compares basal metabolic rate and resting energy expenditure estimates. Neither value determines an individual food intake.",
+      formula: "Cunningham 1980 BMR = 500 + 22 × lean body mass in kg. Cunningham 1991 REE = 370 + 21.6 × fat-free mass in kg. Both results are in kcal/day. The calculator estimates mass for both equations as weight in kg × (1 − body fat percentage ÷ 100). The 1991 row also carries the Katch-McArdle label.",
       howToUse: [
-        "Select your sex (the formula constant differs).",
-        "Enter your age in years.",
-        "Enter your height in cm or feet/inches.",
-        "Enter your weight in kg or pounds.",
-        "Results update as you type to show your daily BMR in calories.",
+        "Enter a whole age of at least 18, then choose the units for height and weight.",
+        "Select an equation. Mifflin-St Jeor and revised Harris-Benedict use age, sex, height and weight.",
+        "Enter body fat percentage for the two lean-mass estimates. Clear the example value if it is unknown.",
+        "Compare the selected resting estimate with the separate activity examples."
       ],
-      example:
-        "For a person with 62 kg of lean body mass: the Cunningham 1980 BMR equation gives 500 + (22 × 62) = 1,864 kcal/day, while the separate 1991 REE equation gives 370 + (21.6 × 62) = 1,709.2 kcal/day. Multiplied by an illustrative 1.45 activity factor, 1,864 kcal/day corresponds to ~2,703 kcal/day TDEE.",
+      example: "Select Cunningham 1980 and enter 77.5 kg and 20% body fat for an adult. Estimated lean mass is 77.5 × 0.80 = 62 kg. The 1980 estimate is 500 + 22 × 62 = 1,864 kcal/day. The 1991 REE row gives 370 + 21.6 × 62 = 1,709.2, displayed as 1,709 kcal/day. The Moderate example uses 1,864 × 1.55 = 2,889.2, displayed as 2,889 kcal/day.",
       faqs: [
         {
-          q: "What is a good BMR?",
-          a: "There is no single 'good' BMR — it depends on age, sex, height, and weight. Adult women typically fall around 1,200–1,600 kcal/day and adult men 1,500–2,000 kcal/day. A higher BMR means your body burns more calories at rest, often due to greater muscle mass.",
+          q: "What is the Cunningham BMR formula?",
+          a: "The 1980 equation is BMR = 500 + 22 × lean body mass in kilograms. A separate 1991 Cunningham equation predicts resting energy expenditure as 370 + 21.6 × fat-free mass in kilograms."
         },
         {
-          q: "What is the difference between BMR and TDEE?",
-          a: "BMR is calories burned at complete rest; TDEE multiplies BMR by your activity level to estimate total daily burn. TDEE is what you compare your food intake against for weight management.",
+          q: "Is the 1991 Cunningham formula a BMR equation?",
+          a: "The 1991 paper proposes a resting energy expenditure equation. Keep that label distinct from the 1980 BMR equation."
         },
         {
-          q: "Which BMR formula is most accurate?",
-          a: "The Mifflin-St Jeor equation, used by this calculator, is considered the most accurate for the general population. The older Harris-Benedict and Katch-McArdle (lean-mass) formulas are alternatives for specific cases.",
+          q: "Do I enter muscle mass or lean body mass?",
+          a: "Use the variable defined by the chosen equation. Lean or fat-free mass includes more than skeletal muscle; it is not simply the amount of muscle shown by a fitness app."
         },
         {
-          q: "Can I eat below my BMR to lose weight?",
-          a: "Eating well below BMR is generally not recommended without medical supervision because it can slow metabolism, reduce muscle mass, and cause nutrient shortfalls. A moderate deficit of 300–500 kcal/day from TDEE is safer for sustainable fat loss — consult a doctor or dietitian for personalized advice.",
+          q: "Can I calculate lean mass from body-fat percentage?",
+          a: "Yes, as an estimate: body weight multiplied by one minus the body-fat fraction. The result inherits the uncertainty of the body-fat estimate."
         },
+        {
+          q: "Does BMR equal maintenance calories?",
+          a: "No. Maintenance calories are closer to total daily energy expenditure, which includes movement, exercise and other energy costs. A BMR estimate may be multiplied by an activity factor, but that adds uncertainty."
+        },
+        {
+          q: "Which Cunningham equation should I select?",
+          a: "Choose Cunningham 1980 to reproduce a basal metabolic rate estimate. For the 1991 resting energy equation, select the Katch-McArdle / Cunningham 1991 REE option. Both use the same weight and body fat inputs."
+        }
       ],
       relatedSearches: [
         "BMR calculator Mifflin St Jeor",
@@ -1788,9 +1797,9 @@ export const CALCULATORS: CalculatorMeta[] = [
         "how to increase BMR",
         "BMR calculator for women",
         "BMR calculator for men",
-        "resting calorie burn",
+        "resting calorie burn"
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-30",
     },
   },
   {
@@ -1799,50 +1808,69 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "health",
     short: "Ideal Weight",
     description:
-      "Find your ideal body weight using several well-known formulas.",
+      "Compare Hamwi, Devine, Robinson and Miller estimates for adults. See how the formulas differ, their height limits and why the average is not a target.",
     icon: PersonStanding,
+    seoTitle: "Ideal Weight Calculator – Four Adult Formulas",
     keywords: ["ideal weight", "healthy weight"],
     seo: {
-      definition:
-        "This calculator compares four adult weight estimates based on height and sex. The Devine, Robinson, Miller and Hamwi formulas use different assumptions. They cannot determine a healthy weight for an individual and are unsuitable for assessing children or teens.",
-      formula:
-        "Devine (most cited): Men = 50 kg + 2.3 kg per inch over 5 ft; Women = 45.5 kg + 2.3 kg per inch over 5 ft. Robinson: Men = 52 kg + 1.9 kg/in; Women = 49 kg + 1.7 kg/in. Miller: Men = 56.2 kg + 1.41 kg/in; Women = 53.1 kg + 1.36 kg/in. Hamwi: Men = 48 kg + 2.7 kg/in; Women = 45.5 kg + 2.2 kg/in.",
+      definition: "This calculator compares four adult weight estimates based on height and sex. The Devine, Robinson, Miller and Hamwi formulas use different assumptions. They cannot determine a healthy weight for an individual and are unsuitable for assessing children or teens.",
+      formula: "Devine: Men = 50 kg + 2.3 kg per inch over 5 ft. Women = 45.5 kg + 2.3 kg per inch over 5 ft. Robinson: Men = 52 kg + 1.9 kg/in. Women = 49 kg + 1.7 kg/in. Miller: Men = 56.2 kg + 1.41 kg/in. Women = 53.1 kg + 1.36 kg/in. Hamwi: Men = 48 kg + 2.7 kg/in. Women = 45.5 kg + 2.2 kg/in.",
       howToUse: [
-        "Select your biological sex.",
-        "Enter your height in feet and inches or in centimeters.",
-        "Results update as you type to show ideal weights from four formulas.",
-        "Treat the results as reference values. A clinician can help interpret them in the context of your health.",
-        "Adjust expectations for muscle mass, bone structure, and age.",
+        "Choose the sex used by the equation. This comparison is for adults aged 20 and over.",
+        "Enter at least 152.4 cm or 5 ft. In ft/in mode enter whole feet and the remaining inches, including zero.",
+        "Choose kg or lb. The table gives four estimates and their arithmetic mean.",
+        "Treat the results as reference values. A clinician can help interpret them in the context of your health."
       ],
-      example:
-        "For a 5'9\" (69-inch) male using the Devine formula: ideal weight = 50 + 2.3 × (69 − 60) = 50 + 20.7 = 70.7 kg (about 156 lb). The Robinson formula gives 52 + 1.9×9 = 69.1 kg, and Hamwi gives 48 + 2.7×9 = 72.3 kg.",
+      example: "For the male equation at 5 ft 9 in, the height above the baseline is 9 inches. Hamwi gives 72.3 kg, Devine 70.7 kg, Robinson 69.1 kg and Miller 68.89 kg (shown as 68.9 kg). The mean is 70.2475 kg, displayed as 70.2 kg.",
       faqs: [
         {
-          q: "How do I calculate my ideal body weight?",
-          a: "The Devine formula is the most widely used: men = 50 kg + 2.3 kg for each inch over 5 ft; women = 45.5 kg + 2.3 kg per inch over 5 ft. This calculator shows four formulas side-by-side for comparison.",
+          q: "Why can the average differ from a spreadsheet?",
+          a: "Keep all four values at full precision before averaging. Using 68.9 instead of 68.89 in the example gives a mean of 70.25 kg, which can change the last displayed digit."
         },
         {
-          q: "What is a healthy weight for my height?",
-          a: "A healthy weight usually corresponds to a BMI between 18.5 and 24.9. For example, a 5'7\" adult has a healthy range of roughly 118–159 lb (53.5–72.3 kg). The ideal weight calculator narrows this to a single target value per formula.",
+          q: "Does the BMI reference use the four equations?",
+          a: "No. The two endpoints come from height squared and two adult BMI values. BMI is a screening measure. It does not distinguish muscle from fat."
         },
         {
-          q: "Which ideal weight formula is best?",
-          a: "The Devine formula is the most cited in clinical settings, but Robinson, Miller, and Hamwi each give slightly different targets. Use the calculator's range as a guide rather than a strict goal.",
-        },
-        {
-          q: "Does frame size matter for ideal weight?",
-          a: "Yes — people with a small frame should aim near the lower end of the range, and those with a large frame near the upper end. The formulas above assume a medium frame; consult a healthcare provider for individualized guidance.",
-        },
+          q: "Does switching to pounds change the formula?",
+          a: "No. The display converts the unrounded kilogram values to pounds and rounds each result separately."
+        }
       ],
       relatedSearches: [
-        "ideal weight calculator by height",
-        "healthy weight for 5'7 female",
-        "Devine formula ideal weight",
-        "ideal body weight calculator",
-        "how much should I weigh",
-        "height weight chart",
-        "Robinson formula weight",
+        "adult height formula comparison",
+        "Devine and Robinson formulas",
+        "Hamwi and Miller estimates"
       ],
+      resultGuide: [
+        "To check the Devine row, subtract 60 from the height in inches. At 69 inches, the calculation is 50 + 2.3 × 9 = 70.7 kg. At exactly 60 inches, the additional term is zero. All four formulas then return their starting values.",
+        "Compare Miller with Hamwi in the same example. Miller starts at 56.2 kg and adds 1.41 kg per inch. Hamwi starts at 48 kg and adds 2.7 kg per inch. The different slopes explain how a formula with a lower starting value can give a higher result at 69 inches."
+      ],
+      method: {
+        formula: "Each formula starts at 5 ft. All increments below apply per inch above 5 ft. Devine: Men = 50 kg + 2.3 kg per inch over 5 ft. Women = 45.5 kg + 2.3 kg per inch over 5 ft. Robinson: Men = 52 kg + 1.9 kg/in. Women = 49 kg + 1.7 kg/in. Miller: Men = 56.2 kg + 1.41 kg/in. Women = 53.1 kg + 1.36 kg/in. Hamwi: Men = 48 kg + 2.7 kg/in. Women = 45.5 kg + 2.2 kg/in.",
+        assumptions: [
+          "One inch equals 2.54 cm. Computation uses kilograms and rounds the final display to one decimal place.",
+          "The average gives each unrounded estimate equal weight. The BMI comparison separately multiplies height in meters squared by 18.5 and 24.9."
+        ],
+        excludes: [
+          "Age, frame size, body composition and medical history are absent from these equations."
+        ]
+      },
+      limits: [
+        "These adult equations are unsuitable for children and teens.",
+        "Below 5 ft the tool withholds the estimates because these versions specify increments above that baseline.",
+        "A height formula cannot diagnose health or set a weight goal, food intake or medication dose."
+      ],
+      sources: [
+        {
+          title: "Peterson et al. on the origins and limits of ideal body weight formulas",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4841935/"
+        },
+        {
+          title: "CDC adult BMI categories and screening limits",
+          url: "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
+        }
+      ],
+      lastReviewed: "2026-12-30",
     },
   },
   {
@@ -2029,48 +2057,76 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: "health",
     short: "Conception",
     description:
-      "Estimate the likely date of conception based on the due date or birth date.",
+      "Estimate a possible conception date from a due date or birth date. See the calendar calculation and why early or late delivery can shift the estimate.",
     icon: Baby,
+    seoTitle: "Conception Calculator by Due Date or Birth Date",
     keywords: ["conception", "pregnancy"],
     seo: {
-      definition:
-        "This calculator estimates a possible conception date from a due date or birth date. The actual date can vary.",
-      formula:
-        "Estimated conception date ≈ due date or birth date minus 266 days (38 weeks). A birth date can give a less precise estimate because pregnancy length varies.",
+      definition: "This calculator estimates a possible conception date from a due date or birth date. The actual date can vary.",
+      formula: "Estimated conception date ≈ due date or birth date minus 266 days (38 weeks). A birth date can give a less precise estimate because pregnancy length varies.",
       howToUse: [
         "Choose Due date or Birth date.",
         "Enter the selected date. If you know your last period and cycle length, use the Due Date Calculator first.",
-        "Results update as you type to show the estimated conception date and fertile window.",
+        "Results update as you type to show the estimated conception date and fertile window."
       ],
-      example:
-        "If your due date is October 10, 2026, the estimated conception date is October 10, 2026 − 266 days = January 17, 2026. The fertile window would have been around January 12–17, 2026, with ovulation most likely on or near January 17.",
+      example: "A due date of October 10, 2026 gives January 17, 2026 after subtracting 266 days. The estimated last menstrual period (LMP) is January 3. The six-day calendar window runs from January 12 through January 17, inclusive.",
       faqs: [
         {
-          q: "How do I calculate my conception date?",
-          a: "If you know your due date, subtract 38 weeks. If you know your last menstrual period, add about 14 days (for a 28-day cycle). For longer or shorter cycles, adjust by (cycle length − 28) days. Ultrasound dating gives the most precise estimate.",
+          q: "Does a birth date give an exact conception date?",
+          a: "No. The calculator applies a fixed 266-day offset even though delivery can occur before or after the estimated due date."
         },
         {
-          q: "Can the conception date be wrong?",
-          a: "Yes — sperm can survive up to 5 days in the reproductive tract and ovulation timing varies, so conception can occur within a several-day window. The calculator provides an estimate, not an exact date.",
+          q: "Why are the two calendar windows different?",
+          a: "The six-day illustration ends on the estimated conception date. The separate range extends two days on either side of that date. Neither measures actual ovulation."
         },
         {
-          q: "What is the fertile window?",
-          a: "The fertile window is the 5 days before ovulation plus the day of ovulation itself — about 6 days each cycle. Conception is most likely when intercourse happens in this window.",
+          q: "Why is progress missing for some dates?",
+          a: "Only Due date mode shows progress, and only when today falls between the estimated start of the last period and the due date, inclusive."
         },
         {
-          q: "How accurate is conception dating from LMP?",
-          a: "For women with regular 28-day cycles, LMP-based conception dating is reasonably close. For irregular cycles, an early first-trimester ultrasound is far more accurate. Consult your healthcare provider for personalized dating.",
-        },
+          q: "Can I use a known last period?",
+          a: "Use the Due Date Calculator first if you have a last period date and cycle length. This form accepts only a due date or a birth date."
+        }
       ],
       relatedSearches: [
-        "conception calculator",
-        "conception date calculator by due date",
-        "when did I conceive",
-        "reverse due date calculator",
-        "ovulation and conception calculator",
-        "fertility window calculator",
-        "conception calculator by LMP",
+        "conception date estimate by due date",
+        "birth date and conception estimate",
+        "gestational age and calendar dates"
       ],
+      resultGuide: [
+        "Suppose the estimated due date was October 10 but the baby arrived on October 3. Entering October 3 in Birth date mode gives January 10 instead of January 17. That seven-day shift reflects the different starting date. It adds no new evidence about ovulation.",
+        "When the estimated due date is available, use it to reconstruct the dating assumption. Birth date mode uses the same fixed interval even when delivery occurred early or late. It leaves out current pregnancy progress."
+      ],
+      method: {
+        formula: "Subtract 266 calendar days from the entered date for estimated conception and 280 days for the estimated start of the last period. The two dates are always 14 days apart.",
+        assumptions: [
+          "The model assumes a 28-day cycle and a due date 40 weeks from the start of the last period.",
+          "The example window includes five preceding days and the calculated date. The separate ±2 days illustrate a possible shift."
+        ],
+        excludes: [
+          "The form has no ultrasound, cycle length or fertility treatment inputs. It cannot identify the actual day of ovulation."
+        ]
+      },
+      limits: [
+        "A delivery date alone cannot reveal how long a pregnancy lasted.",
+        "The displayed ranges are calendar illustrations without assigned probabilities. They cannot establish paternity or guide contraception.",
+        "For individual pregnancy dating, consult the clinician who reviewed the pregnancy records and ultrasound findings."
+      ],
+      sources: [
+        {
+          title: "Merck Manual on due date calculations and gestational age",
+          url: "https://www.merckmanuals.com/professional/pediatrics/perinatal-problems/gestational-age"
+        },
+        {
+          title: "MedlinePlus on gestational age and dating during pregnancy",
+          url: "https://medlineplus.gov/ency/article/002367.htm"
+        },
+        {
+          title: "NHS guidance on due dates and dating scans",
+          url: "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"
+        }
+      ],
+      lastReviewed: "2026-12-30",
     },
   },
   {

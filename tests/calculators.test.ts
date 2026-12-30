@@ -484,7 +484,7 @@ describe("Indexability, sitemap & metadata invariants", () => {
     for (const id of NOINDEX_CALCULATOR_IDS) {
       expect(ids.has(id)).toBe(true);
     }
-    expect(NOINDEX_CALCULATOR_IDS.size).toBe(2);
+    expect(NOINDEX_CALCULATOR_IDS.size).toBe(0);
   });
 
   test("all 16 editorial guides have clean brand-free seoTitle and complete metaDescription", () => {

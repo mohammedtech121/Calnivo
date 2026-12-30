@@ -1445,41 +1445,46 @@ export const CALCULATORS: CalculatorMeta[] = [
     name: "Sales Tax Calculator",
     category: "financial",
     short: "Sales Tax",
-    description: "Calculate checkout totals with sequential percentage discounts, fixed-dollar coupons and sales tax, or reverse a tax-included receipt back to pre-tax price.",
+    description: "Add or reverse sales tax, apply two discounts and a coupon, and compare tax on the original price with tax on the discounted subtotal.",
     icon: Receipt,
-    seoTitle: "Sales Tax and Discount Calculator: Final Price After Coupons",
+    seoTitle: "Sales Tax Calculator With Discounts and Coupons",
     keywords: ["sales tax", "vat", "purchase"],
     seo: {
-      definition:
-        "A sales tax calculator is a free online tool that adds sales tax (or VAT) to any purchase amount, or reverses a tax-included price to find the pre-tax amount. Use it to compute the final price at checkout across U.S. states, Canadian provinces, and VAT-charging countries.",
-      formula:
-        "Sequential discount checkout: Price after discounts = P × (1 − d₁/100) × (1 − d₂/100) − fixed coupon (floored at $0). Estimated sales tax = taxable base × (tax rate ÷ 100), and final total = discounted price + sales tax. Sequential percentages multiply rather than add; whether coupons reduce the taxable base depends on local tax rules.",
+      definition: "Estimate a purchase total or recover the price before tax from a receipt with one combined rate. Discount mode compares two possible tax bases.",
+      formula: "To add sales tax, multiply the price by (1 + rate ÷ 100). To extract tax from a total, divide by the same factor. In discount mode the subtotal is the larger of zero and price × (1 − discount 1 ÷ 100) × (1 − discount 2 ÷ 100) minus the fixed coupon. Add tax on the selected base to that subtotal.",
       howToUse: [
-        "Enter the purchase amount.",
-        "Enter the sales tax rate as a percentage (e.g., 7.25 for California).",
-        "Choose whether the amount entered is pre-tax or tax-included.",
-        "Enter a single combined tax rate (state + local combined, or just state).",
-        "Review the tax amount and the final total cost.",
+        "Use Sales Tax Calculator to add tax to a price or extract it from a tax-inclusive total.",
+        "For a coupon, choose Sales Tax + Discount Calculator and enter the original price.",
+        "Enter percentage discounts in order, then the fixed amount. Blank discount fields count as zero.",
+        "Enter the combined tax percentage, using 8.25 for 8.25%. Confirm the applicable rate and coupon rules with the relevant tax authority.",
+        "Choose Original price or Discounted subtotal as the tax base. Compare the breakdown with your receipt."
       ],
-      example:
-        "A $249 item with a 15% discount drops to $211.65 (−$37.35). A second 10% discount applies to $211.65, leaving $190.485 unrounded (−$21.165). Adding 8.25% sales tax on that discounted base gives approximately $206.20 when rounded at the final total (or $206.21 if the pre-tax price rounds to $190.49 first).",
+      example: "Choose Sales Tax + Discount Calculator. Enter $249, 15%, 10%, a $0 fixed discount and 8.25% tax. With Discounted subtotal selected, the price goes from $249 to $211.65 to $190.485. The subtotal displays as $190.49 and tax as $15.72. The total is $206.20 because the calculation keeps fractional cents until the end. Rounding the subtotal first would give $206.21.",
       faqs: [
         {
-          q: "How do I calculate sales tax on a purchase?",
-          a: "Multiply the pre-tax amount by the sales tax rate (as a decimal), then add the result to the original amount. For a $50 purchase at 7.25% tax: $50 × 0.0725 = $3.63 tax, for a total of $53.63.",
+          q: "Is sales tax calculated before or after a discount?",
+          a: "It depends on the jurisdiction and the type of discount or coupon. Many retailer discounts reduce the taxable selling price, while reimbursed manufacturer coupons can be treated differently. Check official state guidance."
         },
         {
-          q: "How do I back out sales tax from a total?",
-          a: "Divide the tax-included total by (1 + rate). For an $80 receipt at 8% tax: $80 ÷ 1.08 = $74.07 pre-tax, and $80 − $74.07 = $5.93 tax. This is useful for expense reports and bookkeeping.",
+          q: "Do two 10% discounts equal 20% off?",
+          a: "No. Applied one after the other, $100 becomes $90 and then $81. The combined reduction is 19%, because the second discount applies to the already reduced price."
         },
         {
-          q: "Which U.S. state has the highest sales tax?",
-          a: "As of 2026, California has the highest state-level sales tax rate at 7.25%. When combined with local city and county taxes, some California cities reach over 10.5% — the highest combined rates in the country.",
+          q: "Can a fixed-dollar coupon make the item price negative?",
+          a: "The discounted price cannot fall below zero. If you select tax before discounts, the calculator still computes tax on the original price. Check the retailer’s coupon limits."
         },
         {
-          q: "What's the difference between sales tax and VAT?",
-          a: "Sales tax is charged only at the final retail sale to a consumer. VAT (value-added tax) is charged at each stage of production but credited back to businesses, so the final consumer effectively pays it. VAT rates in Europe range from 17% (Luxembourg) to 27% (Hungary).",
+          q: "Is shipping taxable?",
+          a: "Taxability depends on the state or local jurisdiction, the type of delivery charge and the transaction. Do not assume shipping is always taxable or always exempt."
         },
+        {
+          q: "Can this calculate tax for every U.S. location?",
+          a: "No. The calculator uses the rate you enter. Check your state or local revenue authority for the applicable rate and exemptions."
+        },
+        {
+          q: "Why is my receipt a few cents different?",
+          a: "The retailer may round tax per item, per tax category or at the receipt total. Discounts may also apply in a different sequence, and the taxable base can depend on coupon funding or item category."
+        }
       ],
       relatedSearches: [
         "sales tax calculator by state",
@@ -1488,9 +1493,9 @@ export const CALCULATORS: CalculatorMeta[] = [
         "tax inclusive vs tax exclusive calculator",
         "California sales tax calculator",
         "Texas sales tax calculator",
-        "combined state and local sales tax calculator",
+        "combined state and local sales tax calculator"
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-30",
     },
   },
 
@@ -3263,46 +3268,46 @@ export const CALCULATORS: CalculatorMeta[] = [
     name: "Concrete Calculator",
     category: "other",
     short: "Concrete",
-    description:
-      "Estimate concrete volume from square footage and slab thickness in cubic yards and bags, compare 4-inch vs 6-inch slabs and add a clearly labelled allowance.",
+    description: "Estimate cubic yards and whole bags from square feet and thickness or from dimensions. Compare volume before and after a waste allowance.",
     icon: HardHat,
-    seoTitle: "Concrete Calculator with Square Footage: Slabs, Yards and Waste",
+    seoTitle: "Concrete Calculator for Slabs, Yards and Bags",
     keywords: ["concrete", "construction", "volume"],
     seo: {
-      definition:
-        "A concrete calculator estimates the volume of concrete needed for slabs, footings, and columns in cubic yards, cubic feet and cubic meters — and tells you how many 60 lb or 80 lb bags to buy.",
-      formula:
-        "Slab concrete volume: Volume (ft³) = Area (sq ft) × (Thickness in inches ÷ 12). Cubic yards = Volume (ft³) ÷ 27. Planning total with user-selected allowance = Theoretical yd³ × (1 + allowance%). For bagged mix, divide cubic feet by the exact yield printed on the bag label (e.g., 0.60 ft³ for an 80-lb bag) and round up.",
+      definition: "Estimate volume and whole bags from a square footage or a set of dimensions. The waste allowance changes the planning quantity for each shape.",
+      formula: "In Area mode, multiply square feet by thickness in feet. For inches, divide the thickness by 12 first. Multiply by quantity for identical sections, then divide cubic feet by 27 for cubic yards. Multiply the base volume by (1 + waste percentage ÷ 100). Divide adjusted cubic feet by the selected bag yield and round up once.",
       howToUse: [
-        "Choose your shape: slab, footing, column (round), or column (square).",
-        "Enter the dimensions in feet and inches (or meters if using metric).",
-        "Enter the depth or thickness of the pour.",
-        "Results update as you type to show volume in cubic yards, cubic feet and cubic meters.",
-        "Use the bag count to order 60 lb or 80 lb pre-mixed bags from the home center.",
+        "Choose Area for known square footage. Choose Slab, Footing, Column or Hole / Round column for dimensions.",
+        "In Area mode enter square feet per section and select the thickness unit. For other shapes enter all dimensions in the same selected unit.",
+        "Enter the number of identical sections as a whole number. Use 1 for the total area of the job.",
+        "Choose a bag yield and enter Extra waste, using 0 for none.",
+        "Check the volume before waste and the adjusted volume. The rounded bag count already includes the allowance."
       ],
-      example:
-        "A 1,000 sq ft slab at 4 inches thick (0.3333 ft) needs 333.33 ft³ = 12.35 yd³ theoretically (13.21 yd³ with a 7% allowance). At 6 inches thick (0.5 ft), the same 1,000 sq ft needs 500 ft³ = 18.52 yd³ theoretically (19.81 yd³ with a 7% allowance) — 50% more concrete.",
+      example: "Choose Area, inches, quantity 1 and the 80 lb bag. For 1,000 ft² at 4 inches, the volume is 333.33 ft³ or 12.35 yd³ before waste. With 7% waste, the estimate is 13.21 yd³ or 595 bags. At 6 inches, the same area needs 500 ft³ or 18.52 yd³ before waste and 19.81 yd³ or 892 bags with the same allowance.",
       faqs: [
         {
-          q: "How many bags of concrete do I need?",
-          a: "Divide the cubic feet of your pour by the yield per bag. An 80 lb bag yields about 0.60 ft³, a 60 lb bag yields about 0.45 ft³. For a 33.3 ft³ slab you need 56 eighty-pound bags (33.3 ÷ 0.60), plus 10% extra for waste.",
+          q: "How do I calculate square footage for concrete?",
+          a: "For a rectangle, multiply length by width using the same unit. For multiple areas, calculate each section and add them. Use a circle or other shape formula where appropriate."
         },
         {
-          q: "How do I calculate cubic yards of concrete?",
-          a: "Multiply length × width × depth (all in feet) to get cubic feet, then divide by 27 to get cubic yards. Add 5–10% for spillage. Order in quarter-yard increments from a ready-mix supplier.",
+          q: "How much concrete is needed for 1,000 square feet?",
+          a: "At 4 inches thick, the theoretical volume is about 12.35 cubic yards. At 6 inches, it is about 18.52 cubic yards. Actual ordering may require a separately selected allowance."
         },
         {
-          q: "How thick should a concrete slab be?",
-          a: "Patios and walkways: 4 inches. Driveways (residential): 4–6 inches. Footings: at least 8 inches and below the frost line. Heavy loads or commercial slabs: 6+ inches with rebar reinforcement.",
+          q: "How much concrete is needed per square foot?",
+          a: "There is no single volume per square foot without thickness. At 4 inches, one square foot uses one-third of a cubic foot; at 6 inches, it uses one-half cubic foot."
         },
         {
-          q: "How much does a yard of concrete weigh?",
-          a: "One cubic yard of cured concrete weighs about 4,050 lb (≈1,835 kg). Wet concrete is similar. A typical 10-cubic-yard ready-mix truck carries about 40,500 lb, so make sure your driveway or subgrade can support the load.",
+          q: "How many cubic feet are in a cubic yard?",
+          a: "There are 27 cubic feet in one cubic yard. Divide cubic feet by 27 to convert the geometric volume to cubic yards."
         },
         {
-          q: "Should I order by the bag or by the truck?",
-          a: "Bagged concrete (60 or 80 lb) makes sense for pours under about 1 cubic yard. For anything larger — slabs, driveways, footings — ready-mix delivery is faster, cheaper per yard, and avoids the labor of mixing dozens of bags by hand.",
+          q: "Should I add 5% or 10% extra?",
+          a: "The allowance depends on the site, shape, subgrade, measurement confidence, placement method and supplier guidance. Treat any percentage as a planning assumption, not a universal rule."
         },
+        {
+          q: "Does this calculator tell me how thick the slab should be?",
+          a: "No. Slab thickness and reinforcement are design decisions affected by loads, soil, support, materials and codes. Use engineered plans or qualified professional advice."
+        }
       ],
       relatedSearches: [
         "concrete yardage calculator",
@@ -3312,9 +3317,9 @@ export const CALCULATORS: CalculatorMeta[] = [
         "cubic yards of concrete calculator",
         "concrete footing calculator",
         "ready mix concrete calculator",
-        "concrete column calculator",
+        "concrete column calculator"
       ],
-      lastReviewed: "2026-12-26",
+      lastReviewed: "2026-12-30",
     },
   },
   {

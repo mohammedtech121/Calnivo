@@ -441,7 +441,7 @@ describe("Approved L-ticket link replacements and held citation checks", () => {
       url: "https://www.revenue.state.mn.us/guide/coupons-and-other-discounts",
     });
     const paragraphs = guide.sections.flatMap((section) => section.paragraphs);
-    expect(paragraphs).toContain("Look for who issued and funded the coupon. A store discount and a manufacturer coupon can leave you paying the same price before tax but different amounts at checkout. The California and Kansas guides below explain how those states treat discounts. For another state, check its revenue department before choosing the tax setting.");
+    expect(paragraphs).toContain("Look for who issued and funded the coupon. A store discount and a manufacturer coupon can leave you paying the same price before tax but different amounts at checkout. The California and New York guides below explain how those states treat discounts. For another state, check its revenue department before choosing the tax setting.");
     expect(paragraphs).toContain("Minnesota provides a useful example. On a taxable item, Minnesota charges tax before applying a manufacturer coupon. A store coupon specific to the retailer and not reimbursed by a third party reduces the price first. To compare the two cases, enter $100 as the original price, a $10 fixed discount, zero percentage discounts and an illustrative 8% tax rate. The rate is hypothetical. Use the rate that applies at the place of sale for your own estimate.");
     expect(paragraphs).toContain("Under Tax applies to, choose Original price for the manufacturer coupon. The tax is $8 and the checkout total is $98. Choose Discounted subtotal for the qualifying store coupon. Tax on $90 is $7.20, so the total is $97.20. If your receipt includes multiple tax rates, calculate each group separately. This example compares one coupon at a time. Other states can apply different rules.");
     expect([100, 90].map((basis) => (100 - 10 + basis * 0.08).toFixed(2))).toEqual(["98.00", "97.20"]);
@@ -455,10 +455,7 @@ describe("Approved L-ticket link replacements and held citation checks", () => {
     });
   });
 
-  test("NOINDEX_CALCULATOR_IDS preserves the two IDs outside batches 1 through 4", () => {
-    expect([...NOINDEX_CALCULATOR_IDS].sort()).toEqual([
-      "concrete",
-      "sales-tax",
-    ]);
+  test("all five reviewed calculator batches now allow indexing", () => {
+    expect([...NOINDEX_CALCULATOR_IDS]).toEqual([]);
   });
 });

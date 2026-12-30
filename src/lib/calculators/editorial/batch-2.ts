@@ -2,25 +2,25 @@ import type { EditorialGuide } from "../editorial-types";
 
 export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
   "sales-tax": {
-    seoTitle: "Sales Tax and Discount Calculator: Final Price After Coupons",
-    metaDescription: "Calculate a discounted checkout price and estimated sales tax. Compare sequential percentage discounts, fixed coupons and taxable-price assumptions without treating one state rule as universal.",
-    answerFirstFormula: "Sequential discount checkout: Price after discounts = P × (1 − d₁/100) × (1 − d₂/100) − fixed coupon (floored at $0). Estimated sales tax = taxable base × (tax rate ÷ 100), and final total = discounted price + sales tax. Sequential percentages multiply rather than add; whether coupons reduce the taxable base depends on local tax rules.",
-    answerFirstExample: "A $249 item with a 15% discount drops to $211.65 (−$37.35). A second 10% discount applies to $211.65, leaving $190.485 unrounded (−$21.165). Adding 8.25% sales tax on that discounted base gives approximately $206.20 when rounded at the final total (or $206.21 if the pre-tax price rounds to $190.49 first).",
-    lastReviewed: "2026-12-26",
+    seoTitle: "Sales Tax Calculator With Discounts and Coupons",
+    metaDescription: "Add or reverse sales tax, apply two discounts and a coupon, and compare tax on the original price with tax on the discounted subtotal.",
+    answerFirstFormula: "To add sales tax, multiply the price by (1 + rate ÷ 100). To extract tax from a total, divide by the same factor. In discount mode the subtotal is the larger of zero and price × (1 − discount 1 ÷ 100) × (1 − discount 2 ÷ 100) minus the fixed coupon. Add tax on the selected base to that subtotal.",
+    answerFirstExample: "Choose Sales Tax + Discount Calculator. Enter $249, 15%, 10%, a $0 fixed discount and 8.25% tax. With Discounted subtotal selected, the price goes from $249 to $211.65 to $190.485. The subtotal displays as $190.49 and tax as $15.72. The total is $206.20 because the calculation keeps fractional cents until the end. Rounding the subtotal first would give $206.21.",
+    lastReviewed: "2026-12-30",
     sections: [
       {
         heading: "A checkout total has an order of operations",
         paragraphs: [
           "A price tag does not always tell a shopper what will appear at checkout. A percentage discount changes the selling price, a coupon may reduce it by a fixed amount, and sales tax may be calculated on a taxable base determined by local law. Compare the original price, discounted subtotal and sales tax with the matching lines on your receipt. The order matters because tax applied before a discount can produce a different result from tax applied after a qualifying discount.",
           "The starting point is the original item price. Apply a percentage discount to the amount specified by the promotion, then apply any second discount according to the promotion’s terms. Next, identify the taxable amount. The final tax is the taxable amount multiplied by the entered rate. This is a mathematical model; it does not decide whether a coupon, shipping charge, service fee or product category is taxable in a particular state or locality.",
-          "Look for who issued and funded the coupon. A store discount and a manufacturer coupon can leave you paying the same price before tax but different amounts at checkout. The California and Kansas guides below explain how those states treat discounts. For another state, check its revenue department before choosing the tax setting.",
+          "Look for who issued and funded the coupon. A store discount and a manufacturer coupon can leave you paying the same price before tax but different amounts at checkout. The California and New York guides below explain how those states treat discounts. For another state, check its revenue department before choosing the tax setting.",
         ],
       },
       {
         heading: "Sequential percentage discounts are not additive",
         paragraphs: [
           "Suppose an item costs $249. A 15% promotion reduces the price by $37.35, leaving $211.65. A second 10% discount applies to the reduced amount, not the original $249; it removes $21.165 and leaves $190.485 before currency rounding. With an illustrative 8.25% tax applied to that final discounted amount, tax is approximately $15.72 and the checkout total rounds to $206.20. This example makes the sequence auditable: original price, first discount, second discount, taxable base, tax rate and tax amount are all shown.",
-          "Two 10% discounts do not equal 20% off. Starting at $100, the first reduction leaves $90; the second 10% reduction takes off $9, leaving $81. The combined discount is $19 or 19%, not 20%. The multiplier explanation is simple: a 10% reduction keeps 90% of the current price, so two reductions multiply by 0.90 × 0.90 = 0.81. This is a useful original comparison because it answers a practical checkout question rather than merely restating a percentage formula.",
+          "Two 10% discounts do not equal 20% off. Starting at $100, the first reduction leaves $90; the second 10% reduction takes off $9, leaving $81. The combined discount is $19 or 19%, not 20%. The multiplier explanation is simple: a 10% reduction keeps 90% of the current price, so two reductions multiply by 0.90 × 0.90 = 0.81. On a $100 item, that remaining percentage means you pay $81 before tax. A single 20% discount would leave $80.",
           "Fixed-dollar coupons use a different operation. A $15 coupon on a $120 item leaves $105 before tax if the coupon is valid for that item and the applicable tax rule reduces the taxable selling price by the coupon amount. A coupon larger than the eligible price should not create a negative taxable amount. This calculator clamps the discounted subtotal at zero when a fixed coupon exceeds the eligible price, so it never creates a negative taxable base; check the retailer’s terms for coupon limits. If the coupon is restricted to one unit or excludes sale items, the arithmetic model cannot determine eligibility.",
         ],
       },
@@ -33,19 +33,19 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         ],
       },
       {
-        heading: "Build a useful result breakdown",
+        heading: "How to reconcile the calculator with a receipt",
         paragraphs: [
-          "A transparent result breakdown displays original subtotal, each discount in order, discounted subtotal, taxable base, entered tax rate, estimated sales tax and final amount. If tax is calculated on a base different from the discounted subtotal, show the reason or assumption. For a multi-item basket, identify whether the tax rate applies to all items equally. Check the total by adding the tax to the price you pay after discounts.",
-          "Use currency rounding consistently. If each item’s tax is rounded individually, the final receipt can differ by a few cents from a method that sums unrounded tax across the basket and rounds once. Calnivo should state its rounding model. It should also avoid treating a displayed “discount amount” as a saving when a promotion is conditional on buying additional items, paying with a particular card or joining a membership plan.",
-          "When the tax rate is entered as 8.25%, convert it to 0.0825 for multiplication. Check that the field accepts a percent and not a decimal fraction; entering 8.25 into a decimal-rate field would produce an invalid result. A clear input form uses a percent sign, a helper example and a sensible range. If the page supports a tax-exempt item, show tax of zero for that item without implying that every product bought by the same shopper is exempt.",
+          "Start with the original price, then find Discounted subtotal in the breakdown. That is the price left after all three possible reductions. Taxable subtotal identifies the amount used to calculate the tax. Those two lines can differ when the selected tax setting uses the full original price. Check the total by adding the tax to the price you pay after discounts.",
+          "Calnivo keeps fractional cents through both discounts and the tax calculation. Each dollar amount is rounded for display only. A merchant may round each line separately. If your total is a cent different, compare the discounted price before rounding, then find out whether the receipt lists tax for one item or combines the tax for an entire group.",
+          "For a rate of 8.25%, enter 8.25. The calculator divides by 100, so the multiplication factor for the tax itself is 0.0825. On a $100 taxable purchase, that gives $8.25 in tax. Typing 0.0825 into the rate field instead would give just $0.08 in displayed tax. Keep exempt purchases separate from the taxable group.",
         ],
       },
       {
-        heading: "A better shopper decision than “what is the total?”",
+        heading: "Compare two offers on the same purchase",
         paragraphs: [
-          "The total tells a shopper what the model predicts; a scenario comparison helps explain the offer. A user may compare a single 20% promotion with two sequential discounts, a fixed coupon or a coupon that applies only to one item. Show the dollar difference between the options, but do not declare the promotion best unless the same basket, shipping, fees, qualification conditions and tax treatment are being compared.",
-          "For retailers, the same arithmetic can help check a till or estimate the customer-facing price. It does not replace point-of-sale tax software or sales-tax compliance. A seller must use the correct sourcing rules, product taxability, coupon classification, exemptions, filing obligations and current local rates. A general-purpose calculator can help explain a receipt, but it must not be positioned as an automated sales-tax compliance system.",
-          "A clear explanation is useful to a shopper who arrives with a receipt and asks why the checkout amount is not simply the shelf price less a coupon. It should explain which part is math and which part depends on the law or promotion. That distinction is a genuine content gap over a basic “price × tax rate” page and helps prevent false certainty.",
+          "On a $100 item, one 20% promotion leaves $80. Two successive reductions of 15% and 10% leave $76.50. At an illustrative 8% rate on the discounted price, the two checkout totals are $86.40 and $82.62. The second offer saves $3.78 only if both discounts apply and the fees are the same.",
+          "Check a receipt that shows a $50 original price, a $5 coupon and $4 tax. At 8%, $4 of tax corresponds to a taxable base of $50. The $49 total is consistent with the original price setting. Using the discounted $45 as the base instead gives $3.60 tax and a $48.60 total. The 40-cent difference is the tax on the $5 coupon. It tells you which base reproduces the receipt, but you still need the coupon terms and local rules to decide whether that treatment was correct.",
+          "To work backward from a receipt with one rate, switch to Sales Tax Calculator. Enter $108 and 8%, then select After tax. Dividing $108 by 1.08 gives $100 before tax and $8 of tax. Subtracting 8% of the full $108 would give $99.36 because that shortcut also subtracts a percentage of the tax itself.",
         ],
       },
       {
@@ -53,14 +53,14 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         paragraphs: [
           "A common shopper mistake is to add a 15% discount and a 10% coupon and call the total discount 25%. Sequential percentage reductions apply to a changing base. On a $100 item, 15% off gives $85; 10% off that reduced price gives $76.50. The combined reduction is $23.50, or 23.5%, not 25%. If the second offer is a fixed $10 coupon rather than a percentage, the arithmetic changes again. State the order in which discounts are applied because the word “discount” alone does not describe the sequence.",
           "An order-level coupon may be distributed across several items, may exclude some categories or may be limited to a minimum purchase. A store credit or gift card may reduce the amount the customer pays without reducing the taxable selling price. Manufacturer coupons and retailer-funded coupons can receive different sales-tax treatment in some jurisdictions. These distinctions explain why a checkout estimate based only on a single percentage may differ from the register total.",
-          "For a sales tax estimate, first identify the taxable base under the relevant jurisdiction and transaction. Apply the price reductions that legally reduce that base, then multiply the resulting taxable amount by the entered tax rate. If an item is exempt, shipping is taxable, a coupon is third-party funded or local rates are layered, the calculator needs inputs for those conditions. Otherwise it should say that it assumes the entire discounted item price is taxable and that shipping and fees are excluded.",
+          "The tax menu offers two bases. If the store discount reduces the taxable amount but a manufacturer coupon does not, neither single setting may match both steps together. For example, start at $100 and take a $20 store reduction. If only that reduction changes the tax base, use the simple tab to calculate 8% on $80. Apply the separate $10 coupon to the payment afterward. That leaves $70 plus $6.40 tax, or $76.40.",
         ],
       },
       {
         heading: "Compare the displayed price with the actual economic saving",
         paragraphs: [
           "A “you saved” figure can be misleading when the reference price is not the price the customer would otherwise have paid. A sale price may be compared with a suggested retail price, an earlier list price or an advertised crossed-out price. The mathematical discount percentage is only as meaningful as that reference amount. Show the original price and the base used for the percentage, then avoid presenting the reduction as a guarantee of market value.",
-          "When comparing two retailers, compare the same item, quantity, delivery location and checkout conditions. One store may advertise a lower pre-tax price but charge shipping; another may offer a coupon that does not apply to the chosen variant. A calculator can standardise the arithmetic once the inputs are known, but it cannot verify stock, coupon eligibility or whether a seller’s reference price is genuine. This is a valuable limitation because users often treat the lowest headline number as the cheapest checkout.",
+          "When comparing two retailers, compare the same item, quantity, delivery location and checkout conditions. One store may advertise a lower pre-tax price but charge shipping; another may offer a coupon that does not apply to the chosen variant. A calculator can standardise the arithmetic once the inputs are known, but it cannot verify stock, coupon eligibility or whether a seller’s reference price is genuine. An advertised saving on a second item matters only if you planned to buy both items. Check minimum spending requirements, shipping thresholds and any membership fees before deciding which checkout costs less.",
           "Rounding can create small differences. Tax may be calculated per line item or on a subtotal depending on local rules and platform implementation. A multi-item cart can therefore differ by a few cents from a calculator that applies one rate to a single total. For a one-item estimate, round the final currency amount to the smallest normal unit, and label any tax-base simplification. For an actual purchase, the seller’s checkout total and local tax rules control.",
         ],
       },
@@ -68,14 +68,14 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         heading: "A compact method for checking a coupon before checkout",
         paragraphs: [
           "Write down the list price, identify whether each offer is a percentage or fixed amount, determine the sequence, and check whether a minimum spend or product exclusion applies. Calculate the discounted selling price before estimating tax. Then add shipping or other taxable fees only if the seller’s jurisdiction treats them as taxable. If an offer is applied at the order level, allocate it according to the retailer’s own rule rather than spreading it evenly without evidence.",
-          "For example, a $249 product reduced by 15% and then by 10% has an unrounded pre-tax value of $190.485. If the displayed pre-tax amount is rounded first to $190.49 and tax of 8.25% is then calculated from that displayed amount, tax rounds to $15.72 and the displayed total is $206.21. If the system keeps full precision through the tax calculation and rounds only the final total, the total is about $206.20. Both paths illustrate why the tool must disclose its rounding sequence. This remains a mathematical example, not a universal rule for the taxable base.",
+          "For example, a $249 product reduced by 15% and then by 10% has an unrounded pre-tax value of $190.485. If the displayed pre-tax amount is rounded first to $190.49 and tax of 8.25% is then calculated from that displayed amount, tax rounds to $15.72 and the displayed total is $206.21. If the system keeps full precision through the tax calculation and rounds only the final total, the total is about $206.20. The calculator uses the second sequence. A cent of difference here is consistent with the timing of rounding even when both systems use the same tax rate.",
         ],
       },
     ],
     cases: [
       {
         title: "A single percentage discount",
-        body: "A $79.99 item receives a 25% store discount. The discount is $19.9975 before currency rounding, and the discounted price is $59.9925. A checkout system may display $59.99 depending on when it rounds. A clear explanation shows the unrounded calculation internally and explain the displayed cents.",
+        body: "At $79.99 with a 25% discount, the exact reduction is $19.9975 and the discounted price is $59.9925. With a zero tax rate the displayed price is $59.99. Check the original price and discount percentage before comparing this with the rounded amounts on a receipt.",
       },
       {
         title: "A fixed coupon and a sale price",
@@ -83,11 +83,11 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
       },
       {
         title: "Taxable and non-taxable basket items",
-        body: "A $60 taxable item and $40 exempt item should not automatically share one tax base. At a user-entered 8% rate, tax on the $60 item is $4.80; the exempt item contributes zero in this simplified example. The calculator needs separate category totals or a clear warning that it assumes all items share the same taxable status.",
+        body: "At an illustrative rate of 8%, a $60 taxable item adds $4.80 tax. If another $40 item is exempt, enter only $60 in the simple tab and add $40 to the returned $64.80. The combined payment is $104.80. Using the entire $100 as the tax base would overstate tax by $3.20.",
       },
       {
         title: "A tax rate with local components",
-        body: "A shopper enters a combined 8.875% rate for a location. If the merchant’s receipt shows a different combined rate due to district boundaries or sourcing rules, the calculator cannot validate which rate applies. The user must enter the authoritative rate for the transaction location.",
+        body: "A shopper enters a combined 8.875% rate for a location. If the merchant’s receipt shows a different combined rate due to district boundaries or sourcing rules, the calculator cannot validate which rate applies. Check the combined rate for the transaction location and date. For example, at an illustrative 8.875%, a taxable $80 purchase adds $7.10 tax and totals $87.10. Entering that total in After tax mode with the same rate returns the original $80.",
       },
     ],
     faqs: [
@@ -122,8 +122,8 @@ export const EDITORIAL_BATCH_2: Record<string, EditorialGuide> = {
         url: "https://cdtfa.ca.gov/formspubs/pub113/",
       },
       {
-        title: "Kansas Department of Revenue - Sales Tax and Compensating Use Tax Publication KS-1510",
-        url: "https://www.ksrevenue.gov/pub1510.html",
+        title: "New York State Department of Taxation and Finance — manufacturer and store coupons",
+        url: "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/coupons_and_food_stamps.htm",
       },
       {
         title: "Minnesota Department of Revenue — Coupons and Other Discounts",

@@ -15,7 +15,7 @@ const batch = {
 
 test("batch 3 metadata, source links and sitemap rules agree", () => {
   const urls = sitemap();
-  expect(urls).toHaveLength(62);
+  expect(urls).toHaveLength(64);
   for (const [id, refs] of Object.entries(batch)) {
     const page = CALCULATOR_MAP[id];
     expect(isNoindexed(id)).toBe(false);

@@ -21,8 +21,8 @@ const references = {
 };
 test("the four adult and calendar guides have matching public metadata and references", () => {
   const entries = sitemap();
-  expect(entries).toHaveLength(62);
-  expect([...NOINDEX_CALCULATOR_IDS].sort()).toEqual(["concrete", "sales-tax"]);
+  expect(entries).toHaveLength(64);
+  expect(NOINDEX_CALCULATOR_IDS.size).toBe(0);
   for (const [slug, refs] of Object.entries(references)) {
     const meta = CALCULATOR_MAP[slug];
     const seo = meta.seo!;

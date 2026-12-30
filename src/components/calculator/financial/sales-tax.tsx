@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   CalcCard,
   Field,
@@ -8,10 +8,60 @@ import {
   SelectInput,
   ResultCard,
 } from "@/components/calculator/CalculatorShell";
-import { fmtMoney, parseNum } from "@/lib/format";
+import { fmtMoney } from "@/lib/format";
 import { ResultActions } from "@/components/calculator/ResultActions";
 import { ExpandableSection } from "@/components/calculator/ExpandableSection";
 import { LocalHistory } from "@/components/calculator/LocalHistory";
+
+// Remove binary noise at a half-cent boundary only when formatting a result.
+export function displayAmount(value: number) {
+  return fmtMoney(Number(value.toPrecision(15)));
+}
+
+function readValue(raw: string, kind: "money" | "percent") {
+  const text = raw.trim();
+  const digits = kind === "money" ? text.replace(/^\$\s*/, "") : text.replace(/\s*%$/, "");
+  if (!/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(digits)) return NaN;
+  return Number(digits.replaceAll(",", ""));
+}
+
+export function simpleTax(amount: string, rate: string, mode: "before" | "after") {
+  const price = readValue(amount, "money");
+  const percent = readValue(rate, "percent");
+  const fraction = percent / 100;
+  const net = mode === "before" ? price : price / (1 + fraction);
+  const tax = mode === "before" ? price * fraction : price - net;
+  const total = mode === "before" ? price + tax : price;
+  return [net, tax, total].every(Number.isFinite) ? { net, tax, total, percent } : null;
+}
+
+export function discountTax(input: {
+  origPrice: string;
+  discountPct1: string;
+  discountPct2: string;
+  discountFixed: string;
+  discRate: string;
+  taxBasis: "after" | "before";
+}) {
+  const price = readValue(input.origPrice, "money");
+  const first = readValue(input.discountPct1.trim() || "0", "percent");
+  const second = readValue(input.discountPct2.trim() || "0", "percent");
+  const fixed = readValue(input.discountFixed.trim() || "0", "money");
+  const rate = readValue(input.discRate, "percent");
+  if (![price, first, second, fixed, rate].every(Number.isFinite) || first > 100 || second > 100) {
+    return null;
+  }
+
+  // Keep fractional cents through tax. Round only for display.
+  const discountedSubtotal = Math.max(0, price * (1 - first / 100) * (1 - second / 100) - fixed);
+  const taxableSubtotal = input.taxBasis === "after" ? discountedSubtotal : price;
+  const taxAmount = taxableSubtotal * (rate / 100);
+  const finalTotal = discountedSubtotal + taxAmount;
+  if (!Number.isFinite(finalTotal)) return null;
+  const totalSavings = price - discountedSubtotal;
+  const effDiscPct = price > 0 ? (totalSavings / price) * 100 : 0;
+  return { price, discountedSubtotal, taxableSubtotal, taxAmount, finalTotal, totalSavings, effDiscPct };
+}
 
 export default function SalesTaxCalculator() {
   const [tab, setTab] = useState<"simple" | "discount">("simple");
@@ -29,70 +79,11 @@ export default function SalesTaxCalculator() {
   const [discRate, setDiscRate] = useState("8");
   const [taxBasis, setTaxBasis] = useState<"after" | "before">("after");
 
-  // Simple mode computation
-  const r = useMemo(() => {
-    const a = parseNum(amount);
-    const taxRate = parseNum(rate) / 100;
-    let net = a;
-    let tax = 0;
-    let total = a;
-    if (mode === "before") {
-      net = a;
-      tax = a * taxRate;
-      total = a + tax;
-    } else {
-      if (taxRate <= -1) {
-        net = a;
-        tax = 0;
-        total = a;
-      } else {
-        net = a / (1 + taxRate);
-        tax = a - net;
-        total = a;
-      }
-    }
-    if (!isFinite(net)) net = a;
-    if (!isFinite(tax)) tax = 0;
-    if (!isFinite(total)) total = a;
-    return { net, tax, total };
-  }, [amount, rate, mode]);
-
-  // Discount mode computation
-  const d = useMemo(() => {
-    const price = Math.max(0, parseNum(origPrice));
-    const dp1 = parseNum(discountPct1) / 100;
-    const dp2 = parseNum(discountPct2) / 100;
-    const dfixed = Math.max(0, parseNum(discountFixed));
-    const tr = parseNum(discRate) / 100;
-
-    // Apply sequential percentage discounts
-    let afterPct1 = price * (1 - dp1);
-    let afterPct2 = afterPct1 * (1 - dp2);
-    // Apply fixed discount (clamped to 0)
-    let discountedSubtotal = Math.max(0, afterPct2 - dfixed);
-
-    // Tax basis: after discount or before discount
-    const taxableSubtotal = taxBasis === "after" ? discountedSubtotal : price;
-    const taxAmount = taxableSubtotal * tr;
-    const finalTotal = discountedSubtotal + taxAmount;
-    const totalSavings = price - discountedSubtotal;
-
-    // Effective discount percentage
-    const effDiscPct = price > 0 ? (totalSavings / price) * 100 : 0;
-
-    return {
-      price,
-      discountedSubtotal,
-      taxableSubtotal,
-      taxAmount,
-      finalTotal,
-      totalSavings,
-      effDiscPct,
-    };
-  }, [origPrice, discountPct1, discountPct2, discountFixed, discRate, taxBasis]);
+  const r = simpleTax(amount, rate, mode);
+  const d = discountTax({ origPrice, discountPct1, discountPct2, discountFixed, discRate, taxBasis });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 [overflow-wrap:anywhere]">
       {/* Tab toggle */}
       <div className="flex gap-1 rounded-lg border border-brand bg-brand-canvas p-1">
         <button
@@ -154,39 +145,45 @@ export default function SalesTaxCalculator() {
               </div>
             </CalcCard>
 
-            <div className="space-y-4">
-              <ResultCard
-                label={mode === "before" ? "Total (with tax)" : "Net (before tax)"}
-                value={fmtMoney(mode === "before" ? r.total : r.net)}
-                sub={`At ${parseNum(rate)}% sales tax`}
-              />
-              <div className="grid grid-cols-2 gap-3">
+            {r ? (
+              <div className="space-y-4">
                 <ResultCard
-                  label="Tax Amount"
-                  value={fmtMoney(r.tax)}
-                  highlight={false}
+                  label={mode === "before" ? "Total (with tax)" : "Net (before tax)"}
+                  value={displayAmount(mode === "before" ? r.total : r.net)}
+                  sub={`At ${r.percent}% sales tax`}
                 />
-                <ResultCard
-                  label={mode === "before" ? "Net Amount" : "Total Amount"}
-                  value={fmtMoney(mode === "before" ? r.net : r.total)}
-                  highlight={false}
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  <ResultCard
+                    label="Tax Amount"
+                    value={displayAmount(r.tax)}
+                    highlight={false}
+                  />
+                  <ResultCard
+                    label={mode === "before" ? "Net Amount" : "Total Amount"}
+                    value={displayAmount(mode === "before" ? r.net : r.total)}
+                    highlight={false}
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <p role="alert" className="text-sm text-brand-ink">Enter a nonnegative amount and tax rate. Use 0 for no tax.</p>
+            )}
           </div>
 
-          <CalcCard title="Breakdown">
-            <div className="grid grid-cols-3 gap-3">
-              <Stat label="Net (pre-tax)" value={fmtMoney(r.net)} />
-              <Stat label="Sales Tax" value={fmtMoney(r.tax)} />
-              <Stat label="Total" value={fmtMoney(r.total)} />
-            </div>
-            <p className="mt-3 text-xs text-brand-muted">
-              {mode === "before"
-                ? "You entered the pre-tax amount. Sales tax is computed and added on top."
-                : "You entered the tax-inclusive total. The pre-tax amount is backed out by dividing by (1 + rate)."}
-            </p>
-          </CalcCard>
+          {r && (
+            <CalcCard title="Breakdown">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <Stat label="Net (pre-tax)" value={displayAmount(r.net)} />
+                <Stat label="Sales Tax" value={displayAmount(r.tax)} />
+                <Stat label="Total" value={displayAmount(r.total)} />
+              </div>
+              <p className="mt-3 text-xs text-brand-muted">
+                {mode === "before"
+                  ? "You entered the pre-tax amount. Sales tax is computed and added on top."
+                  : "You entered the tax-inclusive total. The pre-tax amount is backed out by dividing by (1 + rate)."}
+              </p>
+            </CalcCard>
+          )}
         </>
       )}
 
@@ -249,52 +246,60 @@ export default function SalesTaxCalculator() {
                 </Field>
               </div>
               <p className="mt-3 text-xs text-brand-muted">
-                Discounts are applied sequentially: Discount 1 first, then Discount 2
+                The calculator applies Discount 1 first, then Discount 2
                 on the reduced amount, then the fixed amount. A 20% discount followed
-                by 10% off is an effective 28% discount, not 30%.
+                by 10% off gives an effective 28% discount. Blank discounts count as zero.
               </p>
             </CalcCard>
 
-            <div className="space-y-4">
-              <ResultCard
-                label="Final checkout total"
-                value={fmtMoney(d.finalTotal)}
-                sub={`Effective discount: ${d.effDiscPct.toFixed(1)}%`}
-              />
-              <div className="grid grid-cols-2 gap-3">
+            {d ? (
+              <div className="space-y-4">
                 <ResultCard
-                  label="Total savings"
-                  value={fmtMoney(d.totalSavings)}
-                  highlight={false}
+                  label="Final checkout total"
+                  value={displayAmount(d.finalTotal)}
+                  sub={`Effective discount: ${d.effDiscPct.toFixed(1)}%`}
                 />
-                <ResultCard
-                  label="Tax amount"
-                  value={fmtMoney(d.taxAmount)}
-                  highlight={false}
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  <ResultCard
+                    label="Total savings"
+                    value={displayAmount(d.totalSavings)}
+                    highlight={false}
+                  />
+                  <ResultCard
+                    label="Tax amount"
+                    value={displayAmount(d.taxAmount)}
+                    highlight={false}
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <p role="alert" className="text-sm text-brand-ink">Check the price, tax rate and discounts. Use nonnegative amounts and percentage discounts from 0 to 100.</p>
+            )}
           </div>
 
-          <CalcCard title="Breakdown">
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
-              <Stat label="Original price" value={fmtMoney(d.price)} />
-              <Stat label="Discounted subtotal" value={fmtMoney(d.discountedSubtotal)} />
-              <Stat label="Taxable subtotal" value={fmtMoney(d.taxableSubtotal)} />
-              <Stat label="Sales tax" value={fmtMoney(d.taxAmount)} />
-              <Stat label="Final total" value={fmtMoney(d.finalTotal)} />
-            </div>
-            <p className="mt-3 text-xs text-brand-muted">
-              {taxBasis === "after"
-                ? "Tax is calculated on the discounted subtotal. This is the most common arrangement."
-                : "Tax is calculated on the original price before discount. This may apply to manufacturer coupons or rebates in some jurisdictions."}
-              {"  "}Taxability of discounts varies by jurisdiction — verify your local rules.
-            </p>
-          </CalcCard>
+          {d && (
+            <CalcCard title="Breakdown">
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+                <Stat label="Original price" value={displayAmount(d.price)} />
+                <Stat label="Discounted subtotal" value={displayAmount(d.discountedSubtotal)} />
+                <Stat label="Taxable subtotal" value={displayAmount(d.taxableSubtotal)} />
+                <Stat label="Sales tax" value={displayAmount(d.taxAmount)} />
+                <Stat label="Final total" value={displayAmount(d.finalTotal)} />
+              </div>
+              <p className="mt-3 text-xs text-brand-muted">
+                {taxBasis === "after"
+                  ? "Tax is calculated on the discounted subtotal."
+                  : "Tax is calculated on the original price before discount. This may apply to manufacturer coupons or rebates in some jurisdictions."}
+                {" "}Check the coupon rules where you shop. The calculator keeps fractional
+                cents through tax and rounds each displayed amount separately. The displayed
+                lines can differ from the final total by a cent.
+              </p>
+            </CalcCard>
+          )}
         </>
       )}
 
-      <ResultActions summaryText="Calnivo calculation result" disabled={false} />
+      <ResultActions summaryText="Calnivo calculation result" disabled={tab === "simple" ? !r : !d} />
 
       <ExpandableSection
         title="Compare scenarios"
